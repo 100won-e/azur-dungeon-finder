@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="아주르 프로밀리아에서 속성과 필요한 효과를 고르면 추천 던전, 세트 효과, 6단계 위기토벌 장소를 알려주는 도구입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<title>아주르 프로밀리아 던전 찾기</title>
+<style>
+:root {
+  --bg: #0e1120; --panel: #171b2e; --panel-2: #1e2339; --line: #2b3154;
+  --fg: #ece6d6; --muted: #9ba3c6; --gold: #d9b26f; --gold-soft: rgba(217,178,111,.14);
+  --teal: #7cc7bd; --danger: #c98a7a;
+  --serif: "Gowun Batang", "Noto Serif KR", Georgia, serif;
+  --sans: "Noto Sans KR", system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0; color: var(--fg); font: 400 15px/1.7 var(--sans);
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(217,178,111,.08), transparent 60%),
+    var(--bg);
+  padding: env(safe-area-inset-top, 0px) 18px env(safe-area-inset-bottom, 0px);
+}
+main { max-width: 900px; margin: 0 auto; padding: 36px 0 64px; }
+header { border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+h1 { font: 700 1.9rem/1.25 var(--serif); margin: 0; letter-spacing: -.01em; }
+.lead { margin: 8px 0 0; color: var(--muted); max-width: 60ch; }
+h2 { font: 700 1.2rem/1.3 var(--serif); margin: 0 0 12px; }
+section { margin-top: 30px; }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 20px; }
+.step-title { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; font-weight: 500; color: var(--muted); font-size: .92rem; }
+.step-title b { font: 700 1rem var(--serif); color: var(--fg); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: inherit; font-size: .9rem; padding: 7px 13px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--panel-2); color: var(--fg); cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.chip:hover:not(:disabled) { border-color: var(--gold); }
+.chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #1a1408; font-weight: 700; }
+.chip:disabled { opacity: .38; cursor: not-allowed; text-decoration: line-through; text-decoration-color: var(--muted); }
+.chip:focus-visible, .tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.grp { margin-top: 14px; }
+.grp-label { font-size: .82rem; color: var(--muted); margin: 0 0 8px; }
+.grp-label.grow { color: var(--teal); }
+.hint { margin: 12px 0 0; font-size: .86rem; color: var(--muted); }
+.tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.tab {
+  font: inherit; font-size: .95rem; padding: 9px 0; border: 0; background: none; color: var(--muted);
+  border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer;
+}
+.tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--gold); font-weight: 700; }
+.set-panel { padding: 12px 0 0; }
+.set-row { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.set-row:last-child { border-bottom: 0; }
+.set-row span:first-child { color: var(--muted); font-size: .85rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 12px; }
+.card h3 { font: 700 1.05rem var(--serif); margin: 0 0 10px; }
+.row { padding: 9px 0; border-top: 1px solid var(--line); }
+.row:first-of-type { border-top: 0; padding-top: 0; }
+.row-k { font-size: .8rem; color: var(--muted); margin-bottom: 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { font-size: .8rem; padding: 3px 9px; border-radius: 7px; background: var(--panel-2); color: var(--fg); border: 1px solid transparent; }
+.tag.hit { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); font-weight: 700; }
+.set-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.set-tags .tag { color: var(--muted); }
+.empty { color: var(--muted); padding: 14px 2px; border: 1px dashed var(--line); border-radius: 12px; text-align: center; }
+@media (max-width: 520px) {
+  h1 { font-size: 1.55rem; }
+  .set-row { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .chip { transition: none; } }
+.tip { position: absolute; top: calc(100% + 8px); left: 0; width: 300px; max-width: 80vw; z-index: 60; cursor: default; text-align: left; font-weight: 400; background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: 0 14px 40px rgba(0,0,0,.5); font-size: .88rem; color: var(--fg); }
+.tag { position: relative; }
+.tag.dim { color: var(--muted); background: transparent; border-style: dashed; border-color: var(--line); }
+.why { margin: -4px 0 10px; font-size: .8rem; color: var(--gold); }
+.tag.hit { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); font-weight: 700; }
+.tip[hidden] { display: none; }
+.tip h4 { font: 700 1.02rem var(--serif); margin: 0; }
+.tip .sub { color: var(--muted); font-size: .8rem; margin-top: 2px; }
+.tip .sec { margin-top: 12px; font-size: .78rem; color: var(--muted); }
+.tip .base { margin-top: 3px; color: var(--gold); font-weight: 500; }
+.tip .opt { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line); }
+.tip .opt-n { font-weight: 700; margin-bottom: 3px; }
+.tip .lv { display: grid; grid-template-columns: 40px 1fr; gap: 6px; color: var(--fg); font-size: .85rem; }
+.tip .lv span:first-child { color: var(--gold); font-weight: 700; }
+.tag[data-item] { cursor: help; }
+.attr-chip { display: inline-flex; align-items: center; gap: 8px; padding-left: 7px; }
+.attr-chip .attr-ico { width: 22px; height: 22px; flex: none; color: var(--c, #8ea2b6); overflow: visible; }
+.attr-chip[aria-pressed="true"] { background: color-mix(in srgb, var(--c, var(--gold)) 26%, var(--panel-2)); border-color: var(--c, var(--gold)); color: var(--fg); box-shadow: inset 0 0 0 1px var(--c, var(--gold)); }
+.attr-chip[aria-pressed="true"] .attr-ico { filter: drop-shadow(0 0 3px var(--c, var(--gold))); }
+.tag { border-left: 3px solid var(--c, transparent); }
+.attr-txt { margin-left: 6px; font-size: .72rem; color: var(--c, var(--muted)); font-weight: 700; }
+.tag.hit { }
+.search { margin-top: 16px; }
+.search input { width: 100%; font: inherit; font-size: .95rem; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+.search input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.more { margin-top: 10px; }
+.more summary { list-style: none; cursor: pointer; display: inline-block; font-size: .8rem; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 4px 12px; }
+.more summary::-webkit-details-marker { display: none; }
+.more[open] summary { background: var(--gold-soft); }
+.more-body { margin-top: 6px; }
+.tip { background: #070a14 !important; color: #ffffff !important; border: 1px solid #8e99cc !important; box-shadow: 0 16px 44px rgba(0,0,0,.7) !important; }
+.tip h4 { color: #ffffff; }
+.tip .sub { color: #d6dcf5; }
+.tip .sec { color: #c3cbee; }
+.tip .base { color: #ffd66b; font-weight: 700; }
+.tip .opt { border-top-color: #3a4170; }
+.tip .opt-n { color: #ffffff; }
+.tip .lv { color: #ffffff; }
+.tip .lv span:first-child { color: #ffd66b; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>아주르 프로밀리아 던전 찾기</h1>
+    <p class="lead">속성과 필요한 효과를 고르면 돌아야 할 던전과 위기토벌 장소를 알려줘요. 효과를 고르기 전에 속성을 먼저 고르면, 그 속성으로 가능한 효과만 선택할 수 있어요.</p>
+    <div class="search"><input id="q" type="search" placeholder="장비·무기·던전 이름 검색" aria-label="검색"></div>
+  </header>
+
+  <section class="step" aria-labelledby="s1">
+    <p class="step-title" id="s1"><b>1. 속성</b> 선택하지 않으면 모든 속성이 대상이 돼요</p>
+    <div class="chips" id="attrChips" role="group" aria-label="속성"></div>
+  </section>
+
+  <section class="step" style="margin-top:14px" aria-labelledby="s2">
+    <p class="step-title" id="s2"><b>2. 필요한 효과</b> 기본은 항상 적용, 성장은 성급을 올려야 열려요</p>
+    <div class="chips" id="effMain" role="group" aria-label="필요한 효과"></div>
+    <div class="chips" id="opts" style="margin-top:12px" role="group" aria-label="강조 옵션"></div>
+    <p class="hint" id="hint"></p>
+  </section>
+
+  <section class="step" style="margin-top:14px" aria-labelledby="s3">
+    <p class="step-title" id="s3"><b>3. 세트</b> 세트 효과 장비만 따로 골라 볼 수 있어요</p>
+    <div class="chips" id="setChips" role="group" aria-label="세트"></div>
+  </section>
+
+  <section aria-labelledby="h-set">
+    <h2 id="h-set">세트 효과</h2>
+    <div id="tabs"></div>
+  </section>
+
+  <section aria-labelledby="h-dun">
+    <h2 id="h-dun">추천 던전</h2>
+    <div class="grid" id="dungeons"></div>
+  </section>
+
+  <section aria-labelledby="h-rew">
+    <h2 id="h-rew">6단계 위기토벌</h2>
+    <div class="grid" id="rewards"></div>
+  </section>
+</main>
+<script id="engine">
+// ===== 데이터 =====
+const SET_NAMES = ["창공의 협주","별과 달의 소리","숨겨진 칼날","고양된 순례","방랑의 칼날","돌격의 패기","파쇄의 칼날","틈새의 그림자","자비로운 치유","재연주의 장"];
+// 세트가 주는 효과 (2세트·4세트 기준)
+const SET_EFF = {
+  "창공의 협주": ["ult_str"], "돌격의 패기": ["ult_str"], "별과 달의 소리": ["ult_crit","ult_str"],
+  "숨겨진 칼날": ["crit_rate","crit_dmg"], "파쇄의 칼날": ["armor"], "틈새의 그림자": ["armor"],
+  "자비로운 치유": ["heal"], "재연주의 장": ["energy"], "고양된 순례": [], "방랑의 칼날": []
+};
+const IMPORTANT = ["crit_dmg","crit_rate","ult_str","ult_crit","armor","energy","heal","cd"];
+const EFFECTS = [
+  { key: "crit_dmg", label: "치명타 피해" },
+  { key: "crit_rate", label: "치명타 확률" },
+  { key: "ult_str", label: "초월 강도" },
+  { key: "ult_crit", label: "초월 치명타 확률" },
+  { key: "armor", label: "아머 파괴 효율" },
+  { key: "energy", label: "에너지 회복 증폭" },
+  { key: "heal", label: "치료 보너스" },
+  { key: "cd", label: "쿨타임 감소" }
+];
+const EFF_LABEL = Object.fromEntries(EFFECTS.map(e => [e.key, e.label]));
+
+// 귀걸이·반지: 세트|부위(귀=귀걸이, 반=반지)|이름|속성|기본 효과|성장 효과(효과@최소성급)
+const ACC_RAW = `
+창공의 협주|귀|적염의 별|불||ult_crit@1,skill@6
+창공의 협주|귀|물새의 지저귐|바람||ult_crit@1,basic@2,ult_crit@4
+창공의 협주|반|불꽃의 개화|불|ult_str|ult_str@4
+창공의 협주|반|유리구름|바람|ult_str|ult_str@1,ult_crit@4
+별과 달의 소리|귀|번개 사냥꾼|번개|ult_str,pen|ult_crit@1
+별과 달의 소리|귀|서리달 비녀|얼음|ult_str|cd@1,pen@5
+별과 달의 소리|귀|숲의 속삭임|바람|ult_str,ult_crit|basic@1,skill@6
+별과 달의 소리|반|번갯깃 질주|번개|cd,ult_str|ult_crit@1,skill@2,ult_str@6
+별과 달의 소리|반|빙하의 단절|얼음|cd,ult_crit|ult_crit@2,cd@1,pen@5
+별과 달의 소리|반|녹지의 노래|바람|cd,ult_str|ult_crit@1,skill@2,basic@6
+숨겨진 칼날|귀|서광의 강림|빛||crit_dmg@1
+숨겨진 칼날|귀|피안의 그림자|어둠||crit_dmg@1
+숨겨진 칼날|귀|태양의 여정|불||crit_dmg@1,basic@2
+숨겨진 칼날|반|샛별의 비상|빛|crit_dmg|crit_rate@1,crit_dmg@2
+숨겨진 칼날|반|흩어진 달빛|어둠|crit_dmg|crit_rate@1,crit_dmg@4
+숨겨진 칼날|반|작열의 길|불|crit_dmg|crit_rate@1,basic@2
+고양된 순례|귀|돌의 심장|땅|crit_dmg|crit_dmg@1,crit_rate@2
+고양된 순례|귀|밤에 피어난 꽃|어둠|crit_dmg,crit_rate|crit_dmg@1,basic@2
+고양된 순례|귀|구천의 뇌성|번개|crit_dmg|crit_dmg@1,crit_rate@2
+고양된 순례|반|산의 뼈|땅|energy|crit_dmg@1
+고양된 순례|반|밤에 뜨는 달|어둠|energy|crit_rate@1,basic@2,crit_rate@5
+고양된 순례|반|태양을 울리는 벼락|번개|energy|crit_dmg@1
+방랑의 칼날|귀|격렬한 파도|물||
+방랑의 칼날|귀|산악의 인장|땅||cd@3,ult_energy@4
+방랑의 칼날|반|천격의 파도|물|energy|
+방랑의 칼날|반|반석의 흔적|땅|energy|ult_energy@4
+돌격의 패기|귀|균열|번개||ult_energy@4
+돌격의 패기|귀|서리꽃|얼음||
+돌격의 패기|귀|창공의 화염|불||ult_energy@4
+돌격의 패기|귀|빛의 송가|빛||basic@2,ult_energy@4
+돌격의 패기|귀|숲과 바람의 맹약|바람||
+돌격의 패기|귀|날카로운 마음|무속성||
+돌격의 패기|반|부서진 별|번개|energy|ult_energy@2
+돌격의 패기|반|잔설의 결정|얼음|energy|ult_energy@2
+돌격의 패기|반|천궁의 작열|불|energy|ult_energy@2
+돌격의 패기|반|빛의 기도|빛|energy|basic@2
+돌격의 패기|반|숲의 기원|바람|energy|ult_energy@2
+돌격의 패기|반|용맹한 수호|무속성|energy|ult_energy@2
+파쇄의 칼날|귀|순풍의 순시|바람|armor|crit_rate@2,basic@3
+파쇄의 칼날|귀|명야의 쇄혼|어둠|armor|crit_rate@2,skill@3
+파쇄의 칼날|귀|낙뢰의 심판|번개|armor|crit_rate@2
+파쇄의 칼날|반|순풍의 여행|바람||basic@2
+파쇄의 칼날|반|천둥의 심판|번개||
+파쇄의 칼날|반|명야의 상심|어둠||skill@1,basic@2
+틈새의 그림자|귀|심연의 매장|물|armor|crit_rate@2
+틈새의 그림자|귀|깊은 달의 인장|땅|armor|crit_rate@3
+틈새의 그림자|귀|그을린 험로|불|armor|crit_rate@2
+틈새의 그림자|반|가라앉은 절벽|물|energy|crit_rate@4,crit_dmg@4
+틈새의 그림자|반|차가운 일조|땅|energy|crit_rate@4,crit_dmg@4
+틈새의 그림자|반|붉은 잔재|불|energy|crit_rate@4,crit_dmg@4
+자비로운 치유|귀|샘물의 선물|물|heal|ult_energy@3
+자비로운 치유|귀|수해의 계약|나무|heal|cd@3
+자비로운 치유|귀|광휘의 메아리|빛|heal|
+자비로운 치유|반|끝없는 물결|물|cd|cd@2
+자비로운 치유|반|푸른 덩굴의 예찬|나무|cd|cd@6
+자비로운 치유|반|광휘의 은총|빛|cd|
+재연주의 장|귀|비취의 숨결|나무||ult_energy@3
+재연주의 장|귀|일월의 윤회|빛||cd@2,ult_energy@5,crit_rate@6
+재연주의 장|반|푸른 생명력|나무|energy|ult_energy@2
+재연주의 장|반|은하의 물결|빛|energy|crit_rate@4
+창공의 협주|상|성운의 공명|||ult_str@1
+별과 달의 소리|상|별을 도는 바람|||ult_str@1
+숨겨진 칼날|상|용사의 의지|||crit_dmg@2
+고양된 순례|상|전투 의지|||crit_rate@4
+방랑의 칼날|상|전장의 바람|||
+돌격의 패기|상|규율의 시|||
+파쇄의 칼날|상|장벽을 가르는 찬가|||crit_rate@2
+틈새의 그림자|상|하늘의 결의|||crit_rate@2
+자비로운 치유|상|수해의 그늘|||
+재연주의 장|상|순환하는 별의 숨결|||cd@2
+창공의 협주|하|마음의 메아리|||ult_crit@1
+별과 달의 소리|하|조율의 신발||ult_crit|cd@2
+숨겨진 칼날|하|용사의 장|||crit_dmg@2
+고양된 순례|하|개선의 소리|||crit_rate@4
+방랑의 칼날|하|전의의 흔적|||
+돌격의 패기|하|규율의 음|||
+파쇄의 칼날|하|바람을 가르는 칼날|||crit_rate@2
+틈새의 그림자|하|하늘의 합주|||crit_rate@2
+자비로운 치유|하|아침 이슬의 유희|||
+재연주의 장|하|빛나는 별의 숨결|||`;
+// 무기: 이름|속성|기본 효과(공격·에너지·초월)|주요 효과|성장 효과
+const WPN_RAW = `
+새벽을 여는 빛|빛|공격|crit_rate|crit_rate@1,crit_dmg@1,crit_dmg@4
+흑야의 꽃|어둠|공격||crit_dmg@1,crit_rate@4,crit_dmg@6
+광야의 태양|불|공격||basic@1,crit_rate@4
+자연의 절단|땅|공격||crit_rate@1
+조수의 소리|물|공격||crit_rate@1
+절단의 벼락|번개|에너지|energy|crit_rate@2
+뇌극|번개|초월|ult_str|skill@4
+풍운의 노래|바람|공격|ult_str|skill@3,basic@4
+불멸의 불꽃|불|에너지|energy|ult_str@4,skill@6,cd@1
+영원한 서리|얼음|초월|ult_str|ult_crit@2
+무광의 속삭임|어둠|초월|ult_str|ult_crit@2
+고목의 계시|나무|에너지|energy|cd@4
+광휘의 균열|빛|에너지|energy|ult_crit@5
+조수의 성서|물|에너지|energy|
+흠 없는 중검|무속성|에너지|energy|ult_str@4,skill@6,cd@1
+허공|얼음|공격|crit_rate|crit_rate@2,crit_dmg@1,crit_dmg@4
+`;
+const ACC = {};
+ACC_RAW.trim().split("\n").forEach(l => {
+  const [set, slot, name, attr, P, G] = l.split("|");
+  ACC[name] = { set, slot, attr, P: P ? P.split(",") : [], G: G ? G.split(",").map(x => { const [e, s] = x.split("@"); return { e, s: +s }; }) : [] };
+});
+const WPN = {};
+WPN_RAW.trim().split("\n").forEach(l => {
+  const [name, attr, base, P, G] = l.split("|");
+  WPN[name] = { attr, base, P: P ? [P] : [], G: G ? G.split(",").map(x => { const [e, s] = x.split("@"); return { e, s: +s }; }) : [] };
+});
+const WPN_EFF = Object.fromEntries(Object.keys(WPN).map(n => [n, [...WPN[n].P, ...WPN[n].G.map(g => g.e)]]));
+
+// 던전별 드롭 머리·팔 [장비 이름, 속성 목록] (머리=귀걸이, 팔=반지)
+const DROPS = {
+  "구릉의 변방": [["방랑의 칼날 팔", ["물","땅"]], ["돌격의 패기 머리", ["얼음","불","빛","바람"]], ["돌격의 패기 팔", ["번개","무속성"]], ["방랑의 칼날 상의", null], ["돌격의 패기 하의", null]],
+  "불길의 방어": [["방랑의 칼날 머리", ["물","땅"]], ["돌격의 패기 머리", ["번개","무속성"]], ["돌격의 패기 팔", ["얼음","불","빛","바람"]], ["돌격의 패기 상의", null], ["방랑의 칼날 하의", null]],
+  "급류의 방어": [["재연주의 장 머리", ["빛","나무"]], ["별과 달의 소리 팔", ["바람","얼음","번개"]], ["별과 달의 소리 상의", null], ["재연주의 장 하의", null]],
+  "혹한의 장막": [["재연주의 장 팔", ["빛","나무"]], ["별과 달의 소리 머리", ["바람","얼음","번개"]], ["재연주의 장 상의", null], ["별과 달의 소리 하의", null]],
+  "거암의 방패": [["자비로운 치유 머리", ["빛","나무","물"]], ["창공의 협주 팔", ["바람","불"]], ["창공의 협주 상의", null], ["자비로운 치유 하의", null]],
+  "열염의 가호": [["자비로운 치유 팔", ["빛","나무","물"]], ["창공의 협주 머리", ["바람","불"]], ["자비로운 치유 상의", null], ["창공의 협주 하의", null]],
+  "벽력의 호위": [["파쇄의 칼날 머리", ["바람","번개","어둠"]], ["숨겨진 칼날 팔", ["빛","어둠","불"]], ["숨겨진 칼날 상의", null], ["파쇄의 칼날 하의", null]],
+  "상록의 비호": [["파쇄의 칼날 팔", ["바람","번개","어둠"]], ["숨겨진 칼날 머리", ["빛","어둠","불"]], ["파쇄의 칼날 상의", null], ["숨겨진 칼날 하의", null]],
+  "일월의 수호": [["고양된 순례 머리", ["번개","어둠","땅"]], ["틈새의 그림자 팔", ["땅","물","불"]], ["틈새의 그림자 상의", null], ["고양된 순례 하의", null]],
+  "강풍의 수호": [["고양된 순례 팔", ["번개","어둠","땅"]], ["틈새의 그림자 머리", ["땅","물","불"]], ["고양된 순례 상의", null], ["틈새의 그림자 하의", null]]
+};
+// 무기 속성+효과로 나오는 던전 (무기 드롭 정보)
+const WEAPON_DUNGEON = {
+  "불|energy": ["혹한의 장막"], "얼음|ult_str": ["혹한의 장막"],
+  "나무|energy": ["상록의 비호", "구릉의 변방"], "번개|ult_str": ["벽력의 호위"],
+  "번개|energy": ["거암의 방패"], "물|energy": ["열염의 가호", "일월의 수호"],
+  "빛|energy": ["열염의 가호", "강풍의 수호"], "어둠|ult_str": ["일월의 수호"],
+  "무속성|energy": ["거암의 방패"]
+};
+// 6단계 위기토벌 보상 (장비 칸 텍스트, 무기 옵션 [속성|기본효과])
+const REWARDS = [
+  { name: "외곽 소탕", pieces: ["파쇄의 칼날 머리 장식", "숨겨진 칼날 팔 장식"], stats: ["번개|초월", "불|공격"] },
+  { name: "허브 채집", pieces: ["숨겨진 칼날 머리 장식", "파쇄의 칼날 팔 장식"], stats: ["나무|에너지", "얼음|공격"] },
+  { name: "나비로 몸풀기", pieces: ["틈새의 그림자 머리 장식", "고양된 순례 팔 장식"], stats: ["바람|공격", "빛|에너지"] },
+  { name: "뜨겁지만 먹고 싶어", pieces: ["고양된 순례 머리 장식", "틈새의 그림자 팔 장식"], stats: ["물|에너지", "어둠|초월"] },
+  { name: "해초 좀 뜯으려", pieces: ["자비로운 치유 머리 장식", "창공의 협주 팔 장식"], stats: ["무속성|에너지", "번개|에너지"] },
+  { name: "막으려고 했어", pieces: ["창공의 협주 머리 장식", "자비로운 치유 팔 장식"], stats: ["물|에너지", "빛|에너지"] },
+  { name: "섀도우 블레이즈", pieces: ["재연주의 장 머리 장식", "별과 달의 소리 팔 장식"], stats: ["불|공격", "땅|공격"] },
+  { name: "햇살 낭비", pieces: ["별과 달의 소리 머리 장식", "재연주의 장 팔 장식"], stats: ["얼음|초월", "불|에너지"] },
+  { name: "다시 돌아온 녀석", pieces: ["방랑의 칼날 머리 장식", "돌격의 패기 머리 장식 [번개, 무속성]", "돌격의 패기 팔 장식 [얼음, 불, 빛, 바람]"], stats: ["어둠|공격", "빛|공격"] },
+  { name: "소란은 금물이다", pieces: ["돌격의 패기 머리 장식 [얼음, 불, 빛, 바람]", "돌격의 패기 팔 장식 [번개, 무속성]", "방랑의 칼날 팔 장식"], stats: ["나무|에너지", "물|공격"] }
+];
+
+// ===== 계산 =====
+const pool = (set, slot) => Object.keys(ACC).filter(n => ACC[n].set === set && ACC[n].slot === slot);
+const accHas = (n, e) => !!e && (ACC[n].P.includes(e) || ACC[n].G.some(g => g.e === e));
+const setHas = (set, e) => !!e && (SET_EFF[set] || []).includes(e);
+const isUp = n => ACC[n].slot === "상" || ACC[n].slot === "하";
+const accCand = (n, a, e) => isUp(n)
+  ? (!!e && setHas(ACC[n].set, e))
+  : ((!a || ACC[n].attr === a) && (!e || accHas(n, e) || setHas(ACC[n].set, e)));
+const wpnHas = (n, e) => WPN[n].P.includes(e) || WPN[n].G.some(g => g.e === e); // 무기는 아머 파괴 옵션이 없음
+const wpnCand = (n, a, e) => (!a || WPN[n].attr === a) && (!e || wpnHas(n, e));
+const statCands = (sa, se) => Object.keys(WPN).filter(n => WPN[n].attr === sa && WPN[n].base === se);
+
+// 장비 칸 텍스트 -> 세트·부위·속성 제한으로 후보 귀걸이/반지
+function slotOf(text) {
+  return text.includes("머리") ? "귀" : text.includes("팔") ? "반" : text.includes("상의") ? "상" : "하";
+}
+function candsOf(text, attrs, a, e) {
+  const set = SET_NAMES.find(s => text.startsWith(s));
+  const slot = slotOf(text);
+  const b = text.match(/\[(.*)\]/);
+  const bracket = b ? b[1].split(",").map(x => x.trim()) : null;
+  return pool(set, slot).filter(n => (!bracket || bracket.includes(ACC[n].attr)) && (!attrs || attrs.includes(ACC[n].attr)) && accCand(n, a, e));
+}
+
+function dungeonsFor(a, e) {
+  if (!a && !e) return [];
+  if (e && !IMPORTANT.includes(e)) return [];
+  const out = new Set();
+  Object.keys(WEAPON_DUNGEON).forEach(k => {
+    const [ka, ke] = k.split("|");
+    if ((!a || ka === a) && (!e || ke === e)) WEAPON_DUNGEON[k].forEach(d => out.add(d));
+  });
+  Object.keys(DROPS).forEach(d => {
+    if (DROPS[d].some(([name, attrs]) => candsOf(name, attrs, a, e).length > 0)) out.add(d);
+  });
+  return [...out];
+}
+
+function rewardOK(r, a, e) {
+  if (!a && !e) return false;
+  if (e && !IMPORTANT.includes(e)) return false;
+  const pieceHit = r.pieces.some(p => candsOf(p, null, a, e).length > 0);
+  const statHit = r.stats.some(s => {
+    const [sa, se] = s.split("|");
+    if (a && sa !== a) return false;
+    return statCands(sa, se).some(n => wpnCand(n, sa, e));
+  });
+  return pieceHit || statHit;
+}
+
+function calc(a, e) {
+  return { dungeons: dungeonsFor(a, e), rewards: REWARDS.filter(r => rewardOK(r, a, e)).map(r => r.name) };
+}
+function available(a, e) {
+  const c = calc(a, e);
+  return c.dungeons.length + c.rewards.length > 0;
+}
+// 우선순위: 세트 효과(3) > 기본 옵션(2) > 성장 옵션(1)
+function prio(n, e) {
+  if (!e) return 0;
+  if (ACC[n]) {
+    if (isUp(n)) return setHas(ACC[n].set, e) ? 3 : 0; // 상의·하의는 세트 효과만 의미 있음 (승급은 보너스)
+    if (setHas(ACC[n].set, e)) return 3;
+    if (ACC[n].P.includes(e)) return 2;
+    return ACC[n].G.some(g => g.e === e) ? 1 : 0;
+  }
+  if (WPN[n]) {
+    if (e === "armor") return 0; // 무기에는 아머 파괴 옵션이 없음
+    if (WPN[n].P.includes(e)) return 2;
+    return WPN[n].G.some(g => g.e === e) ? 1 : 0;
+  }
+  return 0;
+}
+// 표시용 배지
+function accBadge(n, e) {
+  if (!e) return "";
+  const p = prio(n, e);
+  if (p === 3) return " · 세트";
+  if (p === 2) return " · 기본";
+  const st = ACC[n].G.filter(g => g.e === e).map(g => g.s);
+  return st.length ? " · " + Math.min(...st) + "성~" : "";
+}
+function wpnBadge(n, e) {
+  if (!e || e === "armor") return "";
+  if (WPN[n].P.includes(e)) return " · 기본";
+  const st = WPN[n].G.filter(g => g.e === e).map(g => g.s);
+  return st.length ? " · " + Math.min(...st) + "성~" : "";
+}
+// 던전·위기토벌 점수 (가장 높은 우선순위 장비 기준)
+function dungeonScore(d, a, e) {
+  let best = 0;
+  (DROPS[d] || []).forEach(([name, attrs]) => candsOf(name, attrs, a, e).forEach(n => { best = Math.max(best, prio(n, e)); }));
+  Object.keys(WEAPON_DUNGEON).forEach(k => {
+    const [ka, ke] = k.split("|");
+    if (!WEAPON_DUNGEON[k].includes(d) || (a && ka !== a) || (e && ke !== e)) return;
+    Object.keys(WPN).filter(n => WPN[n].attr === ka && wpnHas(n, ke)).forEach(n => { best = Math.max(best, prio(n, e)); });
+  });
+  return best;
+}
+function rewardScore(r, a, e) {
+  let best = 0;
+  r.pieces.forEach(p => candsOf(p, null, a, e).forEach(n => { best = Math.max(best, prio(n, e)); }));
+  r.stats.forEach(st => {
+    const [sa, se] = st.split("|");
+    if (a && sa !== a) return;
+    statCands(sa, se).filter(n => wpnCand(n, sa, e)).forEach(n => { best = Math.max(best, prio(n, e)); });
+  });
+  return best;
+}
+// 한 줄 요약
+function whyText(score, e) {
+  if (!e) return "선택한 속성의 장비가 있어요";
+  return score === 3 ? "세트 효과 장비가 있어 가장 먼저 보여요"
+    : score === 2 ? "기본 옵션으로 나오는 장비가 있어요"
+    : score === 1 ? "성장 옵션으로만 나오는 장비예요"
+    : "조건에 맞는 장비가 적어요";
+}
+// 던전·위기토벌을 우선순위가 높은 순으로 정렬 (같으면 원래 순서 유지)
+function rankDungeons(a, e) {
+  return dungeonsFor(a, e).map((d, i) => ({ d, i, s: dungeonScore(d, a, e) })).sort((x, y) => y.s - x.s || x.i - y.i).map(x => x.d);
+}
+function rankRewards(a, e) {
+  return REWARDS.filter(r => rewardOK(r, a, e)).map((r, i) => ({ r, i, s: rewardScore(r, a, e) })).sort((x, y) => y.s - x.s || x.i - y.i).map(x => x.r.name);
+}
+function hitAcc(n, a, e) { return ACC[n].attr === a && (!e || accHas(n, e) || setHas(ACC[n].set, e)); }
+function hitWpn(n, a, e) { return WPN[n].attr === a && (!e || wpnHas(n, e)); }
+const effects = EFFECTS;
+</script>
+<script>
+const INFO = {"적염의 별": {"kind": "귀걸이", "base": "공격력 15%, 불 속성 피해 18%", "opts": [{"n": "기세 누적", "t": "기본 공격력 +50pt / 2성 공격력 +100pt / 4성 공격력 +190pt"}, {"n": "초월 치명타율", "t": "1성 초월 치명타율 +1.7% / 3성 초월 치명타율 +2.2% / 5성 초월 치명타율 +4.3%"}, {"n": "스트라이크·피해 증가", "t": "6성 액티브 스킬 및 궁극 스킬 피해 +4.5%"}]}, "물새의 지저귐": {"kind": "귀걸이", "base": "공격력 15%, 바람 속성 피해 18%", "opts": [{"n": "기세 누적", "t": "기본 공격력 +50pt"}, {"n": "초월 치명타율", "t": "1성 초월 치명타율 +1.7% / 3성 초월 치명타율 +2.2% / 5성 초월 치명타율 +3%"}, {"n": "관통·피해 증가", "t": "2성 일반 공격 및 강공 피해 +3.5% / 6성 일반 공격 및 강공 피해 +4.5%"}, {"n": "초월·강공의 칼날", "t": "4성 강공 시 자신의 초월 강도 +18pt (15초, 최대 4중첩), 최대 중첩 시 초월 치명타율 +3%"}]}, "불꽃의 개화": {"kind": "반지", "base": "초월 강도 160, 불 속성 피해 18%", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9%"}, {"n": "생기", "t": "1성 HP +300pt / 2성 HP +550pt"}, {"n": "절체절명", "t": "3성 완벽 회피 시 공격력 +2% (15초, 최대 3중첩) / 5성 완벽 회피 시 공격력 +3% (15초, 최대 3중첩) / 6성 완벽 회피 시 공격력 +5.5% (15초, 최대 3중첩)"}, {"n": "초월 강도", "t": "4성 초월 강도 +35pt"}]}, "유리구름": {"kind": "반지", "base": "초월 강도 160, 바람 속성 피해 18%", "opts": [{"n": "생기", "t": "기본 HP +400pt / 2성 HP +550pt"}, {"n": "초월 강도", "t": "1성 초월 강도 +30pt / 3성 초월 강도 +35pt / 5성 초월 강도 +50pt"}, {"n": "초월·강공의 칼날", "t": "4성 강공 시 초월 강도 +18pt (15초, 최대 4중첩), 최대 중첩 시 초월 치명타율 +3% / 6성 강공 시 초월 강도 +36pt (15초, 최대 4중첩), 최대 중첩 시 초월 치명타율 +6%"}]}, "번개 사냥꾼": {"kind": "귀걸이", "base": "초월 강도 160, 번개 속성 피해 18%", "opts": [{"n": "악의 침식", "t": "기본 HP -1.5%, 방어 관통 +4.5% / 5성 HP -2.5%, 방어 관통 +8%"}, {"n": "초월 치명타율", "t": "1성 초월 치명타율 +1.7% / 3성 초월 치명타율 +2.2% / 4성 초월 치명타율 +4.3%"}, {"n": "별의 움직임·초월", "t": "2성 교체 등장 시 초월 강도 +60pt, 초월 치명타율 +3% (15초) / 6성 교체 등장 시 초월 강도 +85pt, 초월 치명타율 +4% (15초)"}]}, "서리달 비녀": {"kind": "귀걸이", "base": "초월 강도 160, 얼음 속성 피해 18%", "opts": [{"n": "기세 누적", "t": "기본 공격력 +50pt / 3성 공격력 +70pt"}, {"n": "급변", "t": "1성 액티브 스킬 쿨타임 -1.5% / 6성 액티브 스킬 쿨타임 -2%"}, {"n": "초월 강도", "t": "2성 초월 강도 +30pt / 4성 초월 강도 +50pt"}, {"n": "악의 침식", "t": "5성 HP -1%, 방어 관통 +3.5%"}]}, "숲의 속삭임": {"kind": "귀걸이", "base": "초월 강도 160, 바람 속성 피해 18%", "opts": [{"n": "초월 치명타율", "t": "기본 초월 치명타율 +2.2% / 2성 초월 치명타율 +3% / 4성 초월 치명타율 +4.3%"}, {"n": "관통·피해 증가", "t": "1성 일반 공격 및 강공 피해 +3.5% / 3성 일반 공격 및 강공 피해 +6% / 5성 일반 공격 및 강공 피해 +8%"}, {"n": "스트라이크·피해 증가", "t": "6성 액티브 스킬 및 궁극 스킬 피해 +4.5%"}]}, "번갯깃 질주": {"kind": "반지", "base": "쿨타임 감소 5%, 번개 속성 피해 18%", "opts": [{"n": "초월 강도", "t": "기본 초월 강도 +35pt / 4성 초월 강도 +70pt"}, {"n": "초월 치명타율", "t": "1성 초월 치명타율 +1.7% / 3성 초월 치명타율 +2.2%"}, {"n": "스트라이크·피해 증가", "t": "2성 액티브 스킬 및 궁극 스킬 피해 +3.5% / 5성 액티브 스킬 및 궁극 스킬 피해 +4.5%"}, {"n": "별의 움직임·초월", "t": "6성 교체 등장 시 초월 강도 +85pt, 초월 치명타율 +4% (15초)"}]}, "빙하의 단절": {"kind": "반지", "base": "쿨타임 감소 5%, 얼음 속성 피해 18%", "opts": [{"n": "초월 치명타율", "t": "기본 초월 치명타율 +2.2% / 2성 초월 치명타율 +3%"}, {"n": "급변", "t": "1성 액티브 스킬 쿨타임 -1.5% / 3성 액티브 스킬 쿨타임 -2%"}, {"n": "절체절명", "t": "4성 완벽 회피 시 공격력 +3% (15초, 최대 3중첩) / 6성 완벽 회피 시 공격력 +5.5% (15초, 최대 3중첩)"}, {"n": "악의 침식", "t": "5성 HP -1.5%, 방어 관통 +4.5%"}]}, "녹지의 노래": {"kind": "반지", "base": "쿨타임 감소 5%, 바람 속성 피해 18%", "opts": [{"n": "초월 강도", "t": "기본 초월 강도 +35pt / 4성 초월 강도 +70pt"}, {"n": "초월 치명타율", "t": "1성 초월 치명타율 +1.7% / 3성 초월 치명타율 +2.2%"}, {"n": "스트라이크·피해 증가", "t": "2성 액티브 스킬 및 궁극 스킬 피해 +3.5% / 5성 액티브 스킬 및 궁극 스킬 피해 +4.5%"}, {"n": "관통·피해 증가", "t": "6성 일반 공격 및 강공 피해 +4.5%"}]}, "서광의 강림": {"kind": "귀걸이", "base": "공격력 15%, 빛 속성 피해 18%", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9%"}, {"n": "내력 관통 피해", "t": "1성 치명타 피해 +4% / 3성 치명타 피해 +5% / 5성 치명타 피해 +10% / 6성 치명타 피해 +20%"}, {"n": "예리한 수비", "t": "2성 방어력 +5pt, 치명타 피해 +5% / 4성 방어력 +7pt, 치명타 피해 +7%"}]}, "피안의 그림자": {"kind": "귀걸이", "base": "공격력 15%, 어둠 속성 피해 18%", "opts": [{"n": "강체", "t": "기본 HP +4.5%"}, {"n": "내력 관통 피해", "t": "1성 치명타 피해 +4% / 3성 치명타 피해 +5% / 5성 치명타 피해 +10% / 6성 치명타 피해 +20%"}, {"n": "예리한 수비", "t": "2성 방어력 +5pt, 치명타 피해 +5%"}, {"n": "내력 관통·기세 누적", "t": "4성 일반 공격으로 치명타 발동 시 자신의 공격력 +1%, 치명타 피해 +1.5% (15초, 최대 5중첩)"}]}, "태양의 여정": {"kind": "귀걸이", "base": "공격력 15%, 불 속성 피해 18%", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9%"}, {"n": "내력 관통 피해", "t": "1성 치명타 피해 +4% / 3성 치명타 피해 +5% / 5성 치명타 피해 +10% / 6성 치명타 피해 +20%"}, {"n": "관통·피해 증가", "t": "2성 일반 공격 및 강공 피해 +3.5% / 4성 일반 공격 및 강공 피해 +4.5%"}]}, "샛별의 비상": {"kind": "반지", "base": "치명타 피해 14.5%, 빛 속성 피해 18%", "opts": [{"n": "강체", "t": "기본 HP +4.5%"}, {"n": "내력 관통", "t": "1성 치명타율 +2% / 3성 치명타율 +2.5% / 4성 치명타율 +5% / 5성 치명타율 +10%"}, {"n": "별의 움직임·내력 관통", "t": "2성 교체 등장 시 치명타율 +3.5%, 치명타 피해 +7% (15초) / 6성 교체 등장 시 치명타율 +7%, 치명타 피해 +14% (15초)"}]}, "흩어진 달빛": {"kind": "반지", "base": "치명타 피해 14.5%, 어둠 속성 피해 18%", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9%"}, {"n": "내력 관통", "t": "1성 치명타율 +2% / 3성 치명타율 +2.5% / 5성 치명타율 +5% / 6성 치명타율 +10%"}, {"n": "맹공", "t": "2성 공격력 +3.5%"}, {"n": "내력 관통·기세 누적", "t": "4성 일반 공격으로 치명타 발동 시 자신의 공격력 +1%, 치명타 피해 +1.5% (15초, 최대 5중첩)"}]}, "작열의 길": {"kind": "반지", "base": "치명타 피해 14.5%, 불 속성 피해 18%", "opts": [{"n": "강체", "t": "기본 HP +4.5%"}, {"n": "내력 관통", "t": "1성 치명타율 +2.5% / 3성 치명타율 +3.5% / 5성 치명타율 +5% / 6성 치명타율 +10%"}, {"n": "관통·피해 증가", "t": "2성 일반 공격 및 강공 피해 +4.5% / 4성 일반 공격 및 강공 피해 +8%"}]}, "돌의 심장": {"kind": "귀걸이", "base": "치명타 피해 14.5%, 땅 속성 피해 18%", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9% / 5성 방어력 +12%"}, {"n": "내력 관통 피해", "t": "1성 치명타 피해 +4% / 3성 치명타 피해 +5% / 4성 치명타 피해 +10% / 6성 치명타 피해 +15%"}, {"n": "사투", "t": "2성 방어력 -1%, 치명타율 +2.5%"}]}, "밤에 피어난 꽃": {"kind": "귀걸이", "base": "치명타 피해 14.5%, 어둠 속성 피해 18%", "opts": [{"n": "내력 관통", "t": "기본 치명타율 +2.5%"}, {"n": "예리한 수비", "t": "1성 방어력 +5pt, 치명타 피해 +5% / 3성 방어력 +7pt, 치명타 피해 +7% / 5성 방어력 +10pt, 치명타 피해 +9.5%"}, {"n": "관통·피해 증가", "t": "2성 일반 공격 및 강공 피해 +3.5% / 4성 일반 공격 및 강공 피해 +4.5% / 6성 일반 공격 및 강공 피해 +6%"}]}, "구천의 뇌성": {"kind": "귀걸이", "base": "치명타 피해 14.5%, 번개 속성 피해 18%", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9%"}, {"n": "내력 관통 피해", "t": "1성 치명타 피해 +4% / 3성 치명타 피해 +5% / 4성 치명타 피해 +10% / 6성 치명타 피해 +15%"}, {"n": "사투", "t": "2성 방어력 -1%, 치명타율 +2.5% / 5성 방어력 -1.5%, 치명타율 +3%"}]}, "산의 뼈": {"kind": "반지", "base": "에너지 회복 증폭 15%, 땅 속성 피해 18%", "opts": [{"n": "강체", "t": "기본 HP +4.5% / 3성 HP +6%"}, {"n": "내력 관통 피해", "t": "1성 치명타 피해 +4% / 5성 치명타 피해 +7% / 6성 치명타 피해 +15%"}, {"n": "절체절명", "t": "2성 완벽 회피 시 공격력 +2% (15초, 최대 3중첩) / 4성 완벽 회피 시 공격력 +4% (15초, 최대 3중첩)"}]}, "밤에 뜨는 달": {"kind": "반지", "base": "에너지 회복 증폭 15%, 어둠 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5%"}, {"n": "내력 관통", "t": "1성 치명타율 +2% / 3성 치명타율 +2.5%"}, {"n": "관통·피해 증가", "t": "2성 일반 공격 및 강공 피해 +3.5% / 4성 일반 공격 및 강공 피해 +4.5% / 6성 일반 공격 및 강공 피해 +6%"}, {"n": "사투", "t": "5성 방어력 -1%, 치명타율 +2.5%"}]}, "태양을 울리는 벼락": {"kind": "반지", "base": "에너지 회복 증폭 15%, 번개 속성 피해 18%", "opts": [{"n": "생기", "t": "기본 HP +400pt"}, {"n": "내력 관통 피해", "t": "1성 치명타 피해 +4% / 3성 치명타 피해 +5% / 5성 치명타 피해 +7% / 6성 치명타 피해 +15%"}, {"n": "절체절명", "t": "2성 완벽 회피 시 공격력 +2% (15초, 최대 3중첩) / 4성 완벽 회피 시 공격력 +4% (15초, 최대 3중첩)"}]}, "격렬한 파도": {"kind": "귀걸이", "base": "HP 17.5%, 물 속성 피해 18%", "opts": [{"n": "생기", "t": "기본 HP +400pt / 3성 HP +550pt"}, {"n": "견고한 자태", "t": "1성 방어력 +30pt / 4성 방어력 +55pt"}, {"n": "강체", "t": "2성 HP +3.5% / 5성 HP +6%"}, {"n": "굳건한 방어", "t": "6성 방어력 +12%"}]}, "산악의 인장": {"kind": "귀걸이", "base": "물리 방어력 18.5%, 땅 속성 피해 18%", "opts": [{"n": "기세 누적", "t": "기본 공격력 +50pt / 2성 공격력 +70pt"}, {"n": "맹공", "t": "1성 공격력 +4.5% / 6성 공격력 +8%"}, {"n": "급변", "t": "3성 액티브 스킬 쿨타임 -1.5% / 5성 액티브 스킬 쿨타임 -2.5%"}, {"n": "에너지 응집", "t": "4성 궁극 에너지 회복 속도 +4%"}]}, "천격의 파도": {"kind": "반지", "base": "에너지 회복 증폭 15%, 물 속성 피해 18%", "opts": [{"n": "생기", "t": "기본 HP +400pt / 1성 HP +550pt / 3성 HP +1050pt / 5성 HP +1950pt"}, {"n": "강체", "t": "2성 HP +4.5%"}, {"n": "맹공", "t": "4성 공격력 +4.5% / 6성 공격력 +8%"}]}, "반석의 흔적": {"kind": "반지", "base": "에너지 회복 증폭 15%, 땅 속성 피해 18%", "opts": [{"n": "생기", "t": "기본 HP +400pt / 2성 HP +550pt"}, {"n": "견고한 자태", "t": "1성 방어력 +30pt / 3성 방어력 +55pt"}, {"n": "에너지 응집", "t": "4성 궁극 에너지 회복 속도 +4% / 6성 궁극 에너지 회복 속도 +7%"}, {"n": "강체", "t": "5성 HP +6%"}]}, "균열": {"kind": "귀걸이", "base": "공격력 15%, 번개 속성 피해 18%", "opts": [{"n": "강체", "t": "기본 HP +4.5% / 3성 HP +6%"}, {"n": "견고한 자태", "t": "1성 방어력 +30pt"}, {"n": "굳건한 방어", "t": "2성 방어력 +7% / 5성 방어력 +12%"}, {"n": "에너지 응집", "t": "4성 궁극 에너지 회복 속도 +3% / 6성 궁극 에너지 회복 속도 +4%"}]}, "서리꽃": {"kind": "귀걸이", "base": "공격력 15%, 얼음 속성 피해 18%", "opts": [{"n": "견고한 자태", "t": "기본 방어력 +40pt"}, {"n": "굳건한 방어", "t": "1성 방어력 +7% / 3성 방어력 +9% / 6성 방어력 +17%"}, {"n": "강체", "t": "2성 HP +3.5% / 5성 HP +4.5%"}, {"n": "맹공", "t": "4성 공격력 +4.5%"}]}, "창공의 화염": {"kind": "귀걸이", "base": "공격력 15%, 불 속성 피해 18%", "opts": [{"n": "강체", "t": "기본 HP +4.5% / 3성 HP +6%"}, {"n": "견고한 자태", "t": "1성 방어력 +30pt"}, {"n": "굳건한 방어", "t": "2성 방어력 +7% / 5성 방어력 +12%"}, {"n": "에너지 응집", "t": "4성 궁극 에너지 회복 속도 +3% / 6성 궁극 에너지 회복 속도 +4%"}]}, "빛의 송가": {"kind": "귀걸이", "base": "공격력 15%, 빛 속성 피해 18%", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9% / 3성 방어력 +12%"}, {"n": "견고한 자태", "t": "1성 방어력 +30pt"}, {"n": "관통·피해 증가", "t": "2성 일반 공격 및 강공 피해 +3.5% / 5성 일반 공격 및 강공 피해 +4.5%"}, {"n": "에너지 응집", "t": "4성 궁극 에너지 회복 속도 +3% / 6성 궁극 에너지 회복 속도 +5%"}]}, "숲과 바람의 맹약": {"kind": "귀걸이", "base": "공격력 15%, 바람 속성 피해 18%", "opts": [{"n": "강체", "t": "기본 HP +4.5% / 5성 HP +8.5%"}, {"n": "견고한 자태", "t": "1성 방어력 +30pt"}, {"n": "굳건한 방어", "t": "2성 방어력 +7% / 3성 방어력 +12%"}, {"n": "맹공", "t": "4성 공격력 +4.5% / 6성 공격력 +8%"}]}, "날카로운 마음": {"kind": "귀걸이", "base": "공격력 15%, 무속성 피해 18%", "opts": [{"n": "견고한 자태", "t": "기본 방어력 +40pt"}, {"n": "굳건한 방어", "t": "1성 방어력 +7% / 3성 방어력 +9% / 6성 방어력 +17%"}, {"n": "강체", "t": "2성 HP +3.5% / 5성 HP +4.5%"}, {"n": "맹공", "t": "4성 공격력 +4.5%"}]}, "부서진 별": {"kind": "반지", "base": "에너지 회복 증폭 15%, 번개 속성 피해 18%", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9% / 3성 방어력 +12%"}, {"n": "기세 누적", "t": "1성 공격력 +40pt / 4성 공격력 +70pt"}, {"n": "에너지 응집", "t": "2성 궁극 에너지 회복 속도 +3% / 5성 궁극 에너지 회복 속도 +4% / 6성 궁극 에너지 회복 속도 +7%"}]}, "잔설의 결정": {"kind": "반지", "base": "에너지 회복 증폭 15%, 얼음 속성 피해 18%", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9%"}, {"n": "맹공", "t": "1성 공격력 +3.5% / 3성 공격력 +4.5%"}, {"n": "에너지 응집", "t": "2성 궁극 에너지 회복 속도 +3% / 6성 궁극 에너지 회복 속도 +5%"}, {"n": "기세 누적", "t": "4성 공격력 +50pt / 5성 공격력 +100pt"}]}, "천궁의 작열": {"kind": "반지", "base": "에너지 회복 증폭 15%, 불 속성 피해 18%", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9% / 3성 방어력 +12%"}, {"n": "기세 누적", "t": "1성 공격력 +40pt / 4성 공격력 +70pt"}, {"n": "에너지 응집", "t": "2성 궁극 에너지 회복 속도 +3% / 5성 궁극 에너지 회복 속도 +4% / 6성 궁극 에너지 회복 속도 +7%"}]}, "빛의 기도": {"kind": "반지", "base": "에너지 회복 증폭 15%, 빛 속성 피해 18%", "opts": [{"n": "기세 누적", "t": "기본 공격력 +50pt / 4성 공격력 +100pt"}, {"n": "굳건한 방어", "t": "1성 방어력 +9% / 3성 방어력 +12%"}, {"n": "관통·피해 증가", "t": "2성 일반 공격 및 강공 피해 +3.5% / 5성 일반 공격 및 강공 피해 +4.5% / 6성 일반 공격 및 강공 피해 +8%"}]}, "숲의 기원": {"kind": "반지", "base": "에너지 회복 증폭 15%, 바람 속성 피해 18%", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9% / 3성 방어력 +12%"}, {"n": "기세 누적", "t": "1성 공격력 +40pt / 4성 공격력 +70pt"}, {"n": "에너지 응집", "t": "2성 궁극 에너지 회복 속도 +3% / 5성 궁극 에너지 회복 속도 +4% / 6성 궁극 에너지 회복 속도 +7%"}]}, "용맹한 수호": {"kind": "반지", "base": "에너지 회복 증폭 15%, 무속성 피해 18%", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9%"}, {"n": "맹공", "t": "1성 공격력 +3.5% / 3성 공격력 +4.5%"}, {"n": "에너지 응집", "t": "2성 궁극 에너지 회복 속도 +3% / 6성 궁극 에너지 회복 속도 +5%"}, {"n": "기세 누적", "t": "4성 공격력 +50pt / 5성 공격력 +100pt"}]}, "순풍의 순시": {"kind": "귀걸이", "base": "강인성 파괴치 90, 바람 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5%"}, {"n": "기세 누적", "t": "1성 공격력 +40pt / 6성 공격력 +70pt"}, {"n": "내력 관통", "t": "2성 치명타율 +2% / 4성 치명타율 +2.5%"}, {"n": "관통·피해 증가", "t": "3성 일반 공격 및 강공 피해 +3.5% / 5성 일반 공격 및 강공 피해 +4.5%"}]}, "명야의 쇄혼": {"kind": "귀걸이", "base": "강인성 파괴치 90, 어둠 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5%"}, {"n": "기세 누적", "t": "1성 공격력 +40pt / 4성 공격력 +70pt"}, {"n": "내력 관통", "t": "2성 치명타율 +2% / 5성 치명타율 +2.5%"}, {"n": "스트라이크·피해 증가", "t": "3성 액티브 스킬 및 궁극 스킬 피해 +3.5% / 6성 액티브 스킬 및 궁극 스킬 피해 +4.5%"}]}, "낙뢰의 심판": {"kind": "귀걸이", "base": "강인성 파괴치 90, 번개 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5%"}, {"n": "패기 폭발", "t": "1성 HP +2%, 공격력 +4.5% / 3성 HP +3%, 공격력 +6% / 4성 HP +5.5%, 공격력 +10.5% / 6성 HP +7%, 공격력 +13.5%"}, {"n": "내력 관통", "t": "2성 치명타율 +2% / 5성 치명타율 +2.5%"}]}, "순풍의 여행": {"kind": "반지", "base": "공격력 15%, 바람 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5% / 1성 공격력 +5.8% / 3성 공격력 +8%"}, {"n": "관통·피해 증가", "t": "2성 일반 공격 및 강공 피해 +3.5% / 4성 일반 공격 및 강공 피해 +4.5% / 5성 일반 공격 및 강공 피해 +6% / 6성 일반 공격 및 강공 피해 +8%"}]}, "천둥의 심판": {"kind": "반지", "base": "공격력 15%, 번개 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5% / 5성 공격력 +8%"}, {"n": "기세 누적", "t": "1성 공격력 +40pt / 3성 공격력 +50pt"}, {"n": "패기 폭발", "t": "2성 HP +2%, 공격력 +4.5% / 4성 HP +4%, 공격력 +7.5% / 6성 HP +7%, 공격력 +13.5%"}]}, "명야의 상심": {"kind": "반지", "base": "공격력 15%, 어둠 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5% / 5성 공격력 +8%"}, {"n": "스트라이크·피해 증가", "t": "1성 액티브 스킬 및 궁극 스킬 피해 +3.5% / 3성 액티브 스킬 및 궁극 스킬 피해 +4.5% / 4성 액티브 스킬 및 궁극 스킬 피해 +8%"}, {"n": "관통·피해 증가", "t": "2성 일반 공격 및 강공 피해 +3.5% / 6성 일반 공격 및 강공 피해 +4.5%"}]}, "심연의 매장": {"kind": "귀걸이", "base": "강인성 파괴치 90, 물 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5%"}, {"n": "기세 누적", "t": "1성 공격력 +40pt / 3성 공격력 +50pt / 4성 공격력 +70pt / 6성 공격력 +100pt"}, {"n": "내력 관통", "t": "2성 치명타율 +2% / 5성 치명타율 +2.5%"}]}, "깊은 달의 인장": {"kind": "귀걸이", "base": "강인성 파괴치 90, 땅 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5%"}, {"n": "강체", "t": "1성 HP +3.5% / 2성 HP +6% / 4성 HP +8.5% / 5성 HP +12%"}, {"n": "내력 관통", "t": "3성 치명타율 +2% / 6성 치명타율 +2.5%"}]}, "그을린 험로": {"kind": "귀걸이", "base": "강인성 파괴치 90, 불 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5%"}, {"n": "강체", "t": "1성 HP +3.5% / 3성 HP +4.5% / 5성 HP +6%"}, {"n": "내력 관통", "t": "2성 치명타율 +2% / 4성 치명타율 +2.5% / 6성 치명타율 +3.5%"}]}, "가라앉은 절벽": {"kind": "반지", "base": "에너지 회복 증폭 15%, 물 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5% / 2성 공격력 +5.8% / 3성 공격력 +8%"}, {"n": "강체", "t": "1성 HP +3.5% / 5성 HP +6%"}, {"n": "별의 움직임·내력 관통", "t": "4성 교체 등장 시 치명타율 +3.5%, 치명타 피해 +7% (15초) / 6성 교체 등장 시 치명타율 +7%, 치명타 피해 +14% (15초)"}]}, "차가운 일조": {"kind": "반지", "base": "에너지 회복 증폭 15%, 땅 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5% / 2성 공격력 +5.8% / 5성 공격력 +8%"}, {"n": "견고한 자태", "t": "1성 방어력 +30pt / 3성 방어력 +55pt"}, {"n": "별의 움직임·내력 관통", "t": "4성 교체 등장 시 치명타율 +3.5%, 치명타 피해 +7% (15초) / 6성 교체 등장 시 치명타율 +7%, 치명타 피해 +14% (15초)"}]}, "붉은 잔재": {"kind": "반지", "base": "에너지 회복 증폭 15%, 불 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5% / 2성 공격력 +5.8% / 5성 공격력 +8%"}, {"n": "견고한 자태", "t": "1성 방어력 +30pt / 3성 방어력 +55pt"}, {"n": "별의 움직임·내력 관통", "t": "4성 교체 등장 시 치명타율 +3.5%, 치명타 피해 +7% (15초) / 6성 교체 등장 시 치명타율 +7%, 치명타 피해 +14% (15초)"}]}, "샘물의 선물": {"kind": "귀걸이", "base": "치료 효과 20%, 물 속성 피해 18%", "opts": [{"n": "강체", "t": "기본 HP +4.5% / 2성 HP +6% / 4성 HP +12%"}, {"n": "견고한 자태", "t": "1성 방어력 +30pt"}, {"n": "에너지 응집", "t": "3성 궁극 에너지 회복 속도 +3% / 5성 궁극 에너지 회복 속도 +5%"}, {"n": "굳건한 방어", "t": "6성 방어력 +12%"}]}, "수해의 계약": {"kind": "귀걸이", "base": "치료 효과 20%, 나무 속성 피해 18%", "opts": [{"n": "견고한 자태", "t": "기본 방어력 +40pt"}, {"n": "강체", "t": "1성 HP +3.5% / 5성 HP +6%"}, {"n": "기세 누적", "t": "2성 공격력 +40pt / 4성 공격력 +50pt"}, {"n": "급변", "t": "3성 액티브 스킬 쿨타임 -1.5%"}, {"n": "패기 폭발", "t": "6성 HP +3%, 공격력 +6%"}]}, "광휘의 메아리": {"kind": "귀걸이", "base": "치료 효과 20%, 빛 속성 피해 18%", "opts": [{"n": "생기", "t": "기본 HP +400pt / 4성 HP +750pt"}, {"n": "강체", "t": "1성 HP +3.5% / 3성 HP +4.5%"}, {"n": "견고한 자태", "t": "2성 방어력 +30pt / 5성 방어력 +55pt / 6성 방어력 +105pt"}]}, "끝없는 물결": {"kind": "반지", "base": "쿨타임 감소 5%, 물 속성 피해 18%", "opts": [{"n": "기세 누적", "t": "기본 공격력 +50pt"}, {"n": "생기", "t": "1성 HP +300pt / 3성 HP +400pt / 5성 HP +550pt"}, {"n": "급변", "t": "2성 액티브 스킬 쿨타임 -1.5% / 4성 액티브 스킬 쿨타임 -2.5%"}, {"n": "패기 폭발", "t": "6성 HP +3%, 공격력 +6%"}]}, "푸른 덩굴의 예찬": {"kind": "반지", "base": "쿨타임 감소 5%, 나무 속성 피해 18%", "opts": [{"n": "생기", "t": "기본 HP +400pt / 5성 HP +750pt"}, {"n": "기세 누적", "t": "1성 공격력 +40pt / 4성 공격력 +70pt"}, {"n": "견고한 자태", "t": "2성 방어력 +30pt / 3성 방어력 +55pt"}, {"n": "급변", "t": "6성 액티브 스킬 쿨타임 -2%"}]}, "광휘의 은총": {"kind": "반지", "base": "쿨타임 감소 5%, 빛 속성 피해 18%", "opts": [{"n": "강체", "t": "기본 HP +4.5% / 2성 HP +6% / 5성 HP +12%"}, {"n": "생기", "t": "1성 HP +300pt / 3성 HP +550pt"}, {"n": "패기 폭발", "t": "4성 HP +3%, 공격력 +6% / 6성 HP +5.5%, 공격력 +10.5%"}]}, "비취의 숨결": {"kind": "귀걸이", "base": "HP 17.5%, 나무 속성 피해 18%", "opts": [{"n": "생기", "t": "기본 HP +400pt / 5성 HP +750pt"}, {"n": "강체", "t": "1성 HP +3.5% / 2성 HP +4.5%"}, {"n": "에너지 응집", "t": "3성 궁극 에너지 회복 속도 +3% / 6성 궁극 에너지 회복 속도 +4%"}, {"n": "견고한 자태", "t": "4성 방어력 +40pt"}]}, "일월의 윤회": {"kind": "귀걸이", "base": "HP 17.5%, 빛 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5% / 3성 공격력 +5.8%"}, {"n": "기세 누적", "t": "1성 공격력 +40pt"}, {"n": "급변", "t": "2성 액티브 스킬 쿨타임 -1.5% / 4성 액티브 스킬 쿨타임 -2.5%"}, {"n": "에너지 응집", "t": "5성 궁극 에너지 회복 속도 +3%"}, {"n": "내력 관통", "t": "6성 치명타율 +2.5%"}]}, "푸른 생명력": {"kind": "반지", "base": "에너지 회복 증폭 15%, 나무 속성 피해 18%", "opts": [{"n": "강체", "t": "기본 HP +4.5% / 5성 HP +8.5%"}, {"n": "견고한 자태", "t": "1성 방어력 +30pt / 3성 방어력 +40pt / 4성 방어력 +75pt"}, {"n": "에너지 응집", "t": "2성 궁극 에너지 회복 속도 +3% / 6성 궁극 에너지 회복 속도 +4%"}]}, "은하의 물결": {"kind": "반지", "base": "에너지 회복 증폭 15%, 빛 속성 피해 18%", "opts": [{"n": "생기", "t": "기본 HP +400pt / 2성 HP +550pt"}, {"n": "맹공", "t": "1성 공격력 +3.5% / 3성 공격력 +5.8% / 5성 공격력 +8%"}, {"n": "내력 관통", "t": "4성 치명타율 +2.5% / 6성 치명타율 +5%"}]}, "새벽을 여는 빛": {"kind": "스태프", "base": "공격력 15%, 빛 속성 피해 18%", "opts": [{"n": "내력 관통", "t": "기본 치명타율 +2.5% / 2성 치명타율 +3.5% / 5성 치명타율 +5%"}, {"n": "별의 움직임·내력 관통", "t": "1성 교체 등장 시 치명타율 +3.5%, 치명타 피해 +7% (15초) / 3성 교체 등장 시 치명타율 +5%, 치명타 피해 +10% (15초) / 6성 교체 등장 시 치명타율 +7%, 치명타 피해 +14% (15초)"}, {"n": "예리한 수비", "t": "4성 방어력 +7pt, 치명타 피해 +7%"}]}, "흑야의 꽃": {"kind": "스태프", "base": "공격력 15%, 어둠 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5% / 2성 공격력 +5.8%"}, {"n": "예리한 수비", "t": "1성 방어력 +5pt, 치명타 피해 +5% / 3성 방어력 +7pt, 치명타 피해 +7% / 5성 방어력 +10pt, 치명타 피해 +9.5%"}, {"n": "내력 관통", "t": "4성 치명타율 +2.5%"}, {"n": "내력 관통·기세 누적", "t": "6성 일반 공격 치명타 발동 시 자신의 공격력 +1%, 치명타 피해 +1.5% (15초, 최대 5중첩)"}]}, "광야의 태양": {"kind": "대태도", "base": "공격력 15%, 불 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5% / 2성 공격력 +5.8% / 5성 공격력 +8%"}, {"n": "관통·피해 증가", "t": "1성 일반 공격 및 강공 피해 +3.5% / 3성 일반 공격 및 강공 피해 +4.5% / 6성 일반 공격 및 강공 피해 +8%"}, {"n": "내력 관통", "t": "4성 치명타율 +2.5%"}]}, "자연의 절단": {"kind": "스태프", "base": "공격력 15%, 땅 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5% / 3성 공격력 +5.8% / 5성 공격력 +8%"}, {"n": "사투", "t": "1성 방어력 -1%, 치명타율 +2.5% / 6성 방어력 -2%, 치명타율 +4%"}, {"n": "절체절명", "t": "2성 완벽 회피 시 공격력 +2% (15초, 최대 3중첩) / 4성 완벽 회피 시 공격력 +4% (15초, 최대 3중첩)"}]}, "조수의 소리": {"kind": "스태프", "base": "공격력 15%, 물 속성 피해 18%", "opts": [{"n": "생기", "t": "기본 HP +400pt / 3성 HP +550pt / 5성 HP +750pt"}, {"n": "사투", "t": "1성 방어력 -1%, 치명타율 +2.5% / 6성 방어력 -2%, 치명타율 +4%"}, {"n": "절체절명", "t": "2성 완벽 회피 시 공격력 +2% (15초, 최대 3중첩) / 4성 완벽 회피 시 공격력 +4% (15초, 최대 3중첩)"}]}, "절단의 벼락": {"kind": "스태프", "base": "에너지 회복 증폭 15%, 번개 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5% / 6성 공격력 +8%"}, {"n": "기세 누적", "t": "1성 공격력 +40pt / 3성 공격력 +50pt / 5성 공격력 +70pt"}, {"n": "내력 관통", "t": "2성 치명타율 +2% / 4성 치명타율 +2.5%"}]}, "뇌극": {"kind": "검", "base": "초월 강도 160, 번개 속성 피해 18%", "opts": [{"n": "초월 강도", "t": "기본 초월 강도 +35pt / 2성 초월 강도 +50pt"}, {"n": "기세 누적", "t": "1성 공격력 +40pt / 3성 공격력 +50pt / 5성 공격력 +70pt"}, {"n": "스트라이크·피해 증가", "t": "4성 액티브 스킬 및 궁극 스킬 피해 +4.5% / 6성 액티브 스킬 및 궁극 스킬 피해 +8%"}]}, "풍운의 노래": {"kind": "대도", "base": "공격력 15%, 바람 속성 피해 18%", "opts": [{"n": "초월 강도", "t": "기본 초월 강도 +35pt / 2성 초월 강도 +50pt"}, {"n": "기세 누적", "t": "1성 공격력 +40pt"}, {"n": "스트라이크·피해 증가", "t": "3성 액티브 스킬 및 궁극 스킬 피해 +3.5% / 5성 액티브 스킬 및 궁극 스킬 피해 +4.5%"}, {"n": "관통·피해 증가", "t": "4성 일반 공격 및 강공 피해 +4.5% / 6성 일반 공격 및 강공 피해 +8%"}]}, "불멸의 불꽃": {"kind": "쌍도", "base": "에너지 회복 증폭 15%, 불 속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5% / 2성 공격력 +5.8% / 5성 공격력 +15%"}, {"n": "급변", "t": "1성 액티브 스킬 쿨타임 -1.5%"}, {"n": "굳건한 방어", "t": "3성 방어력 +9%"}, {"n": "초월 강도", "t": "4성 초월 강도 +50pt"}, {"n": "스트라이크·피해 증가", "t": "6성 액티브 스킬 및 궁극 스킬 피해 +3.5%"}]}, "영원한 서리": {"kind": "스태프", "base": "초월 강도 160, 얼음 속성 피해 18%", "opts": [{"n": "초월 강도", "t": "기본 초월 강도 +35pt / 1성 초월 강도 +50pt / 3성 초월 강도 +70pt"}, {"n": "초월 치명타율", "t": "2성 초월 치명타율 +1.7% / 6성 초월 치명타율 +3%"}, {"n": "절체절명", "t": "4성 완벽 회피 시 공격력 +2% (15초, 최대 3중첩) / 5성 완벽 회피 시 공격력 +3% (15초, 최대 3중첩)"}]}, "무광의 속삭임": {"kind": "단검", "base": "초월 강도 160, 어둠 속성 피해 18%", "opts": [{"n": "초월 강도", "t": "기본 초월 강도 +35pt / 1성 초월 강도 +50pt / 3성 초월 강도 +70pt"}, {"n": "초월 치명타율", "t": "2성 초월 치명타율 +1.7% / 6성 초월 치명타율 +3%"}, {"n": "기세 누적", "t": "4성 공격력 +40pt / 5성 공격력 +70pt"}]}, "고목의 계시": {"kind": "고서", "base": "에너지 회복 증폭 15%, 나무 속성 피해 18%", "opts": [{"n": "강체", "t": "기본 HP +4.5% / 1성 HP +6% / 3성 HP +8.5%"}, {"n": "생기", "t": "2성 HP +300pt / 5성 HP +550pt"}, {"n": "급변", "t": "4성 액티브 스킬 쿨타임 -1.5% / 6성 액티브 스킬 쿨타임 -2.5%"}]}, "광휘의 균열": {"kind": "대검", "base": "에너지 회복 증폭 15%, 빛 속성 피해 18%", "opts": [{"n": "기세 누적", "t": "기본 공격력 +50pt / 2성 공격력 +70pt"}, {"n": "맹공", "t": "1성 공격력 +3.5% / 4성 공격력 +5.8%"}, {"n": "에너지 응집", "t": "3성 궁극 에너지 회복 속도 +3% / 6성 궁극 에너지 회복 속도 +5%"}, {"n": "초월 치명타율", "t": "5성 초월 치명타율 +2.2%"}]}, "조수의 성서": {"kind": "고서", "base": "에너지 회복 증폭 15%, 물 속성 피해 18%", "opts": [{"n": "강체", "t": "기본 HP +4.5%"}, {"n": "기세 누적", "t": "1성 공격력 +40pt / 5성 공격력 +70pt"}, {"n": "굳건한 방어", "t": "2성 방어력 +7% / 3성 방어력 +12%"}, {"n": "패기 폭발", "t": "4성 HP +3%, 공격력 +6% / 6성 HP +5.5%, 공격력 +10.5%"}]}, "흠 없는 중검": {"kind": "중검", "base": "에너지 회복 증폭 15%, 무속성 피해 18%", "opts": [{"n": "맹공", "t": "기본 공격력 +4.5% / 2성 공격력 +5.8% / 5성 공격력 +15%"}, {"n": "급변", "t": "1성 액티브 스킬 쿨타임 -1.5%"}, {"n": "굳건한 방어", "t": "3성 방어력 +9%"}, {"n": "초월 강도", "t": "4성 초월 강도 +50pt"}, {"n": "스트라이크·피해 증가", "t": "6성 액티브 스킬 및 궁극 스킬 피해 +3.5%"}]}, "허공": {"kind": "검", "base": "공격력 15%, 얼음 속성 피해 18%", "opts": [{"n": "내력 관통", "t": "기본 치명타율 +2.5% / 2성 치명타율 +3.5% / 5성 치명타율 +5%"}, {"n": "별의 움직임·내력 관통", "t": "1성 교체 등장 시 치명타율 +3.5%, 치명타 피해 +7% (15초) / 3성 교체 등장 시 치명타율 +5%, 치명타 피해 +10% (15초) / 6성 교체 등장 시 치명타율 +7%, 치명타 피해 +14% (15초)"}, {"n": "예리한 수비", "t": "4성 방어력 +7pt, 치명타 피해 +7%"}]}, "성운의 공명": {"kind": "상의", "base": "HP 1575", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9% / 2성 방어력 +12% / 3성 방어력 +17% / 5성 방어력 +33%"}, {"n": "초월 강도", "t": "1성 초월 강도 +30pt / 4성 초월 강도 +50pt / 6성 초월 강도 +70pt"}]}, "별을 도는 바람": {"kind": "상의", "base": "HP 1575", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9% / 3성 방어력 +12% / 5성 방어력 +17%"}, {"n": "초월 강도", "t": "1성 초월 강도 +30pt / 6성 초월 강도 +50pt"}, {"n": "기세 누적", "t": "2성 공격력 +40pt / 4성 공격력 +70pt"}]}, "용사의 의지": {"kind": "상의", "base": "HP 1575", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9%"}, {"n": "맹공", "t": "1성 공격력 +3.5% / 3성 공격력 +4.5% / 5성 공격력 +5.8%"}, {"n": "예리한 수비", "t": "2성 방어력 +5pt, 치명타 피해 +5% / 4성 방어력 +7pt, 치명타 피해 +7% / 6성 방어력 +10pt, 치명타 피해 +9.5%"}]}, "전투 의지": {"kind": "상의", "base": "HP 1575", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9% / 2성 방어력 +12%"}, {"n": "맹공", "t": "1성 공격력 +3.5% / 3성 공격력 +4.5% / 5성 공격력 +5.8%"}, {"n": "사투", "t": "4성 방어력 -1.5%, 치명타율 +3% / 6성 방어력 -2%, 치명타율 +4%"}]}, "전장의 바람": {"kind": "상의", "base": "HP 1575", "opts": [{"n": "강체", "t": "기본 HP +4.5%"}, {"n": "견고한 자태", "t": "1성 방어력 +30pt / 3성 방어력 +40pt / 5성 방어력 +55pt"}, {"n": "패기 폭발", "t": "2성 HP +2%, 공격력 +4.5% / 4성 HP +3%, 공격력 +6% / 6성 HP +4%, 공격력 +7.5%"}]}, "규율의 시": {"kind": "상의", "base": "HP 1575", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9%"}, {"n": "견고한 자태", "t": "1성 방어력 +30pt / 3성 방어력 +40pt"}, {"n": "강체", "t": "2성 HP +4.5% / 5성 HP +6% / 6성 HP +12%"}, {"n": "기세 누적", "t": "4성 공격력 +50pt"}]}, "장벽을 가르는 찬가": {"kind": "상의", "base": "HP 1575", "opts": [{"n": "생기", "t": "기본 HP +400pt / 3성 HP +750pt"}, {"n": "기세 누적", "t": "1성 공격력 +40pt / 5성 공격력 +50pt / 6성 공격력 +70pt"}, {"n": "내력 관통", "t": "2성 치명타율 +2% / 4성 치명타율 +3.5%"}]}, "하늘의 결의": {"kind": "상의", "base": "HP 1575", "opts": [{"n": "생기", "t": "기본 HP +400pt / 3성 HP +550pt"}, {"n": "기세 누적", "t": "1성 공격력 +40pt / 5성 공격력 +50pt / 6성 공격력 +70pt"}, {"n": "내력 관통", "t": "2성 치명타율 +2% / 4성 치명타율 +3.5%"}]}, "수해의 그늘": {"kind": "상의", "base": "HP 1575", "opts": [{"n": "생기", "t": "기본 HP +400pt / 2성 HP +550pt"}, {"n": "견고한 자태", "t": "1성 방어력 +30pt / 3성 방어력 +40pt / 5성 방어력 +55pt"}, {"n": "패기 폭발", "t": "4성 HP +2%, 공격력 +4.5% / 6성 HP +3%, 공격력 +6%"}]}, "순환하는 별의 숨결": {"kind": "상의", "base": "HP 1575", "opts": [{"n": "기세 누적", "t": "기본 공격력 +50pt / 1성 공격력 +70pt"}, {"n": "급변", "t": "2성 액티브 스킬 쿨타임 -1.5% / 4성 액티브 스킬 쿨타임 -2.5%"}, {"n": "에너지 응집", "t": "3성 궁극 에너지 회복 속도 +3% / 6성 궁극 에너지 회복 속도 +5%"}, {"n": "굳건한 방어", "t": "5성 방어력 +12%"}]}, "마음의 메아리": {"kind": "하의", "base": "물리 방어력 74", "opts": [{"n": "생기", "t": "기본 HP +400pt / 3성 HP +550pt"}, {"n": "초월 치명타율", "t": "1성 초월 치명타율 +1.7% / 2성 초월 치명타율 +2.2% / 5성 초월 치명타율 +3%"}, {"n": "스트라이크·피해 증가", "t": "4성 액티브 스킬 및 궁극 스킬 피해 +4.5% / 6성 액티브 스킬 및 궁극 스킬 피해 +8%"}]}, "조율의 신발": {"kind": "하의", "base": "물리 방어력 74", "opts": [{"n": "초월 치명타율", "t": "기본 초월 치명타율 +2.2% / 3성 초월 치명타율 +3% / 5성 초월 치명타율 +4.3%"}, {"n": "악의 침식", "t": "1성 HP -1%, 방어 관통 +3.5% / 4성 HP -2%, 방어 관통 +6%"}, {"n": "급변", "t": "2성 액티브 스킬 쿨타임 -1.5% / 6성 액티브 스킬 쿨타임 -2%"}]}, "용사의 장": {"kind": "하의", "base": "물리 방어력 74", "opts": [{"n": "강체", "t": "기본 HP +4.5%"}, {"n": "맹공", "t": "1성 공격력 +3.5% / 3성 공격력 +4.5% / 5성 공격력 +5.8%"}, {"n": "예리한 수비", "t": "2성 방어력 +5pt, 치명타 피해 +5% / 4성 방어력 +7pt, 치명타 피해 +7% / 6성 방어력 +10pt, 치명타 피해 +9.5%"}]}, "개선의 소리": {"kind": "하의", "base": "물리 방어력 74", "opts": [{"n": "강체", "t": "기본 HP +4.5% / 2성 HP +6%"}, {"n": "맹공", "t": "1성 공격력 +3.5% / 3성 공격력 +4.5% / 5성 공격력 +5.8%"}, {"n": "사투", "t": "4성 방어력 -1.5%, 치명타율 +3% / 6성 방어력 -2%, 치명타율 +4%"}]}, "전의의 흔적": {"kind": "하의", "base": "물리 방어력 74", "opts": [{"n": "기세 누적", "t": "기본 공격력 +50pt / 5성 공격력 +70pt"}, {"n": "강체", "t": "1성 HP +3.5%"}, {"n": "맹공", "t": "2성 공격력 +3.5% / 3성 공격력 +4.5%"}, {"n": "패기 폭발", "t": "4성 HP +2%, 공격력 +4.5% / 6성 HP +4%, 공격력 +7.5%"}]}, "규율의 음": {"kind": "하의", "base": "물리 방어력 74", "opts": [{"n": "굳건한 방어", "t": "기본 방어력 +9%"}, {"n": "기세 누적", "t": "1성 공격력 +40pt"}, {"n": "맹공", "t": "2성 공격력 +3.5% / 4성 공격력 +5.8%"}, {"n": "견고한 자태", "t": "3성 방어력 +30pt / 6성 방어력 +55pt"}, {"n": "강체", "t": "5성 HP +4.5%"}]}, "바람을 가르는 칼날": {"kind": "하의", "base": "물리 방어력 74", "opts": [{"n": "강체", "t": "기본 HP +4.5% / 5성 HP +8.5%"}, {"n": "생기", "t": "1성 HP +300pt / 3성 HP +400pt"}, {"n": "내력 관통", "t": "2성 치명타율 +2% / 4성 치명타율 +2.5% / 6성 치명타율 +3.5%"}]}, "하늘의 합주": {"kind": "하의", "base": "물리 방어력 74", "opts": [{"n": "강체", "t": "기본 HP +4.5% / 3성 HP +6%"}, {"n": "생기", "t": "1성 HP +300pt / 4성 HP +550pt"}, {"n": "내력 관통", "t": "2성 치명타율 +2% / 5성 치명타율 +2.5% / 6성 치명타율 +3.5%"}]}, "아침 이슬의 유희": {"kind": "하의", "base": "물리 방어력 74", "opts": [{"n": "견고한 자태", "t": "기본 방어력 +40pt"}, {"n": "기세 누적", "t": "1성 공격력 +40pt"}, {"n": "강체", "t": "2성 HP +3.5% / 4성 HP +6%"}, {"n": "에너지 응집", "t": "3성 궁극 에너지 회복 속도 +3% / 5성 궁극 에너지 회복 속도 +5%"}, {"n": "패기 폭발", "t": "6성 HP +3%, 공격력 +6%"}]}, "빛나는 별의 숨결": {"kind": "하의", "base": "물리 방어력 74", "opts": [{"n": "기세 누적", "t": "기본 공격력 +50pt / 1성 공격력 +70pt"}, {"n": "생기", "t": "2성 HP +300pt / 4성 HP +550pt"}, {"n": "에너지 응집", "t": "3성 궁극 에너지 회복 속도 +3% / 6성 궁극 에너지 회복 속도 +5%"}, {"n": "굳건한 방어", "t": "5성 방어력 +12%"}]}};
+// ===== 화면 =====
+const SETINFO = {
+  "창공의 협주": ["초월 강도 +120pt", "각인 소모 시 자신의 초월 피해 +8% (15초, 최대 3중첩)"],
+  "별과 달의 소리": ["초월 치명타율 +8%", "교체 등장 시 자신의 초월 강도 +16% (30초), 초월 피해를 입히면 자신의 방어 관통 +8% (15초)"],
+  "숨겨진 칼날": ["치명타율 +8%", "치명타 피해를 입힐 경우 자신의 치명타 피해 +3.5% (15초, 10중첩)"],
+  "고양된 순례": ["공격력 +10%", "교체 등장 시 자신의 공격력 +12% (30초), 아머가 파괴된 적 명중 시 자신의 공격력 +8% (15초)"],
+  "방랑의 칼날": ["공격력 +10%", "액티브 스킬 시전 시 파티 전원의 모든 속성 피해 +25% (30초)"],
+  "돌격의 패기": ["초월 강도 +120pt", "궁극 스킬 시전 시 파티 전원의 초월 피해 +20% (30초)"],
+  "파쇄의 칼날": ["아머 파괴 효율 +15%", "일반 공격이나 강공 시 파티 전원이 입히는 피해 +2.5% (30초, 최대 6중첩)"],
+  "틈새의 그림자": ["아머 파괴 효율 +15%", "액티브 스킬과 강공으로 적 명중 시 적의 아머 파괴 취약성 +35% (30초)"],
+  "자비로운 치유": ["치료 보너스 +20%", "치료 시전 시 치료를 받는 캐릭터의 공격력 +15% (30초)"],
+  "재연주의 장": ["에너지 회복 증폭 +10%", "액티브 스킬 시전 시 파티 전원의 궁극 에너지 회복 속도 +20% (30초)"]
+};
+// 속성 색과 아이콘 (참고 이미지 기준: 색 글리프, 원형 배경 없음)
+const ATTR_META = {
+  "불":     { c: "#e8443f", p: "M12 2C13.5 5.5 18.5 8.5 18.5 14a6.5 6.5 0 0 1-13 0c0-3 1.6-4.6 3-6.2 .6 2 1.6 3 2.8 3.4C11 8 11.2 5 12 2z" },
+  "물":     { c: "#3b9be6", p: "M12 2.5C9.2 6.8 5.5 10.6 5.5 14.8a6.5 6.5 0 0 0 13 0C18.5 10.6 14.8 6.8 12 2.5z" },
+  "번개":   { c: "#5b63e8", p: "M13.8 1.8 4.8 13.6h6.1l-1.2 8.6 9.4-12.2h-6.1z" },
+  "땅":     { c: "#d9893a", p: "M12 3.2 22 20.5H2z M12 9.2 7.6 16.3h8.8z", eo: true },
+  "바람":   { c: "#ee8a35", p: "M4.5 12.5a7.5 7.5 0 1 1 6.5 7.4 M8.5 12.5a3.4 3.4 0 1 1 3.4 3.4", line: true, w: 2.6 },
+  "나무":   { c: "#6fbe3e", p: "M4.5 20.5C3.2 10.4 8.6 4.3 20.5 3.2c.4 11.6-5.4 17.6-16 17.3z M4.5 20.5 13.5 10.5", line: false },
+  "얼음":   { c: "#2fc4d6", p: "M12 2.5v19M4 7.2l16 9.6M20 7.2 4 16.8M9.8 4.6 12 6.5l2.2-1.9M9.8 19.4 12 17.5l2.2 1.9", line: true, w: 2 },
+  "빛":     { c: "#f1c232", p: "M12 1.2 14.7 9.3 22.8 12 14.7 14.7 12 22.8 9.3 14.7 1.2 12 9.3 9.3z M12 7.4 13.3 10.7 16.6 12 13.3 13.3 12 16.6 10.7 13.3 7.4 12 10.7 10.7z", eo: true },
+  "어둠":   { c: "#8a4fd6", p: "M14.6 2.6A9.4 9.4 0 1 0 21.4 15.6 7.8 7.8 0 0 1 14.6 2.6z" },
+  "무속성": { c: "#8ea2b6", p: "M12 4.2a7.8 7.8 0 1 0 7.8 7.8 M12 8.4a3.6 3.6 0 1 0 3.6 3.6", line: true, w: 2.2 }
+};
+function attrChip(name, pressed, onClick) {
+  const b = el("button", "chip attr-chip", name);
+  b.type = "button";
+  b.setAttribute("aria-pressed", String(!!pressed));
+  const m = ATTR_META[name];
+  if (m) {
+    b.style.setProperty("--c", m.c);
+    const ico = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    ico.setAttribute("viewBox", "0 0 24 24");
+    ico.setAttribute("class", "attr-ico");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", m.p);
+    if (m.line) { path.setAttribute("fill", "none"); path.setAttribute("stroke", "currentColor"); path.setAttribute("stroke-width", String(m.w || 2.2)); path.setAttribute("stroke-linecap", "round"); path.setAttribute("stroke-linejoin", "round"); }
+    else { path.setAttribute("fill", "currentColor"); if (m.eo) path.setAttribute("fill-rule", "evenodd"); }
+    ico.appendChild(path);
+    b.insertBefore(ico, b.firstChild);
+  }
+  b.addEventListener("click", onClick);
+  return b;
+}
+document.addEventListener("input", e => { if (e.target && e.target.id === "q") { state.q = e.target.value; render(); } });
+const ATTRS = ["불", "물", "번개", "땅", "바람", "나무", "얼음", "빛", "어둠", "무속성"];
+const state = { attr: "", eff: "", setTab: null, setOnly: false, setSel: "", q: "" };
+
+const $ = id => document.getElementById(id);
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+function chip(label, pressed, onClick, disabled) {
+  const b = el("button", "chip", label);
+  b.type = "button";
+  b.setAttribute("aria-pressed", String(!!pressed));
+  if (disabled) { b.disabled = true; b.title = "이 속성으로는 나오는 장비가 없어요"; }
+  b.addEventListener("click", onClick);
+  return b;
+}
+function tagEl(text, hit, item) {
+  const t = el("span", "tag" + (hit ? " hit" : ""), text);
+  if (item) { t.dataset.item = item; t.tabIndex = 0; }
+  return t;
+}
+const KIND_OF = { "귀": "귀걸이", "반": "반지", "상": "상의", "하": "하의" };
+function attrOf(n) { return ACC[n] ? ACC[n].attr : (WPN[n] ? WPN[n].attr : null); }
+// 조건에 맞는 장비·무기만 보여주고, 모든 항목에 속성 이름을 표기한다
+function rowEl(label, names, ok, badgeFn) {
+  const r = el("div", "row");
+  r.appendChild(el("div", "row-k", label));
+  const t = el("div", "tags");
+  names.filter(n => !ok || ok(n)).forEach(n => {
+    const at = attrOf(n);
+    const tg = tagEl(n + (badgeFn ? badgeFn(n) : ""), false, n);
+    if (at && ATTR_META[at]) tg.style.setProperty("--c", ATTR_META[at].c);
+    const lbl = at || (ACC[n] && ACC[n].slot === "상" ? "상의" : ACC[n] && ACC[n].slot === "하" ? "하의" : "");
+    if (lbl) tg.appendChild(el("span", "attr-txt", lbl));
+    t.appendChild(tg);
+  });
+  r.appendChild(t);
+  return r;
+}
+
+// 강조 판정
+function hitAccOf(n, a, e) {
+  if (state.setSel && ACC[n].set !== state.setSel) return false;
+  if (!state.setSel && !(a || e)) return false;
+  if (!a && !e) return true;               // 세트만 선택한 경우
+  if (!accCand(n, a, e)) return false;
+  return !state.setOnly || (!!e && setHas(ACC[n].set, e));
+}
+function hitWpnOf(cond) {
+  if (state.setSel || state.setOnly) return false;
+  return !!(state.attr || state.eff) && cond;
+}
+function renderChoices() {
+  const sb = $("setChips"); sb.innerHTML = "";
+  sb.appendChild(chip("선택 안 함", !state.setSel, () => { state.setSel = ""; render(); }));
+  SET_NAMES.forEach(s => sb.appendChild(chip(s, state.setSel === s, () => { state.setSel = state.setSel === s ? "" : s; render(); })));
+  const ob = $("opts"); ob.innerHTML = "";
+  ob.appendChild(chip("세트 효과만 강조", state.setOnly, () => { state.setOnly = !state.setOnly; render(); }));
+  const a = state.attr;
+  const aBox = $("attrChips"); aBox.innerHTML = "";
+  aBox.appendChild(attrChip("선택 안 함", !a, () => { state.attr = ""; render(); }));
+  ATTRS.forEach(x => aBox.appendChild(attrChip(x, a === x, () => { state.attr = x; render(); })));
+
+  const mainBox = $("effMain");
+  mainBox.innerHTML = "";
+  mainBox.appendChild(chip("선택 안 함", !state.eff, () => { state.eff = ""; render(); }));
+  EFFECTS.forEach(ef => {
+    const off = !!a && !available(a, ef.key);
+    mainBox.appendChild(chip(ef.label, state.eff === ef.key, () => { state.eff = ef.key; render(); }, off));
+  });
+}
+
+function setsFor(e) { return SET_NAMES.filter(s => setHas(s, e)); }
+
+function renderSets() {
+  const box = $("tabs"); box.innerHTML = "";
+  const names = state.eff ? setsFor(state.eff) : [];
+  if (!names.length) return;
+  if (!names.includes(state.setTab)) state.setTab = names[0];
+  const bar = el("div", "tabs"); bar.setAttribute("role", "tablist");
+  const panel = el("div", "set-panel"); panel.setAttribute("role", "tabpanel");
+  function paint() {
+    [...bar.children].forEach(t => t.setAttribute("aria-selected", String(t.dataset.set === state.setTab)));
+    panel.innerHTML = "";
+    const s = SETINFO[state.setTab];
+    [["2세트", s[0]], ["4세트", s[1]]].forEach(([k, v]) => {
+      const r = el("div", "set-row"); r.appendChild(el("span", null, k)); r.appendChild(el("span", null, v)); panel.appendChild(r);
+    });
+  }
+  names.forEach(n => {
+    const b = el("button", "tab", n); b.type = "button"; b.setAttribute("role", "tab"); b.dataset.set = n;
+    b.addEventListener("click", () => { state.setTab = n; paint(); });
+    bar.appendChild(b);
+  });
+  box.appendChild(bar); box.appendChild(panel); paint();
+}
+
+// 던전 카드: 그 던전에서 나오는 장비·무기 전체를 보여주고, 선택 조건에 맞는 것은 강조, 나머지는 흐리게
+function dungeonRow(label, names, hitFn, badgeFn) {
+  const r = el("div", "row");
+  r.appendChild(el("div", "row-k", label));
+  const t = el("div", "tags");
+  names.forEach(n => {
+    const hit = hitFn(n);
+    const tg = tagEl(n + (badgeFn ? badgeFn(n) : ""), hit, n);
+    tg.classList.toggle("dim", !hit && !!(state.attr || state.eff));
+    const at = attrOf(n);
+    if (at && ATTR_META[at]) tg.style.setProperty("--c", ATTR_META[at].c);
+    const lbl = at || (ACC[n] && ACC[n].slot === "상" ? "상의" : ACC[n] && ACC[n].slot === "하" ? "하의" : "");
+    if (lbl) tg.appendChild(el("span", "attr-txt", lbl));
+    t.appendChild(tg);
+  });
+  r.appendChild(t);
+  return r;
+}
+// 카드 안 정보: 선택 조건에 맞는 것을 먼저 보이고, 나머지는 "더보기"로 접는다
+function makeRow(label, names, spec, isHit) {
+  const r = el("div", "row");
+  r.appendChild(el("div", "row-k", label));
+  const t = el("div", "tags");
+  names.forEach(n => {
+    const tg = tagEl(n + (spec.badge ? spec.badge(n) : ""), isHit, n);
+    if (!isHit && (state.attr || state.eff || state.setSel)) tg.classList.add("dim");
+    const at = attrOf(n);
+    if (at && ATTR_META[at]) tg.style.setProperty("--c", ATTR_META[at].c);
+    const lbl = at || (ACC[n] && ACC[n].slot === "상" ? "상의" : ACC[n] && ACC[n].slot === "하" ? "하의" : "");
+    if (lbl) tg.appendChild(el("span", "attr-txt", lbl));
+    t.appendChild(tg);
+  });
+  r.appendChild(t);
+  return r;
+}
+// 반환: 카드에 표시된 항목 수 (0이면 카드를 건너뜀)
+function fillCard(card, specs, q, titleHit) {
+  const primary = el("div", "primary");
+  const more = document.createElement("details"); more.className = "more";
+  const sum = el("summary", null, "");
+  const body = el("div", "more-body");
+  more.appendChild(sum); more.appendChild(body);
+  let shown = 0, hidden = 0;
+  specs.forEach(sp => {
+    const names = sp.names.filter(n => !q || titleHit || n.includes(q));
+    if (!names.length) return;
+    const hits = names.filter(n => sp.hit(n));
+    const rest = names.filter(n => !sp.hit(n));
+    if (hits.length) { primary.appendChild(makeRow(sp.label, hits, sp, true)); shown += hits.length; }
+    if (rest.length) { body.appendChild(makeRow(sp.label, rest, sp, false)); hidden += rest.length; }
+  });
+  if (!shown && !hidden) return 0;
+  card.appendChild(primary);
+  if (hidden) { sum.textContent = "더보기 (" + hidden + ")"; card.appendChild(more); }
+  return shown + hidden;
+}
+function matchesQ(s) { return !!state.q && s.includes(state.q); }
+function dungeonList(a, e, set) {
+  if (!a && !e && !set) return state.q ? Object.keys(DROPS) : [];
+  let base = (a || e) ? rankDungeons(a, e) : Object.keys(DROPS);
+  if (set) base = base.filter(d => (DROPS[d] || []).some(([n]) => SET_NAMES.find(s => n.startsWith(s)) === set));
+  return base;
+}
+function renderDungeons() {
+  const a = state.attr || null, e = state.eff || null, set = state.setSel || "";
+  const q = state.q.trim();
+  const box = $("dungeons"); box.innerHTML = "";
+  let list = dungeonList(a, e, set);
+  if (q) list = list.filter(d => d.includes(q) || (DROPS[d] || []).some(([n]) => SET_NAMES.some(s => n.startsWith(s) && (pool(s, slotOf(n)).some(x => x.includes(q)) || n.includes(q)))));
+  if (!list.length) {
+    let msg;
+    if (q) msg = '"' + q + '"에 맞는 던전이 없어요.';
+    else if (!a && !e && !set) msg = "속성, 효과, 세트 중 하나를 고르면 던전이 나와요.";
+    else if (a && e) msg = a + " 속성 · " + EFF_LABEL[e] + " 조합은 해당 던전이 없어요.";
+    else if (a) msg = a + " 속성으로 나오는 던전이 없어요.";
+    else if (e) msg = EFF_LABEL[e] + " 효과로 나오는 던전이 없어요.";
+    else msg = set + " 세트 장비가 나오는 던전이 없어요.";
+    box.appendChild(el("div", "empty", msg));
+    return;
+  }
+  list.forEach(d => {
+    const titleHit = matchesQ(d);
+    const card = el("div", "card");
+    card.appendChild(el("h3", null, d));
+    if (a || e) card.appendChild(el("p", "why", whyText(dungeonScore(d, a, e), e)));
+    const specs = [];
+    Object.keys(WEAPON_DUNGEON).forEach(k => {
+      const [ka, ke] = k.split("|");
+      if (!WEAPON_DUNGEON[k].includes(d)) return;
+      const names = Object.keys(WPN).filter(n => WPN[n].attr === ka && wpnHas(n, ke));
+      specs.push({ label: "무기 · " + ka, names, hit: n => hitWpnOf((!a || WPN[n].attr === a) && (!e || wpnHas(n, e))), badge: n => wpnBadge(n, e || ke) });
+    });
+    (DROPS[d] || []).forEach(([name, attrs]) => {
+      const sname = SET_NAMES.find(s => name.startsWith(s));
+      const names = pool(sname, slotOf(name)).filter(n => !attrs || attrs.includes(ACC[n].attr));
+      specs.push({ label: KIND_OF[slotOf(name)] + " · " + sname, names, hit: n => hitAccOf(n, a, e), badge: n => accBadge(n, e || null) });
+    });
+    if (!fillCard(card, specs, q, titleHit)) return;
+    box.appendChild(card);
+  });
+}
+
+function renderRewards() {
+  const a = state.attr || null, e = state.eff || null, set = state.setSel || "";
+  const q = state.q.trim();
+  const box = $("rewards"); box.innerHTML = "";
+  const order = (a || e) ? rankRewards(a, e) : REWARDS.map(r => r.name);
+  let list = order.map(name => REWARDS.find(x => x.name === name));
+  if (set) list = list.filter(r => r.pieces.some(p => SET_NAMES.find(s => p.startsWith(s)) === set));
+  if (!a && !e && !set && !q) list = [];
+  if (q) list = list.filter(r => r.name.includes(q) || r.pieces.some(p => SET_NAMES.some(s => p.startsWith(s) && (pool(s, slotOf(p)).some(x => x.includes(q)) || p.includes(q)))) || r.stats.some(st => Object.keys(WPN).some(n => WPN[n].attr === st.split("|")[0] && n.includes(q))));
+  if (!list.length) {
+    box.appendChild(el("div", "empty", q ? ('"' + q + '"에 맞는 위기토벌이 없어요.') : (a || e || set) ? "이 조합으로 나오는 위기토벌이 없어요." : "속성, 효과, 세트 중 하나를 고르면 위기토벌이 나와요."));
+    return;
+  }
+  list.forEach(r => {
+    const titleHit = matchesQ(r.name);
+    const card = el("div", "card");
+    card.appendChild(el("h3", null, r.name));
+    if (a || e) card.appendChild(el("p", "why", whyText(rewardScore(r, a, e), e)));
+    const specs = [];
+    r.pieces.forEach(p => {
+      const sname = SET_NAMES.find(s => p.startsWith(s));
+      const slot = slotOf(p);
+      const b = p.match(/\[(.*)\]/);
+      const br = b ? b[1].split(",").map(x => x.trim()) : null;
+      const names = pool(sname, slot).filter(n => !br || br.includes(ACC[n].attr));
+      specs.push({ label: KIND_OF[slot] + " · " + sname, names, hit: n => hitAccOf(n, a, e), badge: n => accBadge(n, e) });
+    });
+    r.stats.forEach(st => {
+      const [sa, se] = st.split("|");
+      const names = statCands(sa, se);
+      specs.push({ label: "무기 · " + sa, names, hit: n => hitWpnOf((!a || WPN[n].attr === a) && wpnCand(n, sa, e)), badge: n => wpnBadge(n, e) });
+    });
+    if (!fillCard(card, specs, q, titleHit)) return;
+    const sets = [...new Set(r.pieces.map(p => SET_NAMES.find(s => p.startsWith(s))))];
+    const st = el("div", "set-tags");
+    sets.forEach(s => { const g = tagEl(s, false); g.dataset.set = s; g.tabIndex = 0; st.appendChild(g); });
+    card.appendChild(st);
+    box.appendChild(card);
+  });
+}
+
+function renderHint() {
+  const a = state.attr, e = state.eff;
+  $("hint").textContent = (a && !e) ? "흐리게 보이는 효과는 이 속성으로 나오지 않아요." : "";
+}
+
+function render() {
+  hideTip();
+  if (state.attr && state.eff && !available(state.attr, state.eff)) state.eff = "";
+  renderChoices();
+  renderHint();
+  renderSets();
+  renderDungeons();
+  renderRewards();
+}
+
+// ===== 툴팁: 장비·무기에 올리면 기본 속성과 장비 옵션(성급별)을 보여줌 =====
+function splitTier(t) {
+  const m = t.match(/^(기본|\d성)\s+(.*)$/);
+  return m ? { lv: m[1], v: m[2] } : { lv: "", v: t };
+}
+function setTipFill(name) {
+  const box = el("div", "tip-in");
+  box.appendChild(el("h4", null, name));
+  box.appendChild(el("div", "sub", "세트 효과"));
+  const s = SETINFO[name];
+  [["2세트", s[0]], ["4세트", s[1]]].forEach(([k, v]) => {
+    const blk = el("div", "opt");
+    blk.appendChild(el("div", "opt-n", k));
+    blk.appendChild(el("div", "base", v));
+    box.appendChild(blk);
+  });
+  return box;
+}
+function tipFill(name) {
+  const d = INFO[name];
+  const box = el("div", "tip-in");
+  box.appendChild(el("h4", null, name));
+  const meta = [d.kind];
+  const set = ACC[name] ? ACC[name].set : null;
+  if (set) meta.unshift(set);
+  box.appendChild(el("div", "sub", meta.join(" · ")));
+  const base = el("div", "sec", "기본 속성");
+  box.appendChild(base);
+  box.appendChild(el("div", "base", d.base));
+  if (d.opts.length) {
+    box.appendChild(el("div", "sec", "장비 옵션 (성급을 올리면 열리고 강해져요)"));
+    d.opts.forEach(o => {
+      const blk = el("div", "opt");
+      blk.appendChild(el("div", "opt-n", o.n));
+      o.t.split(" / ").forEach(tier => {
+        const s = splitTier(tier);
+        const row = el("div", "lv");
+        row.appendChild(el("span", null, s.lv));
+        row.appendChild(el("span", null, s.v));
+        blk.appendChild(row);
+      });
+      box.appendChild(blk);
+    });
+  }
+  return box;
+}
+// 툴팁은 마우스를 올린 태그 안에 직접 붙인다 (fixed 위치 계산 없이, 레이아웃 변환의 영향을 받지 않음)
+let tipOwner = null, tipNode = null;
+function showTip(target) {
+  if (tipOwner === target) return;
+  hideTip();
+  const isSet = !!target.dataset.set;
+  const name = isSet ? target.dataset.set : target.dataset.item;
+  if (!isSet && !INFO[name]) return;
+  const node = el("div", "tip");
+  node.id = "tip";
+  node.setAttribute("role", "tooltip");
+  node.appendChild(isSet ? setTipFill(name) : tipFill(name));
+  target.appendChild(node);
+  tipOwner = target;
+  tipNode = node;
+}
+function hideTip() {
+  if (tipNode && tipNode.parentNode) tipNode.parentNode.removeChild(tipNode);
+  tipNode = null;
+  tipOwner = null;
+}
+const SEL = "[data-item],[data-set]:not(.tab)"; // 세트 효과 패널의 탭(.tab)은 툴팁 제외
+function onOver(e) { const t = e.target.closest && e.target.closest(SEL); if (t) showTip(t); }
+function onOut(e) { const t = e.target.closest && e.target.closest(SEL); if (t && t === tipOwner && !t.contains(e.relatedTarget)) hideTip(); }
+["mouseover", "pointerover"].forEach(t => document.addEventListener(t, onOver));
+["mouseout", "pointerout"].forEach(t => document.addEventListener(t, onOut));
+document.addEventListener("focusin", e => { const t = e.target.closest && e.target.closest(SEL); if (t) showTip(t); });
+document.addEventListener("focusout", e => { const t = e.target.closest && e.target.closest(SEL); if (t && !t.contains(e.relatedTarget)) hideTip(); });
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest(SEL);
+  if (t) showTip(t);
+  else if (!e.target.closest || !e.target.closest("#tip")) hideTip();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") hideTip(); });
+
+render(); // 툴팁 정의 뒤에 최초 렌더
+</script>
+</body></html>
