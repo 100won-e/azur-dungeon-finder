@@ -50,5 +50,5 @@ class Catalog:
     set_effects: Mapping[str, frozenset[str]]
     dungeon_order: tuple[str, ...]
     drops: Mapping[str, tuple[PieceSpec, ...]]
-    weapon_dungeons: tuple[tuple[tuple[str, str], tuple[str, ...]], ...]  # ((속성, 효과), 던전들)
+    weapon_dungeons: dict[tuple[str, str], tuple[str, ...]]  # (속성, 기본 효과) -> 던전들
     rewards: tuple[Reward, ...]

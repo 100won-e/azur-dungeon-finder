@@ -60,17 +60,20 @@ class Rules:
         if e in it.main:
             return 2
         return 1 if any(code == e for code, _ in it.growth) else 0
+    # ----- 무기 후보: 속성 필수, 효과는 후보를 좁히는 조건 -----
+    def weapon_cands(self, a: str | None, e: str | None) -> list[Item]:
+        if not a:
+            return []
+        return [it for it in self._wpn
+                if it.attr == a and (not e or self._has(it, e))]
 
     # ----- 무기 던전 (속성이 있을 때만) -----
     def weapon_dungeon_names(self, a: str | None, e: str | None) -> list[str]:
-        if not a:
-            return []
         out: list[str] = []
-        for (ka, ke), ds in self.c.weapon_dungeons:
-            if ka == a and (not e or ke == e):
-                for d in ds:
-                    if d not in out:
-                        out.append(d)
+        for it in self.weapon_cands(a, e):
+            for d in self.c.weapon_dungeons.get((it.attr, it.weapon_base), ()):
+                if d not in out:
+                    out.append(d)
         return out
 
     # ----- 던전 -----
@@ -80,12 +83,9 @@ class Rules:
             for it in self.piece_cands(spec, a, e):
                 best = max(best, self.prio(it, e))
         if a:
-            for (ka, ke), ds in self.c.weapon_dungeons:
-                if d not in ds or ka != a or (e and ke != e):
-                    continue
-                for it in self._wpn:
-                    if it.attr == ka and self._has(it, ke):
-                        best = max(best, self.prio(it, e))
+            for it in self.weapon_cands(a, e):
+                if d in self.c.weapon_dungeons.get((it.attr, it.weapon_base), ()):
+                    best = max(best, self.prio(it, e))
         return best
 
     def dungeons_for(self, a: str | None, e: str | None) -> list[str]:

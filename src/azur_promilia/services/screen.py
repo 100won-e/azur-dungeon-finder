@@ -137,15 +137,14 @@ class ScreenRules:
             title_hit = bool(s.text) and s.text in d
             specs: list[Spec] = []
             badges: dict[str, str] = {}
-            for (ka, ke), ds in self.c.weapon_dungeons:
-                if d not in ds or not s.attr or ka != s.attr:
-                    continue
-                items = [it for it in self._wpn if it.attr == ka and self.r._has(it, ke)]
-                for it in items:
-                    badges.setdefault(it.name, self.badge(it, s.eff or ke))
+            wpn = [it for it in self.r.weapon_cands(s.attr, s.eff)
+                   if d in self.c.weapon_dungeons.get((it.attr, it.weapon_base), ())]
+            if wpn:
+                for it in wpn:
+                    badges.setdefault(it.name, self.badge(it, s.eff))
                 specs.append((
-                    f"무기 · {ka}", items,
-                    lambda it, ka=ka, ke=ke: self._hit_wpn(
+                    f"무기 · {s.attr}", wpn,
+                    lambda it: self._hit_wpn(
                         (not s.attr or it.attr == s.attr) and (not s.eff or self.r._has(it, s.eff)), s),
                 ))
             for p in self.c.drops.get(d, ()):

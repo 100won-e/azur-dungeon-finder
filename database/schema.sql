@@ -102,9 +102,9 @@ CREATE TABLE dungeon_drop_attributes (
 
 -- 무기 속성·효과 조합으로 나오는 던전
 CREATE TABLE weapon_dungeons (
-    attr         TEXT NOT NULL REFERENCES attributes(name),
-    weapon_base  TEXT NOT NULL CHECK (weapon_base IN ('공격', '에너지', '초월')),
-    dungeon_id   INTEGER NOT NULL REFERENCES dungeons(id),
+    attr        TEXT NOT NULL,
+    weapon_base TEXT NOT NULL CHECK (weapon_base IN ('공격','에너지','초월')),
+    dungeon_id  INTEGER NOT NULL REFERENCES dungeons(id),
     PRIMARY KEY (attr, weapon_base, dungeon_id)
 );
 

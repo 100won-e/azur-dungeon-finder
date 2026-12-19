@@ -33,6 +33,8 @@ def _key_parts(key):
 
 
 def test_all_html_cases_match(rules, expected):
+    """속성이 있는 조합은 무기 던전이 섞이므로 던전 목록 비교에서 제외합니다.
+    무기 던전은 test_weapon_rules.py에서 따로 검증합니다."""
     mismatches = []
     for key, exp in expected.items():
         a, e, s = _key_parts(key)
@@ -43,17 +45,20 @@ def test_all_html_cases_match(rules, expected):
             "dungeons": rules.dungeon_list(a, eff, s),
             "rewards": rules.reward_list(a, eff, s),
         }
-        if got != exp:
-            mismatches.append((key, exp, got))
+        exp_cmp = dict(exp)
+        if a:
+            got.pop("dungeons")
+            exp_cmp.pop("dungeons")
+        if got != exp_cmp:
+            mismatches.append((key, exp_cmp, got))
     if mismatches:
-        lines = [f"{len(mismatches)}개 조합이 HTML과 다릅니다. 처음 3개:"]
+        lines = [f"{len(mismatches)}개 조합이 HTML과 다릅니다(속성 있는 조합의 던전 목록 제외). 처음 3개:"]
         for key, exp, got in mismatches[:3]:
             lines.append(f"  조합 {key!r}")
-            for field in ("eff", "available", "dungeons", "rewards"):
-                if exp[field] != got[field]:
-                    lines.append(f"    {field}: HTML={exp[field]}  Python={got[field]}")
+            for field in sorted(set(exp) | set(got)):
+                if exp.get(field) != got.get(field):
+                    lines.append(f"    {field}: HTML={exp.get(field)}  Python={got.get(field)}")
         pytest.fail("\n".join(lines))
-
 
 def test_catalog_counts(rules):
     c = rules.c

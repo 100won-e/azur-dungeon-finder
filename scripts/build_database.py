@@ -41,7 +41,7 @@ GROWTH_RE = re.compile(r"^(.+?)@(\d)성$")
 EXPECTED = {
     "effects": 12, "attributes": 10, "sets": 10, "items": 96,
     "item_options": 672, "dungeons": 10, "dungeon_drops": 42,
-    "weapon_dungeons": 12, "crisis_battles": 10, "crisis_pieces": 22,
+    "weapon_dungeons": 20, "crisis_battles": 10, "crisis_pieces": 22,
     "crisis_weapon_stats": 20, "crisis_rewards": 80,
 }
 
@@ -218,12 +218,12 @@ def load(conn, wb, errors):
 
     # 8. 무기 던전
     for r in read_sheet(wb, "무기던전"):
-        what = f"무기던전 '{r['던전']}' {r['속성']} {r['효과']}"
-        code = effect_code_of(r["효과"], what)
+        what = f"무기던전 '{r['던전']}' {r['속성']} {r['기본 효과']}"
+        base = find(BASE_STAT_ALIAS, r["기본 효과"], what)
         did = find(dungeon_id, r["던전"], what)
-        if code and did is not None:
-            ins("INSERT INTO weapon_dungeons(attr, effect_code, dungeon_id) VALUES (?,?,?)",
-                (r["속성"], code, did), what)
+        if base and did is not None:
+            ins("INSERT INTO weapon_dungeons(attr, weapon_base, dungeon_id) VALUES (?,?,?)",
+                (r["속성"], base, did), what)
 
     # 9. 위기토벌
     battle_id = {}

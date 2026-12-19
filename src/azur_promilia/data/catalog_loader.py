@@ -60,7 +60,7 @@ def _load(conn: sqlite3.Connection) -> Catalog:
 
     wd: dict[tuple[str, str], list[str]] = defaultdict(list)
     for attr, code, dname in q(
-            "SELECT w.attr, w.effect_code, d.name FROM weapon_dungeons w "
+            "SELECT w.attr, w.weapon_base, d.name FROM weapon_dungeons w "
             "JOIN dungeons d ON d.id = w.dungeon_id ORDER BY w.rowid"):
         wd[(attr, code)].append(dname)
 
@@ -88,6 +88,6 @@ def _load(conn: sqlite3.Connection) -> Catalog:
         set_effects={k: frozenset(v) for k, v in set_effects.items()},
         dungeon_order=dungeon_order,
         drops={d: tuple(drops.get(d, ())) for d in dungeon_order},
-        weapon_dungeons=tuple((k, tuple(v)) for k, v in wd.items()),
+        weapon_dungeons={k: tuple(v) for k, v in wd.items()},
         rewards=tuple(Reward(n, tuple(pieces.get(n, ())), tuple(stats.get(n, ()))) for n in battle_names),
     )
