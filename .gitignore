@@ -3,4 +3,5 @@ __pycache__/
 build/
 dist/
 *.spec
-database/*.db
+database/*.dbdatabase/*.bak
+*.bak
