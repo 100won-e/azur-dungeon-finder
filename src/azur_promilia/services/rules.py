@@ -183,7 +183,7 @@ class Rules:
     # ----- 조합 판정 -----
     def available(self, a: str | None, e: str | None) -> bool:
         """속성+효과 조합이 나오는지 판정합니다. 속성 무기가 있으면 효과와 무관하게 나옵니다(속성 최우선)."""
-        if a and self.weapon_cands(a, None):
+        if a and any(self._has(it, e) for it in self.weapon_cands(a, None)):
             return True
         for d in self.c.dungeon_order:
             if any(self.piece_cands(spec, a, e) for spec in self.c.drops.get(d, ())):
