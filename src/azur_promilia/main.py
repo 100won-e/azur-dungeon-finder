@@ -7,7 +7,7 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parents[1]
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
-
+from azur_promilia.ui import theme
 from PySide6.QtWidgets import QApplication, QMessageBox  # noqa: E402
 
 from azur_promilia.data.catalog_loader import load_catalog  # noqa: E402
@@ -18,9 +18,9 @@ from azur_promilia.ui.main_window import MainWindow  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = ROOT / "database" / "app.db"
 
-
 def main() -> int:
     app = QApplication(sys.argv)
+    app.setStyleSheet(theme.QSS)
     if not DB_PATH.exists():
         QMessageBox.critical(
             None, "데이터베이스 없음",

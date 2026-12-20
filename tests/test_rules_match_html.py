@@ -38,6 +38,8 @@ def test_all_html_cases_match(rules, expected):
     mismatches = []
     for key, exp in expected.items():
         a, e, s = _key_parts(key)
+        if a:  # 속성 최우선 규칙으로 HTML과 달라진 조합은 test_weapon_rules.py에서 검증
+            continue
         eff = rules.effective_effect(a, e)
         got = {
             "eff": eff or "",

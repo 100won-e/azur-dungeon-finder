@@ -1,7 +1,7 @@
 """검색·계산에 쓰는 데이터 모델. app.db를 한 번 읽어 메모리에 둡니다 (읽기 전용)."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Mapping
 
 
@@ -15,6 +15,7 @@ class Item:
     weapon_base: str | None            # 무기만: 공격 · 에너지 · 초월
     main: tuple[str, ...]              # 주요 효과 코드
     growth: tuple[tuple[str, int], ...]  # (효과 코드, 열리는 성급)
+    base_text: str | None = None         # 기본 속성 문구 (예: 공격력 15%, 불 속성 피해 18%)
 
     @property
     def is_weapon(self) -> bool:
@@ -52,3 +53,4 @@ class Catalog:
     drops: Mapping[str, tuple[PieceSpec, ...]]
     weapon_dungeons: dict[tuple[str, str], tuple[str, ...]]  # (속성, 기본 효과) -> 던전들
     rewards: tuple[Reward, ...]
+    item_options: dict[str, tuple[tuple[str, str, str], ...]] = field(default_factory=dict)

@@ -64,13 +64,14 @@ class Rules:
     def weapon_cands(self, a: str | None, e: str | None) -> list[Item]:
         if not a:
             return []
-        return [it for it in self._wpn
-                if it.attr == a and (not e or self._has(it, e))]
+        return [it for it in self._wpn if it.attr == a]
 
-    # ----- 무기 던전 (속성이 있을 때만) -----
-    def weapon_dungeon_names(self, a: str | None, e: str | None) -> list[str]:
+    # ----- 무기 던전 (속성 최우선: 효과는 무기 목록에 쓰지 않음) -----
+    def attr_weapon_dungeon_names(self, a: str | None) -> list[str]:
         out: list[str] = []
-        for it in self.weapon_cands(a, e):
+        if not a:
+            return out
+        for it in self.weapon_cands(a, None):
             for d in self.c.weapon_dungeons.get((it.attr, it.weapon_base), ()):
                 if d not in out:
                     out.append(d)
@@ -83,9 +84,9 @@ class Rules:
             for it in self.piece_cands(spec, a, e):
                 best = max(best, self.prio(it, e))
         if a:
-            for it in self.weapon_cands(a, e):
+            for it in self.weapon_cands(a, None):
                 if d in self.c.weapon_dungeons.get((it.attr, it.weapon_base), ()):
-                    best = max(best, self.prio(it, e))
+                    best = max(best, self.prio(it, None))
         return best
 
     def dungeons_for(self, a: str | None, e: str | None) -> list[str]:
@@ -99,7 +100,7 @@ class Rules:
             if d not in out:
                 out.append(d)
 
-        for d in self.weapon_dungeon_names(a, e):
+        for d in self.attr_weapon_dungeon_names(a):
             add(d)
         for d in self.c.dungeon_order:
             if any(self.piece_cands(spec, a, e) for spec in self.c.drops.get(d, ())):
@@ -166,7 +167,7 @@ class Rules:
             return []
         base = self.rank_dungeons(a, e) if (a or e) else list(self.c.dungeon_order)
         if set_name:
-            weapon_side = set(self.weapon_dungeon_names(a, e))
+            weapon_side = set(self.attr_weapon_dungeon_names(a))
             base = [d for d in base if self.drop_has_set(d, set_name) or d in weapon_side]
         return base
 
@@ -181,9 +182,13 @@ class Rules:
 
     # ----- 조합 판정 -----
     def available(self, a: str | None, e: str | None) -> bool:
-        if self.dungeons_for(a, e):
+        """속성+효과 조합이 나오는지 판정합니다. 속성 무기가 있으면 효과와 무관하게 나옵니다(속성 최우선)."""
+        if a and self.weapon_cands(a, None):
             return True
-        return any(self.reward_ok(r, a, e) for r in self.c.rewards)
+        for d in self.c.dungeon_order:
+            if any(self.piece_cands(spec, a, e) for spec in self.c.drops.get(d, ())):
+                return True
+        return any(any(self.piece_cands(spec, a, e) for spec in r.pieces) for r in self.c.rewards)
 
     def effective_effect(self, a: str | None, e: str | None) -> str | None:
         """속성과 효과 조합이 나오지 않으면 효과 선택을 해제합니다 (기존 render 동작)."""

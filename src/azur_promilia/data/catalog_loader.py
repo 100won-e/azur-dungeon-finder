@@ -42,9 +42,9 @@ def _load(conn: sqlite3.Connection) -> Catalog:
 
     items = tuple(
         Item(id=iid, name=name, category=cat, set_name=sname, attr=attr, weapon_base=wbase,
-             main=tuple(main[iid]), growth=tuple(growth[iid]))
-        for iid, name, cat, sname, attr, wbase in q(
-            "SELECT i.id, i.name, i.category, s.name, i.attr, i.weapon_base "
+             main=tuple(main[iid]), growth=tuple(growth[iid]), base_text=btext)
+        for iid, name, cat, sname, attr, wbase, btext in q(
+            "SELECT i.id, i.name, i.category, s.name, i.attr, i.weapon_base, i.base_text "
             "FROM items i LEFT JOIN sets s ON s.id = i.set_id ORDER BY i.id")
     )
 
@@ -64,6 +64,13 @@ def _load(conn: sqlite3.Connection) -> Catalog:
             "JOIN dungeons d ON d.id = w.dungeon_id ORDER BY w.rowid"):
         wd[(attr, code)].append(dname)
 
+    option_rows: dict[int, list[tuple[str, str, str]]] = defaultdict(list)
+    for iid, oname, star, desc in q(
+            "SELECT item_id, option_name, star, description FROM item_options ORDER BY item_id, rowid"):
+        level = "기본" if star == 0 else f"{star}성"
+        option_rows[iid].append((oname, level, desc))
+    item_options = {it.name: tuple(option_rows.get(it.id, ())) for it in items}
+    
     battle_names = [r[0] for r in q("SELECT name FROM crisis_battles ORDER BY sort_order")]
     piece_attrs: dict[int, list[str]] = defaultdict(list)
     for pid, attr in q("SELECT piece_id, attr FROM crisis_piece_attributes ORDER BY piece_id, rowid"):
@@ -89,5 +96,6 @@ def _load(conn: sqlite3.Connection) -> Catalog:
         dungeon_order=dungeon_order,
         drops={d: tuple(drops.get(d, ())) for d in dungeon_order},
         weapon_dungeons={k: tuple(v) for k, v in wd.items()},
+        item_options=item_options,
         rewards=tuple(Reward(n, tuple(pieces.get(n, ())), tuple(stats.get(n, ()))) for n in battle_names),
     )

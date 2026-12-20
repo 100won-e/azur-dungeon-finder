@@ -14,20 +14,10 @@ from PySide6.QtWidgets import (
 
 from azur_promilia.models.catalog import Item
 from azur_promilia.services.screen import Card, Screen, ScreenRules
+from azur_promilia.ui import theme, tooltip
+from azur_promilia.ui.flow import FlowLayout
 
 ATTRS = ("불", "물", "번개", "땅", "바람", "나무", "얼음", "빛", "어둠", "무속성")
-ATTR_COLORS = {
-    "불": "#e8443f", "물": "#3b9be6", "번개": "#5b63e8", "땅": "#d9893a", "바람": "#ee8a35",
-    "나무": "#6fbe3e", "얼음": "#2fc4d6", "빛": "#c9a000", "어둠": "#8a4fd6", "무속성": "#8ea2b6",
-}
-DIM = "#b5b5b5"
-TEXT = "#222222"
-MUTED = "#666666"
-
-CARD_STYLE = """
-QFrame#card { background: #ffffff; border: 1px solid #d9d9d9; border-radius: 8px; }
-QLabel { color: #222222; }
-"""
 
 
 def why_text(score: int, eff: str | None) -> str:
@@ -41,11 +31,13 @@ def why_text(score: int, eff: str | None) -> str:
 
 
 class CardWidget(QFrame):
-    def __init__(self, card: Card, s: Screen, items: dict[str, Item], filtering: bool, why: str | None):
+    def __init__(self, card: Card, s: Screen, items: dict[str, Item],
+                 options: dict, filtering: bool, why: str | None):
         super().__init__()
         self.setObjectName("card")
-        self.setStyleSheet(CARD_STYLE)
+        self.setAttribute(Qt.WA_StyledBackground, True)
         self._items = items
+        self._options = options
         self._filtering = filtering
         self._badges = dict(card.badges)
 
@@ -62,7 +54,7 @@ class CardWidget(QFrame):
 
         if why:
             w = QLabel(why)
-            w.setStyleSheet(f"color: {MUTED};")
+            w.setObjectName("gold")
             lay.addWidget(w)
 
         for label, names in card.primary:
@@ -71,9 +63,9 @@ class CardWidget(QFrame):
         if card.more:
             count = sum(len(names) for _, names in card.more)
             toggle = QToolButton()
+            toggle.setObjectName("more")
             toggle.setText(f"▸ 더보기 ({count})")
             toggle.setCheckable(True)
-            toggle.setStyleSheet("QToolButton { border: none; color: #555; padding: 2px 0; }")
             box = QWidget()
             box_lay = QVBoxLayout(box)
             box_lay.setContentsMargins(0, 0, 0, 0)
@@ -82,56 +74,58 @@ class CardWidget(QFrame):
                 box_lay.addWidget(self._row(label, names, hit=False))
             box.setVisible(False)
             toggle.toggled.connect(lambda on, b=box, t=toggle, c=count: (
-                b.setVisible(on), t.setText(("▾ 접기" if on else f"▸ 더보기 ({c})"))))
+                b.setVisible(on), t.setText("▾ 접기" if on else f"▸ 더보기 ({c})")))
             lay.addWidget(toggle)
             lay.addWidget(box)
 
         if card.sets:
             sets = QLabel("세트: " + " · ".join(card.sets))
-            sets.setStyleSheet(f"color: {MUTED}; font-size: 12px;")
+            sets.setObjectName("muted")
             lay.addWidget(sets)
 
-    def _tag(self, name: str, hit: bool) -> str:
+    def _tag(self, name: str, hit: bool) -> QLabel:
         it = self._items.get(name)
-        color = ATTR_COLORS.get(it.attr, TEXT) if it and it.attr else TEXT
-        if not hit and self._filtering:
-            color = DIM
-        weight = "bold" if hit else "normal"
-        badge = self._badges.get(name, "")
-        attr_label = ""
-        if it:
-            attr_label = it.attr or (it.category if it.is_upper_lower else "")
-        text = f'<span style="color:{color}; font-weight:{weight};">{escape(name)}{escape(badge)}</span>'
-        if attr_label:
-            text += f' <span style="color:{color}; font-size: 11px;">{escape(attr_label)}</span>'
-        return text
+        label = QLabel(name + self._badges.get(name, ""))
+        label.setObjectName("tag")
+        theme.set_prop(
+            label,
+            hit=hit,
+            dim=(not hit and self._filtering),
+            attr=(it.attr or "") if it else "",
+        )
+        if it is not None:
+            tooltip.attach(label, tooltip.item_tip(it, self._options.get(name, ())))
+        return label
 
     def _row(self, label: str, names: tuple[str, ...], hit: bool) -> QWidget:
         w = QWidget()
         h = QHBoxLayout(w)
         h.setContentsMargins(0, 0, 0, 0)
         h.setSpacing(10)
-        w.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Minimum)
         key = QLabel(label)
-        key.setStyleSheet(f"color: {MUTED}; font-size: 12px;")
+        key.setObjectName("muted")
         key.setMinimumWidth(150)
         key.setAlignment(Qt.AlignTop | Qt.AlignLeft)
         key.setWordWrap(True)
-        value = QLabel("&nbsp;&nbsp;&nbsp;".join(self._tag(n, hit) for n in names))
-        value.setTextFormat(Qt.RichText)
-        value.setWordWrap(True)
-        value.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        tags = QWidget()
+        flow = FlowLayout(tags, 6, 6)
+        flow.setContentsMargins(0, 0, 0, 0)
+        for n in names:
+            flow.addWidget(self._tag(n, hit))
         h.addWidget(key)
-        h.addWidget(value, 1)
+        h.addWidget(tags, 1)
         return w
 
 
 class MainWindow(QWidget):
     def __init__(self, sr: ScreenRules):
         super().__init__()
+        self.setObjectName("root")
+        self.setAttribute(Qt.WA_StyledBackground, True)
         self.sr = sr
         self.r = sr.r
         self.items = {it.name: it for it in sr.c.items}
+        self.options = sr.c.item_options
         self.attr: str | None = None
         self.eff: str | None = None
         self.set_name: str | None = None
@@ -156,13 +150,8 @@ class MainWindow(QWidget):
 
         self.attr_group, self.attr_buttons = self._chip_row(
             root, "속성", [("", "선택 안 함")] + [(a, a) for a in ATTRS], self._on_attr)
-        for key, btn in self.attr_buttons.items():
-            if key in ATTR_COLORS:
-                btn.setStyleSheet(f"QPushButton:checked {{ color: {ATTR_COLORS[key]}; font-weight: bold; }}")
-
         self.eff_group, self.eff_buttons = self._chip_row(
             root, "효과", [("", "선택 안 함")] + list(self.effect_labels.items()), self._on_eff)
-
         set_names = list(self.sr.c.set_names)
         self.set_group, self.set_buttons = self._chip_row(
             root, "세트", [("", "선택 안 함")] + [(s, s) for s in set_names], self._on_set)
@@ -171,7 +160,7 @@ class MainWindow(QWidget):
         self.set_only = QCheckBox("세트 효과만 강조")
         self.set_only.toggled.connect(lambda _: self.refresh())
         self.hint = QLabel("")
-        self.hint.setStyleSheet(f"color: {MUTED};")
+        self.hint.setObjectName("muted")
         bottom.addWidget(self.set_only)
         bottom.addStretch(1)
         bottom.addWidget(self.hint)
@@ -191,6 +180,8 @@ class MainWindow(QWidget):
         cols.setVerticalSpacing(4)
         for i, (key, text) in enumerate(options):
             btn = QPushButton(text)
+            btn.setObjectName("chip")
+            btn.setProperty("attr", key if key in theme.ATTR_COLORS else "")
             btn.setCheckable(True)
             btn.setMinimumHeight(26)
             btn.clicked.connect(lambda _=False, k=key: handler(k))
@@ -214,7 +205,7 @@ class MainWindow(QWidget):
     def _scroll_column(self, title: str):
         col = QVBoxLayout()
         header = QLabel(title)
-        header.setStyleSheet("font-size: 16px; font-weight: bold;")
+        header.setObjectName("h2")
         col.addWidget(header)
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
@@ -269,7 +260,7 @@ class MainWindow(QWidget):
         for key, btn in self.set_buttons.items():
             btn.setChecked((key or None) == self.set_name)
 
-    def _clear(self, lay: QVBoxLayout) -> None:
+    def _clear(self, lay) -> None:
         while lay.count() > 1:
             item = lay.takeAt(0)
             w = item.widget()
@@ -278,35 +269,35 @@ class MainWindow(QWidget):
                 w.setParent(None)
                 w.deleteLater()
 
-    def _message(self, lay: QVBoxLayout, text: str) -> None:
+    def _message(self, lay, text: str) -> None:
         msg = QLabel(text)
-        msg.setStyleSheet(f"color: {MUTED}; padding: 12px 4px;")
+        msg.setObjectName("empty")
         msg.setWordWrap(True)
         lay.insertWidget(lay.count() - 1, msg)
 
     def _fill_dungeons(self, s: Screen) -> None:
         lay = self.dungeon_box[1]
         self._clear(lay)
-        base = self.sr.dungeon_base(s)
-        if not base:
+        if not self.sr.dungeon_base(s):
             self._message(lay, self._dungeon_message(s))
             return
         filtering = bool(s.attr or s.eff or s.set_name)
         for card in self.sr.dungeon_cards(s):
             why = why_text(card.score, s.eff) if (s.attr or s.eff) else None
-            lay.insertWidget(lay.count() - 1, CardWidget(card, s, self.items, filtering, why))
+            lay.insertWidget(lay.count() - 1,
+                             CardWidget(card, s, self.items, self.options, filtering, why))
 
     def _fill_rewards(self, s: Screen) -> None:
         lay = self.reward_box[1]
         self._clear(lay)
-        base = self.sr.reward_base(s)
-        if not base:
+        if not self.sr.reward_base(s):
             self._message(lay, self._reward_message(s))
             return
         filtering = bool(s.attr or s.eff or s.set_name)
         for card in self.sr.reward_cards(s):
             why = why_text(card.score, s.eff) if (s.attr or s.eff) else None
-            lay.insertWidget(lay.count() - 1, CardWidget(card, s, self.items, filtering, why))
+            lay.insertWidget(lay.count() - 1,
+                             CardWidget(card, s, self.items, self.options, filtering, why))
 
     def _dungeon_message(self, s: Screen) -> str:
         q = s.text.strip()
