@@ -57,9 +57,8 @@ def test_all_html_screen_cases_match(screens, expected):
             continue
         got = dict(_run(screens, key))
         exp_cmp = dict(exp)
-        if key.split("|")[0]:
-            got.pop("dungeons", None)
-            exp_cmp.pop("dungeons", None)
+        if key.split("|")[0]:  # 속성 최우선 규칙으로 HTML과 달라진 조합은 test_weapon_rules.py에서 검증
+                continue
         if got != exp_cmp:
             mismatches.append((key, exp_cmp, got))
     if mismatches:

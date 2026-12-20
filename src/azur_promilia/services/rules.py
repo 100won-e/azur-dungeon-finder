@@ -33,7 +33,8 @@ class Rules:
         return (not a or it.attr == a) and (not e or self._has(it, e) or self.set_has(it.set_name, e))
 
     def wpn_cand(self, it: Item, a: str | None, e: str | None) -> bool:
-        return (not a or it.attr == a) and (not e or self._has(it, e))
+        """무기 후보 판정. 속성 최우선이라 효과(e)는 보지 않습니다."""
+        return not a or it.attr == a
 
     def piece_cands(self, spec: PieceSpec, a: str | None, e: str | None) -> list[Item]:
         return [
