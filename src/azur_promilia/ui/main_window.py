@@ -243,7 +243,9 @@ class MainWindow(QWidget):
     def refresh(self) -> None:
         self.eff = self.r.effective_effect(self.attr, self.eff)
         self._sync_buttons()
-        self.hint.setText("흐리게 보이는 효과는 이 속성으로 나오지 않아요." if (self.attr and not self.eff) else "")
+        dimmed = bool(self.attr) and any(
+            not self.r.available(self.attr, k) for k in self.effect_labels)
+        self.hint.setText("흐리게 보이는 효과는 이 속성으로 나오지 않아요." if dimmed else "")
         s = Screen(attr=self.attr, eff=self.eff, set_name=self.set_name,
                    set_only=self.set_only.isChecked(), text=self.text)
         self._fill_dungeons(s)

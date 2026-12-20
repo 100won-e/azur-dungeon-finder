@@ -33,28 +33,26 @@ def _key_parts(key):
 
 
 def test_all_html_cases_match(rules, expected):
-    """속성이 있는 조합은 무기 던전이 섞이므로 던전 목록 비교에서 제외합니다.
-    무기 던전은 test_weapon_rules.py에서 따로 검증합니다."""
+    """칩 판정(available)과 효과(eff)는 HTML과 비교합니다.
+    속성이 있는 조합의 던전·위기토벌 목록은 속성 최우선 규칙으로 달라지므로 비교에서 뺍니다."""
     mismatches = []
     for key, exp in expected.items():
         a, e, s = _key_parts(key)
-        if a:  # 속성 최우선 규칙으로 HTML과 달라진 조합은 test_weapon_rules.py에서 검증
-            continue
         eff = rules.effective_effect(a, e)
         got = {
             "eff": eff or "",
             "available": rules.available(a, e) if (a and e) else None,
-            "dungeons": rules.dungeon_list(a, eff, s),
-            "rewards": rules.reward_list(a, eff, s),
         }
-        exp_cmp = dict(exp)
-        if a:
-            got.pop("dungeons")
-            exp_cmp.pop("dungeons")
+        exp_cmp = {"eff": exp["eff"], "available": exp["available"]}
+        if not a:
+            got["dungeons"] = rules.dungeon_list(a, eff, s)
+            got["rewards"] = rules.reward_list(a, eff, s)
+            exp_cmp["dungeons"] = exp["dungeons"]
+            exp_cmp["rewards"] = exp["rewards"]
         if got != exp_cmp:
             mismatches.append((key, exp_cmp, got))
     if mismatches:
-        lines = [f"{len(mismatches)}개 조합이 HTML과 다릅니다(속성 있는 조합의 던전 목록 제외). 처음 3개:"]
+        lines = [f"{len(mismatches)}개 조합이 HTML과 다릅니다. 처음 3개:"]
         for key, exp, got in mismatches[:3]:
             lines.append(f"  조합 {key!r}")
             for field in sorted(set(exp) | set(got)):
