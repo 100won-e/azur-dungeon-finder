@@ -28,7 +28,7 @@ class Rules:
         return bool(e) and (e in it.main or any(code == e for code, _ in it.growth))
 
     def acc_cand(self, it: Item, a: str | None, e: str | None) -> bool:
-        if it.is_upper_lower:  # 상의·하의는 세트 효과로만 의미가 있음
+        if it.is_upper_lower:  # 상의·하의는 세트 효과 기준으로 목록에 나옴 (속성과 무관)
             return bool(e) and self.set_has(it.set_name, e)
         return (not a or it.attr == a) and (not e or self._has(it, e) or self.set_has(it.set_name, e))
 
@@ -180,16 +180,20 @@ class Rules:
         if set_name:
             rewards = [r for r in rewards if self.reward_has_set(r, set_name, a, e)]
         return [r.name for r in rewards]
-
+    def _chip_cands(self, spec: PieceSpec, a: str | None, e: str | None) -> list[Item]:
+        """칩 판정용 후보. 속성이 정해지면 상의·하의의 세트 효과로는 칩을 켜지 않습니다."""
+        return [it for it in self.piece_cands(spec, a, e)
+                if not (a and it.is_upper_lower)]
     # ----- 조합 판정 -----
     def available(self, a: str | None, e: str | None) -> bool:
-        """속성+효과 조합이 나오는지 판정합니다. 속성 무기가 있으면 효과와 무관하게 나옵니다(속성 최우선)."""
+        """속성+효과 조합이 나오는지 판정합니다. 속성 무기가 있으면 효과와 무관하게 나옵니다(속성 최우선).
+        속성이 정해지면 상의·하의는 칩 판정에 넣지 않습니다."""
         if a and any(self._has(it, e) for it in self.weapon_cands(a, None)):
             return True
         for d in self.c.dungeon_order:
-            if any(self.piece_cands(spec, a, e) for spec in self.c.drops.get(d, ())):
+            if any(self._chip_cands(spec, a, e) for spec in self.c.drops.get(d, ())):
                 return True
-        return any(any(self.piece_cands(spec, a, e) for spec in r.pieces) for r in self.c.rewards)
+        return any(any(self._chip_cands(spec, a, e) for spec in r.pieces) for r in self.c.rewards)
 
     def effective_effect(self, a: str | None, e: str | None) -> str | None:
         """속성과 효과 조합이 나오지 않으면 효과 선택을 해제합니다 (기존 render 동작)."""

@@ -24,8 +24,16 @@ SERIF = '"Gowun Batang", "Noto Serif KR", "Batang"'
 
 # 속성 색: HTML 속성 칩의 --c 값입니다. 아직 확인 전이라 임시 값입니다.
 ATTR_COLORS = {
-    "불": "#e8443f", "물": "#3b9be6", "번개": "#5b63e8", "땅": "#d9893a", "바람": "#ee8a35",
-    "나무": "#6fbe3e", "얼음": "#2fc4d6", "빛": "#c9a000", "어둠": "#8a4fd6", "무속성": "#8ea2b6",
+    "불": "#e8443f",
+    "물": "#3b9be6",
+    "번개": "#5b63e8",
+    "땅": "#d9893a",
+    "바람": "#ee8a35",
+    "나무": "#6fbe3e",
+    "얼음": "#2fc4d6",
+    "빛": "#f1c232",
+    "어둠": "#8a4fd6",
+    "무속성": "#8ea2b6",
 }
 
 
@@ -105,8 +113,10 @@ QScrollArea {{ background: transparent; border: none; }}
 QScrollArea QWidget {{ background: transparent; }}
 QWidget#qt_scrollarea_viewport {{ background: transparent; }}
 QScrollBar:vertical {{ background: transparent; width: 10px; margin: 0; }}
-QScrollBar::handle:vertical {{ background: {LINE}; border-radius: 5px; min-height: 30px; }}
+QScrollBar::handle:vertical {{ background: #3a4170; border-radius: 5px; min-height: 30px; }}
+QScrollBar::handle:vertical:hover {{ background: #5a6494; }}
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0; }}
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {{ background: transparent; }}
 
 QToolTip {{
     background: {TIP_BG}; color: #ffffff; border: 1px solid {TIP_BORDER};

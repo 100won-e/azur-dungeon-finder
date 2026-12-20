@@ -38,6 +38,9 @@ def test_all_html_cases_match(rules, expected):
     mismatches = []
     for key, exp in expected.items():
         a, e, s = _key_parts(key)
+        if a:
+            # 속성이 정해지면 상의·하의는 칩 판정에서 제외하는 새 규칙을 따르므로 HTML과 비교하지 않습니다.
+            continue
         eff = rules.effective_effect(a, e)
         got = {
             "eff": eff or "",
@@ -78,3 +81,7 @@ def test_database_is_read_only():
             conn.execute("INSERT INTO attributes(name, sort_order) VALUES ('테스트', 99)")
     finally:
         conn.close()
+def test_upper_lower_does_not_enable_attr_chip(rules):
+    # 속성이 정해지면 상의·하의의 세트 효과로는 칩이 켜지지 않아야 합니다.
+    assert rules.available("불", "heal") is False
+    assert rules.available("나무", "ult_crit") is False

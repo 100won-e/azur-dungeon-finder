@@ -7,9 +7,10 @@ from __future__ import annotations
 
 from html import escape
 
-from PySide6.QtCore import QEvent, QObject, QPoint, Qt
+from PySide6.QtCore import QEvent, QObject, QPoint, QRectF, Qt
 from PySide6.QtWidgets import QLabel, QWidget
-
+from PySide6.QtGui import QColor, QGuiApplication, QPainter, QPen
+from PySide6.QtWidgets import QFrame, QVBoxLayout
 from azur_promilia.models.catalog import Item
 
 OptionRows = tuple[tuple[str, str, str], ...]
@@ -21,8 +22,7 @@ LINE_CLR = "#3a4170"
 
 POPUP_STYLE = """
 QLabel#tip {
-    background: #070a14; color: #ffffff;
-    border: 1px solid #8e99cc; border-radius: 14px;
+    background: transparent; color: #ffffff;
     padding: 14px 16px; font-size: 13px;
 }
 """
@@ -30,7 +30,38 @@ QLabel#tip {
 _cache: dict[str, str] = {}
 _popup: QLabel | None = None
 
+class _TipFrame(QFrame):
+    def paintEvent(self, ev):
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+        rect = QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5)
+        painter.setPen(QPen(QColor("#8e99cc"), 1))
+        painter.setBrush(QColor("#070a14"))
+        painter.drawRoundedRect(rect, 14, 14)
+        painter.end()
+        
+def _place_popup(popup, anchor, gap=8):
+    """태그 아래에 붙이고, 화면 아래가 부족하면 위로 올리며, 화면 밖으로 나가지 않게 보정."""
+    popup.adjustSize()
+    w, h = popup.width(), popup.height()
 
+    below = anchor.mapToGlobal(QPoint(0, anchor.height() + gap))
+    screen = QGuiApplication.screenAt(below) or QGuiApplication.primaryScreen()
+    area = screen.availableGeometry()
+
+    x = below.x()
+    y = below.y()
+
+    # 아래 공간이 부족하면 태그 위쪽으로 올림
+    if y + h > area.bottom():
+        top = anchor.mapToGlobal(QPoint(0, 0)).y()
+        y = top - h - gap
+
+    # 좌우, 상하 화면 안으로 보정
+    x = max(area.left(), min(x, area.right() - w))
+    y = max(area.top(), min(y, area.bottom() - h))
+    popup.move(x, y)
+    
 def item_tip(item: Item, options: OptionRows) -> str:
     if item.name in _cache:
         return _cache[item.name]
@@ -64,17 +95,24 @@ def item_tip(item: Item, options: OptionRows) -> str:
     return html
 
 
-def _get_popup() -> QLabel:
+def _get_popup() -> QFrame:
     global _popup
     if _popup is None:
-        _popup = QLabel(None, Qt.ToolTip | Qt.FramelessWindowHint)
-        _popup.setObjectName("tip")
-        _popup.setStyleSheet(POPUP_STYLE)
-        _popup.setTextFormat(Qt.RichText)
-        _popup.setWordWrap(True)
-        _popup.setFixedWidth(300)
-        _popup.setAttribute(Qt.WA_TransparentForMouseEvents, True)
+        _popup = _TipFrame(None, Qt.ToolTip | Qt.FramelessWindowHint | Qt.NoDropShadowWindowHint)
+        _popup.setAttribute(Qt.WA_TranslucentBackground, True)
         _popup.setAttribute(Qt.WA_ShowWithoutActivating, True)
+        _popup.setAttribute(Qt.WA_TransparentForMouseEvents, True)
+        _popup.setStyleSheet(POPUP_STYLE)
+
+        layout = QVBoxLayout(_popup)
+        layout.setContentsMargins(0, 0, 0, 0)
+        label = QLabel(_popup)
+        label.setObjectName("tip")
+        label.setTextFormat(Qt.RichText)
+        label.setWordWrap(True)
+        label.setFixedWidth(300)
+        layout.addWidget(label)
+        _popup.label = label
     return _popup
 
 
@@ -87,9 +125,9 @@ class _HoverTip(QObject):
     def eventFilter(self, obj, ev) -> bool:
         if ev.type() == QEvent.Enter:
             p = _get_popup()
-            p.setText(self._html)
+            p.label.setText(self._html)
             p.adjustSize()
-            p.move(obj.mapToGlobal(QPoint(0, obj.height() + 8)))
+            _place_popup(p, obj)
             p.show()
         elif ev.type() in (QEvent.Leave, QEvent.Hide, QEvent.Destroy):
             if _popup is not None:
