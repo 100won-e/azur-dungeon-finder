@@ -66,3 +66,8 @@ def test_attribute_weapons_ignore_effect_and_set(sr):
                 f"효과/세트에 따라 무기가 달라짐: eff={eff}, set={set_name}, "
                 f"빠진 무기={fire_weapons - shown}, 추가된 무기={shown - fire_weapons}"
             )
+
+
+def test_weapon_score_counts_matching_effect(sr):
+    # 추천 점수는 선택한 효과가 맞는 무기를 반영해야 합니다.
+    assert sr.r.dungeon_score("상록의 비호", "나무", "energy") > 0

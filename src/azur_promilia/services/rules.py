@@ -87,7 +87,7 @@ class Rules:
         if a:
             for it in self.weapon_cands(a, None):
                 if d in self.c.weapon_dungeons.get((it.attr, it.weapon_base), ()):
-                    best = max(best, self.prio(it, None))
+                    best = max(best, self.prio(it, e))
         return best
 
     def dungeons_for(self, a: str | None, e: str | None) -> list[str]:
