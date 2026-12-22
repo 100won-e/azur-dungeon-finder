@@ -29,3 +29,5 @@
 - 계산 엔진: `src/azur_promilia/services/rules.py`
 - 화면 규칙: `src/azur_promilia/services/screen.py`
 - 기대값 생성: `scripts/lib_html_v2.js` (HTML 엔진에 위 변경만 적용하는 패치 목록 포함)
+
+6. **상의·하의 세트 효과는 속성 칩 활성화 근거에서 제외합니다.** 속성이 정해진 상태에서 상의·하의의 세트 효과만으로는 해당 칩이 켜지지 않습니다(`rules._chip_cands`). 원본 HTML은 칩을 켰으므로, 이 조합에서는 효과 칩이 꺼지고 목록은 속성 기준으로 다시 계산됩니다. 상의·하의 목록 판정(`acc_cand`)은 기존과 같습니다.

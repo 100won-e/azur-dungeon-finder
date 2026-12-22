@@ -49,24 +49,21 @@ def _run(sr: ScreenRules, key: str) -> dict:
 
 
 def test_all_html_screen_cases_match(screens, expected):
-    """속성이 있는 조합은 무기 던전 카드가 섞이므로 던전 카드 비교에서 제외합니다.
-    무기 규칙은 test_weapon_rules.py에서 따로 검증합니다."""
+    """속성 없는 조합만 원본 HTML 화면과 비교합니다.
+    속성이 있는 조합은 규칙 변경으로 HTML과 달라지므로 test_rules_snapshot.py와 test_weapon_rules.py에서 확인합니다."""
     mismatches = []
     for key, exp in expected.items():
-        if key.split("|")[0]:  # 속성 최우선 규칙으로 HTML과 달라진 조합은 test_weapon_rules.py에서 검증
+        if key.split("|")[0]:
             continue
-        got = dict(_run(screens, key))
-        exp_cmp = dict(exp)
-        if key.split("|")[0]:  # 속성 최우선 규칙으로 HTML과 달라진 조합은 test_weapon_rules.py에서 검증
-                continue
-        if got != exp_cmp:
-            mismatches.append((key, exp_cmp, got))
+        got = _run(screens, key)
+        if got != exp:
+            mismatches.append((key, exp, got))
     if mismatches:
-        lines = [f"{len(mismatches)}개 조합이 HTML과 다릅니다(속성 있는 조합의 던전 카드 제외). 처음 3개:"]
+        lines = [f"{len(mismatches)}개 조합이 HTML과 다릅니다. 처음 3개:"]
         for key, exp, got in mismatches[:3]:
             lines.append(f"  조합 {key!r}")
             for field in sorted(set(exp) | set(got)):
                 if exp.get(field) != got.get(field):
                     lines.append(f"    {field}: HTML={exp.get(field)}")
-                    lines.append(f"    {' ' * len(field)}  Python={got.get(field)}")
+                    lines.append(f"    {field}: Python={got.get(field)}")
         pytest.fail("\n".join(lines))
