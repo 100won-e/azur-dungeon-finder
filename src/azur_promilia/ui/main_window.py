@@ -16,6 +16,7 @@ from azur_promilia.models.catalog import Item
 from azur_promilia.services.screen import Card, Screen, ScreenRules
 from azur_promilia.ui import theme, tooltip
 from azur_promilia.ui.flow import FlowLayout
+from azur_promilia.ui.set_panel import SetPanel
 
 ATTRS = ("불", "물", "번개", "땅", "바람", "나무", "얼음", "빛", "어둠", "무속성")
 
@@ -165,6 +166,8 @@ class MainWindow(QWidget):
         bottom.addStretch(1)
         bottom.addWidget(self.hint)
         root.addLayout(bottom)
+        self.set_panel = SetPanel(dict(self.sr.c.set_bonus))
+        root.addWidget(self.set_panel)
 
     def _chip_row(self, root, title, options, handler):
         row = QHBoxLayout()
@@ -250,6 +253,7 @@ class MainWindow(QWidget):
                    set_only=self.set_only.isChecked(), text=self.text)
         self._fill_dungeons(s)
         self._fill_rewards(s)
+        self.set_panel.filter_sets(self.sr.r.sets_for(self.attr, self.eff))
 
     def _sync_buttons(self) -> None:
         for key, btn in self.attr_buttons.items():

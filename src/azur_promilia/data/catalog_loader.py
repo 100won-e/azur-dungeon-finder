@@ -87,6 +87,9 @@ def _load(conn: sqlite3.Connection) -> Catalog:
             "JOIN crisis_battles b ON b.id = s.battle_id ORDER BY b.sort_order, s.seq"):
         stats[bname].append((attr, wbase))
 
+    set_bonus = {n: (b2, b4) for n, b2, b4 in q(
+        "SELECT name, bonus_2, bonus_4 FROM sets ORDER BY sort_order")}
+
     return Catalog(
         items=items,
         effect_labels=labels,
@@ -97,5 +100,6 @@ def _load(conn: sqlite3.Connection) -> Catalog:
         drops={d: tuple(drops.get(d, ())) for d in dungeon_order},
         weapon_dungeons={k: tuple(v) for k, v in wd.items()},
         item_options=item_options,
+        set_bonus=set_bonus,
         rewards=tuple(Reward(n, tuple(pieces.get(n, ())), tuple(stats.get(n, ()))) for n in battle_names),
     )

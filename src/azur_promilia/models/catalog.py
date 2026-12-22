@@ -54,3 +54,4 @@ class Catalog:
     weapon_dungeons: dict[tuple[str, str], tuple[str, ...]]  # (속성, 기본 효과) -> 던전들
     rewards: tuple[Reward, ...]
     item_options: dict[str, tuple[tuple[str, str, str], ...]] = field(default_factory=dict)
+    set_bonus: Mapping[str, tuple[str, str]] = field(default_factory=dict)  # 세트 이름 -> (2세트, 4세트)

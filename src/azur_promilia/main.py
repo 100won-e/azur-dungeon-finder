@@ -15,7 +15,10 @@ from azur_promilia.services.rules import Rules  # noqa: E402
 from azur_promilia.services.screen import ScreenRules  # noqa: E402
 from azur_promilia.ui.main_window import MainWindow  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
+if getattr(sys, "frozen", False):
+    ROOT = Path(sys.executable).resolve().parent  # EXE 옆 폴더
+else:
+    ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = ROOT / "database" / "app.db"
 
 def main() -> int:
