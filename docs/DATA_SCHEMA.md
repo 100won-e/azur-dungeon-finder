@@ -31,7 +31,7 @@ python scripts/build_database.py
 | item_options | 672 | 장비 옵션 (성급별 한 줄) |
 | dungeons | 10 | 던전 |
 | dungeon_drops | 42 | 던전 드롭 조건 |
-| weapon_dungeons | 12 | 무기 던전 매핑 |
+| weapon_dungeons | 20 | 무기 던전 매핑 |
 | crisis_battles | 10 | 위기토벌 |
 | crisis_pieces | 22 | 위기토벌 장비 조각 |
 | crisis_weapon_stats | 20 | 위기토벌 무기 스탯 조건 |
