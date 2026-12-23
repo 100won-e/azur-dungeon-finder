@@ -200,3 +200,17 @@ class Rules:
         if a and e and not self.available(a, e):
             return None
         return e
+
+    def sets_for(self, a, e):
+        """선택한 속성·효과로 목록에 나오는 세트. 속성이 정해지면 상의·하의는 칩 판정에서 제외합니다."""
+        if not a and not e:
+            return list(self.c.set_names)
+        out = []
+        for s in self.c.set_names:
+            for it in self._acc:
+                if it.set_name != s or (a and it.is_upper_lower):
+                    continue
+                if self.acc_cand(it, a, e):
+                    out.append(s)
+                    break
+        return out
