@@ -23,18 +23,17 @@
 4. **무기는 세트 필터와 무관하게 강조됩니다.** HTML은 세트를 고르면 무기 강조를 껐습니다.
    단, "세트 효과만 강조" 체크 시 무기 강조를 끄는 HTML 동작은 그대로 둡니다.
 5. **던전·위기토벌 추천 점수에서 무기는 속성을 고른 경우에만 계산합니다.**
+6. **상의·하의 세트 효과는 속성 칩 활성화 근거에서 제외합니다.** 속성이 정해진 상태에서 상의·하의의 세트 효과만으로는 해당 칩이 켜지지 않습니다(`rules._chip_cands`). 원본 HTML은 칩을 켰으므로, 이 조합에서는 효과 칩이 꺼지고 목록은 속성 기준으로 다시 계산됩니다. 상의·하의 목록 판정(`acc_cand`)은 기존과 같습니다.
 
 ## 바뀐 파일
 
 데스크톱 앱
 - 계산 엔진: `src/azur_promilia/services/rules.py`
 - 화면 규칙: `src/azur_promilia/services/screen.py`
-- 기대값 생성: `scripts/lib_html_v2.js` (HTML 엔진에 위 변경만 적용하는 패치 목록 포함)
+- 규칙 기대값 생성: `scripts/export_rules_snapshot.py` (결과를 `tests/fixtures/rules_expected.json`으로 저장)
 
 웹 버전 (규칙은 위 파이썬 파일과 같아야 함)
 - 계산 엔진: `docs/rules.js` (rules.py 이식)
 - 화면 규칙: `docs/screen.js` (screen.py 이식)
 - 화면과 툴팁: `docs/app.js`, `docs/index.html`
 - 검증: `scripts/verify_web_rules.js` (1089개 키를 `tests/fixtures/rules_expected.json`과 비교)
-
-6. **상의·하의 세트 효과는 속성 칩 활성화 근거에서 제외합니다.** 속성이 정해진 상태에서 상의·하의의 세트 효과만으로는 해당 칩이 켜지지 않습니다(`rules._chip_cands`). 원본 HTML은 칩을 켰으므로, 이 조합에서는 효과 칩이 꺼지고 목록은 속성 기준으로 다시 계산됩니다. 상의·하의 목록 판정(`acc_cand`)은 기존과 같습니다.

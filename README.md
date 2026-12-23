@@ -20,9 +20,9 @@
 Excel을 고친 뒤에는 아래 순서로 실행합니다.
 
 ```powershell
-python scripts/build_database.py      # database/app.db 생성 (데스크톱용)
-python scripts/export_web_data.py     # docs/data.json 생성 (웹용)
-node scripts/verify_web_rules.js      # 웹 계산 규칙 검증
+py scripts/build_database.py      # database/app.db 생성 (데스크톱용)
+py scripts/export_web_data.py     # docs/data.json 생성 (웹용)
+node scripts/verify_web_rules.js  # 웹 계산 규칙 검증
 ```
 
 `database/app.db`와 `docs/data.json`은 생성물이라 직접 고치지 않습니다.
@@ -59,5 +59,5 @@ py -m http.server 8000
 | `docs/` | 웹 버전 (GitHub Pages 공개 폴더) |
 | `scripts/` | 데이터 변환과 검증 스크립트 |
 | `tests/` | 테스트와 규칙 기대값 |
-| `notes/` | 설계 문서와 미리보기 이미지 (공개하지 않음) |
-| `legacy/` | 기존 HTML (비교용, 공개하지 않음) |
+| `notes/` | 설계 문서와 미리보기 이미지 (웹 페이지에는 올리지 않음) |
+| `legacy/` | 기존 HTML (비교용, 웹 페이지에는 올리지 않음) |
