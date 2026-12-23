@@ -1,0 +1,6196 @@
+{
+  "attributes": [
+    "불",
+    "물",
+    "번개",
+    "땅",
+    "바람",
+    "나무",
+    "얼음",
+    "빛",
+    "어둠",
+    "무속성"
+  ],
+  "effects": [
+    {
+      "code": "crit_dmg",
+      "label": "치명타 피해",
+      "is_filter": true
+    },
+    {
+      "code": "crit_rate",
+      "label": "치명타 확률",
+      "is_filter": true
+    },
+    {
+      "code": "ult_str",
+      "label": "초월 강도",
+      "is_filter": true
+    },
+    {
+      "code": "ult_crit",
+      "label": "초월 치명타 확률",
+      "is_filter": true
+    },
+    {
+      "code": "armor",
+      "label": "아머 파괴 효율",
+      "is_filter": true
+    },
+    {
+      "code": "energy",
+      "label": "에너지 회복 증폭",
+      "is_filter": true
+    },
+    {
+      "code": "heal",
+      "label": "치료 보너스",
+      "is_filter": true
+    },
+    {
+      "code": "cd",
+      "label": "쿨타임 감소",
+      "is_filter": true
+    },
+    {
+      "code": "skill",
+      "label": "액티브·궁극 스킬 피해",
+      "is_filter": false
+    },
+    {
+      "code": "basic",
+      "label": "일반·강공 피해",
+      "is_filter": false
+    },
+    {
+      "code": "pen",
+      "label": "방어 관통",
+      "is_filter": false
+    },
+    {
+      "code": "ult_energy",
+      "label": "궁극 에너지 회복 속도",
+      "is_filter": false
+    }
+  ],
+  "sets": [
+    {
+      "name": "창공의 협주",
+      "bonus_2": "초월 강도 +120pt",
+      "bonus_4": "각인 소모 시 자신의 초월 피해 +8% (15초, 최대 3중첩)",
+      "set_effects": [
+        "ult_str"
+      ]
+    },
+    {
+      "name": "별과 달의 소리",
+      "bonus_2": "초월 치명타율 +8%",
+      "bonus_4": "교체 등장 시 자신의 초월 강도 +16% (30초), 초월 피해를 입히면 자신의 방어 관통 +8% (15초)",
+      "set_effects": [
+        "ult_crit",
+        "ult_str"
+      ]
+    },
+    {
+      "name": "숨겨진 칼날",
+      "bonus_2": "치명타율 +8%",
+      "bonus_4": "치명타 피해를 입힐 경우 자신의 치명타 피해 +3.5% (15초, 10중첩)",
+      "set_effects": [
+        "crit_dmg",
+        "crit_rate"
+      ]
+    },
+    {
+      "name": "고양된 순례",
+      "bonus_2": "공격력 +10%",
+      "bonus_4": "교체 등장 시 자신의 공격력 +12% (30초), 아머가 파괴된 적 명중 시 자신의 공격력 +8% (15초)",
+      "set_effects": []
+    },
+    {
+      "name": "방랑의 칼날",
+      "bonus_2": "공격력 +10%",
+      "bonus_4": "액티브 스킬 시전 시 파티 전원의 모든 속성 피해 +25% (30초)",
+      "set_effects": []
+    },
+    {
+      "name": "돌격의 패기",
+      "bonus_2": "초월 강도 +120pt",
+      "bonus_4": "궁극 스킬 시전 시 파티 전원의 초월 피해 +20% (30초)",
+      "set_effects": [
+        "ult_str"
+      ]
+    },
+    {
+      "name": "파쇄의 칼날",
+      "bonus_2": "아머 파괴 효율 +15%",
+      "bonus_4": "일반 공격이나 강공 시 파티 전원이 입히는 피해 +2.5% (30초, 최대 6중첩)",
+      "set_effects": [
+        "armor"
+      ]
+    },
+    {
+      "name": "틈새의 그림자",
+      "bonus_2": "아머 파괴 효율 +15%",
+      "bonus_4": "액티브 스킬과 강공으로 적 명중 시 적의 아머 파괴 취약성 +35% (30초)",
+      "set_effects": [
+        "armor"
+      ]
+    },
+    {
+      "name": "자비로운 치유",
+      "bonus_2": "치료 보너스 +20%",
+      "bonus_4": "치료 시전 시 치료를 받는 캐릭터의 공격력 +15% (30초)",
+      "set_effects": [
+        "heal"
+      ]
+    },
+    {
+      "name": "재연주의 장",
+      "bonus_2": "에너지 회복 증폭 +10%",
+      "bonus_4": "액티브 스킬 시전 시 파티 전원의 궁극 에너지 회복 속도 +20% (30초)",
+      "set_effects": [
+        "energy"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "name": "적염의 별",
+      "category": "귀걸이",
+      "set": "창공의 협주",
+      "attr": "불",
+      "weapon_base": null,
+      "base_text": "공격력 15%, 불 속성 피해 18%",
+      "main": [],
+      "growth": [
+        {
+          "effect": "ult_crit",
+          "min_star": 1
+        },
+        {
+          "effect": "skill",
+          "min_star": 6
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "물새의 지저귐",
+      "category": "귀걸이",
+      "set": "창공의 협주",
+      "attr": "바람",
+      "weapon_base": null,
+      "base_text": "공격력 15%, 바람 속성 피해 18%",
+      "main": [],
+      "growth": [
+        {
+          "effect": "ult_crit",
+          "min_star": 1
+        },
+        {
+          "effect": "basic",
+          "min_star": 2
+        },
+        {
+          "effect": "ult_crit",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "번개 사냥꾼",
+      "category": "귀걸이",
+      "set": "별과 달의 소리",
+      "attr": "번개",
+      "weapon_base": null,
+      "base_text": "초월 강도 160, 번개 속성 피해 18%",
+      "main": [
+        "pen",
+        "ult_str"
+      ],
+      "growth": [
+        {
+          "effect": "ult_crit",
+          "min_star": 1
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "서리달 비녀",
+      "category": "귀걸이",
+      "set": "별과 달의 소리",
+      "attr": "얼음",
+      "weapon_base": null,
+      "base_text": "초월 강도 160, 얼음 속성 피해 18%",
+      "main": [
+        "ult_str"
+      ],
+      "growth": [
+        {
+          "effect": "cd",
+          "min_star": 1
+        },
+        {
+          "effect": "pen",
+          "min_star": 5
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "숲의 속삭임",
+      "category": "귀걸이",
+      "set": "별과 달의 소리",
+      "attr": "바람",
+      "weapon_base": null,
+      "base_text": "초월 강도 160, 바람 속성 피해 18%",
+      "main": [
+        "ult_crit",
+        "ult_str"
+      ],
+      "growth": [
+        {
+          "effect": "basic",
+          "min_star": 1
+        },
+        {
+          "effect": "skill",
+          "min_star": 6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "서광의 강림",
+      "category": "귀걸이",
+      "set": "숨겨진 칼날",
+      "attr": "빛",
+      "weapon_base": null,
+      "base_text": "공격력 15%, 빛 속성 피해 18%",
+      "main": [],
+      "growth": [
+        {
+          "effect": "crit_dmg",
+          "min_star": 1
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "피안의 그림자",
+      "category": "귀걸이",
+      "set": "숨겨진 칼날",
+      "attr": "어둠",
+      "weapon_base": null,
+      "base_text": "공격력 15%, 어둠 속성 피해 18%",
+      "main": [],
+      "growth": [
+        {
+          "effect": "crit_dmg",
+          "min_star": 1
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "태양의 여정",
+      "category": "귀걸이",
+      "set": "숨겨진 칼날",
+      "attr": "불",
+      "weapon_base": null,
+      "base_text": "공격력 15%, 불 속성 피해 18%",
+      "main": [],
+      "growth": [
+        {
+          "effect": "crit_dmg",
+          "min_star": 1
+        },
+        {
+          "effect": "basic",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "돌의 심장",
+      "category": "귀걸이",
+      "set": "고양된 순례",
+      "attr": "땅",
+      "weapon_base": null,
+      "base_text": "치명타 피해 14.5%, 땅 속성 피해 18%",
+      "main": [
+        "crit_dmg"
+      ],
+      "growth": [
+        {
+          "effect": "crit_dmg",
+          "min_star": 1
+        },
+        {
+          "effect": "crit_rate",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "밤에 피어난 꽃",
+      "category": "귀걸이",
+      "set": "고양된 순례",
+      "attr": "어둠",
+      "weapon_base": null,
+      "base_text": "치명타 피해 14.5%, 어둠 속성 피해 18%",
+      "main": [
+        "crit_dmg",
+        "crit_rate"
+      ],
+      "growth": [
+        {
+          "effect": "crit_dmg",
+          "min_star": 1
+        },
+        {
+          "effect": "basic",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "구천의 뇌성",
+      "category": "귀걸이",
+      "set": "고양된 순례",
+      "attr": "번개",
+      "weapon_base": null,
+      "base_text": "치명타 피해 14.5%, 번개 속성 피해 18%",
+      "main": [
+        "crit_dmg"
+      ],
+      "growth": [
+        {
+          "effect": "crit_dmg",
+          "min_star": 1
+        },
+        {
+          "effect": "crit_rate",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "격렬한 파도",
+      "category": "귀걸이",
+      "set": "방랑의 칼날",
+      "attr": "물",
+      "weapon_base": null,
+      "base_text": "HP 17.5%, 물 속성 피해 18%",
+      "main": [],
+      "growth": []
+    },
+    {
+      "id": 13,
+      "name": "산악의 인장",
+      "category": "귀걸이",
+      "set": "방랑의 칼날",
+      "attr": "땅",
+      "weapon_base": null,
+      "base_text": "물리 방어력 18.5%, 땅 속성 피해 18%",
+      "main": [],
+      "growth": [
+        {
+          "effect": "cd",
+          "min_star": 3
+        },
+        {
+          "effect": "ult_energy",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "균열",
+      "category": "귀걸이",
+      "set": "돌격의 패기",
+      "attr": "번개",
+      "weapon_base": null,
+      "base_text": "공격력 15%, 번개 속성 피해 18%",
+      "main": [],
+      "growth": [
+        {
+          "effect": "ult_energy",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "서리꽃",
+      "category": "귀걸이",
+      "set": "돌격의 패기",
+      "attr": "얼음",
+      "weapon_base": null,
+      "base_text": "공격력 15%, 얼음 속성 피해 18%",
+      "main": [],
+      "growth": []
+    },
+    {
+      "id": 16,
+      "name": "창공의 화염",
+      "category": "귀걸이",
+      "set": "돌격의 패기",
+      "attr": "불",
+      "weapon_base": null,
+      "base_text": "공격력 15%, 불 속성 피해 18%",
+      "main": [],
+      "growth": [
+        {
+          "effect": "ult_energy",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "빛의 송가",
+      "category": "귀걸이",
+      "set": "돌격의 패기",
+      "attr": "빛",
+      "weapon_base": null,
+      "base_text": "공격력 15%, 빛 속성 피해 18%",
+      "main": [],
+      "growth": [
+        {
+          "effect": "basic",
+          "min_star": 2
+        },
+        {
+          "effect": "ult_energy",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "숲과 바람의 맹약",
+      "category": "귀걸이",
+      "set": "돌격의 패기",
+      "attr": "바람",
+      "weapon_base": null,
+      "base_text": "공격력 15%, 바람 속성 피해 18%",
+      "main": [],
+      "growth": []
+    },
+    {
+      "id": 19,
+      "name": "날카로운 마음",
+      "category": "귀걸이",
+      "set": "돌격의 패기",
+      "attr": "무속성",
+      "weapon_base": null,
+      "base_text": "공격력 15%, 무속성 피해 18%",
+      "main": [],
+      "growth": []
+    },
+    {
+      "id": 20,
+      "name": "순풍의 순시",
+      "category": "귀걸이",
+      "set": "파쇄의 칼날",
+      "attr": "바람",
+      "weapon_base": null,
+      "base_text": "강인성 파괴치 90, 바람 속성 피해 18%",
+      "main": [
+        "armor"
+      ],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 2
+        },
+        {
+          "effect": "basic",
+          "min_star": 3
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "명야의 쇄혼",
+      "category": "귀걸이",
+      "set": "파쇄의 칼날",
+      "attr": "어둠",
+      "weapon_base": null,
+      "base_text": "강인성 파괴치 90, 어둠 속성 피해 18%",
+      "main": [
+        "armor"
+      ],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 2
+        },
+        {
+          "effect": "skill",
+          "min_star": 3
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "낙뢰의 심판",
+      "category": "귀걸이",
+      "set": "파쇄의 칼날",
+      "attr": "번개",
+      "weapon_base": null,
+      "base_text": "강인성 파괴치 90, 번개 속성 피해 18%",
+      "main": [
+        "armor"
+      ],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "심연의 매장",
+      "category": "귀걸이",
+      "set": "틈새의 그림자",
+      "attr": "물",
+      "weapon_base": null,
+      "base_text": "강인성 파괴치 90, 물 속성 피해 18%",
+      "main": [
+        "armor"
+      ],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "깊은 달의 인장",
+      "category": "귀걸이",
+      "set": "틈새의 그림자",
+      "attr": "땅",
+      "weapon_base": null,
+      "base_text": "강인성 파괴치 90, 땅 속성 피해 18%",
+      "main": [
+        "armor"
+      ],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 3
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "그을린 험로",
+      "category": "귀걸이",
+      "set": "틈새의 그림자",
+      "attr": "불",
+      "weapon_base": null,
+      "base_text": "강인성 파괴치 90, 불 속성 피해 18%",
+      "main": [
+        "armor"
+      ],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "샘물의 선물",
+      "category": "귀걸이",
+      "set": "자비로운 치유",
+      "attr": "물",
+      "weapon_base": null,
+      "base_text": "치료 효과 20%, 물 속성 피해 18%",
+      "main": [
+        "heal"
+      ],
+      "growth": [
+        {
+          "effect": "ult_energy",
+          "min_star": 3
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "수해의 계약",
+      "category": "귀걸이",
+      "set": "자비로운 치유",
+      "attr": "나무",
+      "weapon_base": null,
+      "base_text": "치료 효과 20%, 나무 속성 피해 18%",
+      "main": [
+        "heal"
+      ],
+      "growth": [
+        {
+          "effect": "cd",
+          "min_star": 3
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "광휘의 메아리",
+      "category": "귀걸이",
+      "set": "자비로운 치유",
+      "attr": "빛",
+      "weapon_base": null,
+      "base_text": "치료 효과 20%, 빛 속성 피해 18%",
+      "main": [
+        "heal"
+      ],
+      "growth": []
+    },
+    {
+      "id": 29,
+      "name": "비취의 숨결",
+      "category": "귀걸이",
+      "set": "재연주의 장",
+      "attr": "나무",
+      "weapon_base": null,
+      "base_text": "HP 17.5%, 나무 속성 피해 18%",
+      "main": [],
+      "growth": [
+        {
+          "effect": "ult_energy",
+          "min_star": 3
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "일월의 윤회",
+      "category": "귀걸이",
+      "set": "재연주의 장",
+      "attr": "빛",
+      "weapon_base": null,
+      "base_text": "HP 17.5%, 빛 속성 피해 18%",
+      "main": [],
+      "growth": [
+        {
+          "effect": "cd",
+          "min_star": 2
+        },
+        {
+          "effect": "ult_energy",
+          "min_star": 5
+        },
+        {
+          "effect": "crit_rate",
+          "min_star": 6
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "불꽃의 개화",
+      "category": "반지",
+      "set": "창공의 협주",
+      "attr": "불",
+      "weapon_base": null,
+      "base_text": "초월 강도 160, 불 속성 피해 18%",
+      "main": [
+        "ult_str"
+      ],
+      "growth": [
+        {
+          "effect": "ult_str",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "유리구름",
+      "category": "반지",
+      "set": "창공의 협주",
+      "attr": "바람",
+      "weapon_base": null,
+      "base_text": "초월 강도 160, 바람 속성 피해 18%",
+      "main": [
+        "ult_str"
+      ],
+      "growth": [
+        {
+          "effect": "ult_str",
+          "min_star": 1
+        },
+        {
+          "effect": "ult_crit",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "번갯깃 질주",
+      "category": "반지",
+      "set": "별과 달의 소리",
+      "attr": "번개",
+      "weapon_base": null,
+      "base_text": "쿨타임 감소 5%, 번개 속성 피해 18%",
+      "main": [
+        "cd",
+        "ult_str"
+      ],
+      "growth": [
+        {
+          "effect": "ult_crit",
+          "min_star": 1
+        },
+        {
+          "effect": "skill",
+          "min_star": 2
+        },
+        {
+          "effect": "ult_str",
+          "min_star": 6
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name": "빙하의 단절",
+      "category": "반지",
+      "set": "별과 달의 소리",
+      "attr": "얼음",
+      "weapon_base": null,
+      "base_text": "쿨타임 감소 5%, 얼음 속성 피해 18%",
+      "main": [
+        "cd",
+        "ult_crit"
+      ],
+      "growth": [
+        {
+          "effect": "ult_crit",
+          "min_star": 2
+        },
+        {
+          "effect": "cd",
+          "min_star": 1
+        },
+        {
+          "effect": "pen",
+          "min_star": 5
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name": "녹지의 노래",
+      "category": "반지",
+      "set": "별과 달의 소리",
+      "attr": "바람",
+      "weapon_base": null,
+      "base_text": "쿨타임 감소 5%, 바람 속성 피해 18%",
+      "main": [
+        "cd",
+        "ult_str"
+      ],
+      "growth": [
+        {
+          "effect": "ult_crit",
+          "min_star": 1
+        },
+        {
+          "effect": "skill",
+          "min_star": 2
+        },
+        {
+          "effect": "basic",
+          "min_star": 6
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "샛별의 비상",
+      "category": "반지",
+      "set": "숨겨진 칼날",
+      "attr": "빛",
+      "weapon_base": null,
+      "base_text": "치명타 피해 14.5%, 빛 속성 피해 18%",
+      "main": [
+        "crit_dmg"
+      ],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 1
+        },
+        {
+          "effect": "crit_dmg",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "name": "흩어진 달빛",
+      "category": "반지",
+      "set": "숨겨진 칼날",
+      "attr": "어둠",
+      "weapon_base": null,
+      "base_text": "치명타 피해 14.5%, 어둠 속성 피해 18%",
+      "main": [
+        "crit_dmg"
+      ],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 1
+        },
+        {
+          "effect": "crit_dmg",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "name": "작열의 길",
+      "category": "반지",
+      "set": "숨겨진 칼날",
+      "attr": "불",
+      "weapon_base": null,
+      "base_text": "치명타 피해 14.5%, 불 속성 피해 18%",
+      "main": [
+        "crit_dmg"
+      ],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 1
+        },
+        {
+          "effect": "basic",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "name": "산의 뼈",
+      "category": "반지",
+      "set": "고양된 순례",
+      "attr": "땅",
+      "weapon_base": null,
+      "base_text": "에너지 회복 증폭 15%, 땅 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "crit_dmg",
+          "min_star": 1
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "name": "밤에 뜨는 달",
+      "category": "반지",
+      "set": "고양된 순례",
+      "attr": "어둠",
+      "weapon_base": null,
+      "base_text": "에너지 회복 증폭 15%, 어둠 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 1
+        },
+        {
+          "effect": "basic",
+          "min_star": 2
+        },
+        {
+          "effect": "crit_rate",
+          "min_star": 5
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "name": "태양을 울리는 벼락",
+      "category": "반지",
+      "set": "고양된 순례",
+      "attr": "번개",
+      "weapon_base": null,
+      "base_text": "에너지 회복 증폭 15%, 번개 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "crit_dmg",
+          "min_star": 1
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "name": "천격의 파도",
+      "category": "반지",
+      "set": "방랑의 칼날",
+      "attr": "물",
+      "weapon_base": null,
+      "base_text": "에너지 회복 증폭 15%, 물 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": []
+    },
+    {
+      "id": 43,
+      "name": "반석의 흔적",
+      "category": "반지",
+      "set": "방랑의 칼날",
+      "attr": "땅",
+      "weapon_base": null,
+      "base_text": "에너지 회복 증폭 15%, 땅 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "ult_energy",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "name": "부서진 별",
+      "category": "반지",
+      "set": "돌격의 패기",
+      "attr": "번개",
+      "weapon_base": null,
+      "base_text": "에너지 회복 증폭 15%, 번개 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "ult_energy",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "name": "잔설의 결정",
+      "category": "반지",
+      "set": "돌격의 패기",
+      "attr": "얼음",
+      "weapon_base": null,
+      "base_text": "에너지 회복 증폭 15%, 얼음 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "ult_energy",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "name": "천궁의 작열",
+      "category": "반지",
+      "set": "돌격의 패기",
+      "attr": "불",
+      "weapon_base": null,
+      "base_text": "에너지 회복 증폭 15%, 불 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "ult_energy",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "name": "빛의 기도",
+      "category": "반지",
+      "set": "돌격의 패기",
+      "attr": "빛",
+      "weapon_base": null,
+      "base_text": "에너지 회복 증폭 15%, 빛 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "basic",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "name": "숲의 기원",
+      "category": "반지",
+      "set": "돌격의 패기",
+      "attr": "바람",
+      "weapon_base": null,
+      "base_text": "에너지 회복 증폭 15%, 바람 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "ult_energy",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "name": "용맹한 수호",
+      "category": "반지",
+      "set": "돌격의 패기",
+      "attr": "무속성",
+      "weapon_base": null,
+      "base_text": "에너지 회복 증폭 15%, 무속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "ult_energy",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "name": "순풍의 여행",
+      "category": "반지",
+      "set": "파쇄의 칼날",
+      "attr": "바람",
+      "weapon_base": null,
+      "base_text": "공격력 15%, 바람 속성 피해 18%",
+      "main": [],
+      "growth": [
+        {
+          "effect": "basic",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "name": "천둥의 심판",
+      "category": "반지",
+      "set": "파쇄의 칼날",
+      "attr": "번개",
+      "weapon_base": null,
+      "base_text": "공격력 15%, 번개 속성 피해 18%",
+      "main": [],
+      "growth": []
+    },
+    {
+      "id": 52,
+      "name": "명야의 상심",
+      "category": "반지",
+      "set": "파쇄의 칼날",
+      "attr": "어둠",
+      "weapon_base": null,
+      "base_text": "공격력 15%, 어둠 속성 피해 18%",
+      "main": [],
+      "growth": [
+        {
+          "effect": "skill",
+          "min_star": 1
+        },
+        {
+          "effect": "basic",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "name": "가라앉은 절벽",
+      "category": "반지",
+      "set": "틈새의 그림자",
+      "attr": "물",
+      "weapon_base": null,
+      "base_text": "에너지 회복 증폭 15%, 물 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 4
+        },
+        {
+          "effect": "crit_dmg",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "name": "차가운 일조",
+      "category": "반지",
+      "set": "틈새의 그림자",
+      "attr": "땅",
+      "weapon_base": null,
+      "base_text": "에너지 회복 증폭 15%, 땅 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 4
+        },
+        {
+          "effect": "crit_dmg",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "name": "붉은 잔재",
+      "category": "반지",
+      "set": "틈새의 그림자",
+      "attr": "불",
+      "weapon_base": null,
+      "base_text": "에너지 회복 증폭 15%, 불 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 4
+        },
+        {
+          "effect": "crit_dmg",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "name": "끝없는 물결",
+      "category": "반지",
+      "set": "자비로운 치유",
+      "attr": "물",
+      "weapon_base": null,
+      "base_text": "쿨타임 감소 5%, 물 속성 피해 18%",
+      "main": [
+        "cd"
+      ],
+      "growth": [
+        {
+          "effect": "cd",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "name": "푸른 덩굴의 예찬",
+      "category": "반지",
+      "set": "자비로운 치유",
+      "attr": "나무",
+      "weapon_base": null,
+      "base_text": "쿨타임 감소 5%, 나무 속성 피해 18%",
+      "main": [
+        "cd"
+      ],
+      "growth": [
+        {
+          "effect": "cd",
+          "min_star": 6
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "name": "광휘의 은총",
+      "category": "반지",
+      "set": "자비로운 치유",
+      "attr": "빛",
+      "weapon_base": null,
+      "base_text": "쿨타임 감소 5%, 빛 속성 피해 18%",
+      "main": [
+        "cd"
+      ],
+      "growth": []
+    },
+    {
+      "id": 59,
+      "name": "푸른 생명력",
+      "category": "반지",
+      "set": "재연주의 장",
+      "attr": "나무",
+      "weapon_base": null,
+      "base_text": "에너지 회복 증폭 15%, 나무 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "ult_energy",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "name": "은하의 물결",
+      "category": "반지",
+      "set": "재연주의 장",
+      "attr": "빛",
+      "weapon_base": null,
+      "base_text": "에너지 회복 증폭 15%, 빛 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "name": "성운의 공명",
+      "category": "상의",
+      "set": "창공의 협주",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "HP 1575",
+      "main": [],
+      "growth": [
+        {
+          "effect": "ult_str",
+          "min_star": 1
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "name": "별을 도는 바람",
+      "category": "상의",
+      "set": "별과 달의 소리",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "HP 1575",
+      "main": [],
+      "growth": [
+        {
+          "effect": "ult_str",
+          "min_star": 1
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "name": "용사의 의지",
+      "category": "상의",
+      "set": "숨겨진 칼날",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "HP 1575",
+      "main": [],
+      "growth": [
+        {
+          "effect": "crit_dmg",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "name": "전투 의지",
+      "category": "상의",
+      "set": "고양된 순례",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "HP 1575",
+      "main": [],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "name": "전장의 바람",
+      "category": "상의",
+      "set": "방랑의 칼날",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "HP 1575",
+      "main": [],
+      "growth": []
+    },
+    {
+      "id": 66,
+      "name": "규율의 시",
+      "category": "상의",
+      "set": "돌격의 패기",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "HP 1575",
+      "main": [],
+      "growth": []
+    },
+    {
+      "id": 67,
+      "name": "장벽을 가르는 찬가",
+      "category": "상의",
+      "set": "파쇄의 칼날",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "HP 1575",
+      "main": [],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "name": "하늘의 결의",
+      "category": "상의",
+      "set": "틈새의 그림자",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "HP 1575",
+      "main": [],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "name": "수해의 그늘",
+      "category": "상의",
+      "set": "자비로운 치유",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "HP 1575",
+      "main": [],
+      "growth": []
+    },
+    {
+      "id": 70,
+      "name": "순환하는 별의 숨결",
+      "category": "상의",
+      "set": "재연주의 장",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "HP 1575",
+      "main": [],
+      "growth": [
+        {
+          "effect": "cd",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "name": "마음의 메아리",
+      "category": "하의",
+      "set": "창공의 협주",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "물리 방어력 74",
+      "main": [],
+      "growth": [
+        {
+          "effect": "ult_crit",
+          "min_star": 1
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "name": "조율의 신발",
+      "category": "하의",
+      "set": "별과 달의 소리",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "물리 방어력 74",
+      "main": [
+        "ult_crit"
+      ],
+      "growth": [
+        {
+          "effect": "cd",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "name": "용사의 장",
+      "category": "하의",
+      "set": "숨겨진 칼날",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "물리 방어력 74",
+      "main": [],
+      "growth": [
+        {
+          "effect": "crit_dmg",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "name": "개선의 소리",
+      "category": "하의",
+      "set": "고양된 순례",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "물리 방어력 74",
+      "main": [],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "name": "전의의 흔적",
+      "category": "하의",
+      "set": "방랑의 칼날",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "물리 방어력 74",
+      "main": [],
+      "growth": []
+    },
+    {
+      "id": 76,
+      "name": "규율의 음",
+      "category": "하의",
+      "set": "돌격의 패기",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "물리 방어력 74",
+      "main": [],
+      "growth": []
+    },
+    {
+      "id": 77,
+      "name": "바람을 가르는 칼날",
+      "category": "하의",
+      "set": "파쇄의 칼날",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "물리 방어력 74",
+      "main": [],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "name": "하늘의 합주",
+      "category": "하의",
+      "set": "틈새의 그림자",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "물리 방어력 74",
+      "main": [],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "name": "아침 이슬의 유희",
+      "category": "하의",
+      "set": "자비로운 치유",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "물리 방어력 74",
+      "main": [],
+      "growth": []
+    },
+    {
+      "id": 80,
+      "name": "빛나는 별의 숨결",
+      "category": "하의",
+      "set": "재연주의 장",
+      "attr": null,
+      "weapon_base": null,
+      "base_text": "물리 방어력 74",
+      "main": [],
+      "growth": []
+    },
+    {
+      "id": 81,
+      "name": "새벽을 여는 빛",
+      "category": "무기",
+      "set": null,
+      "attr": "빛",
+      "weapon_base": "공격",
+      "base_text": "공격력 15%, 빛 속성 피해 18%",
+      "main": [
+        "crit_rate"
+      ],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 1
+        },
+        {
+          "effect": "crit_dmg",
+          "min_star": 1
+        },
+        {
+          "effect": "crit_dmg",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "name": "흑야의 꽃",
+      "category": "무기",
+      "set": null,
+      "attr": "어둠",
+      "weapon_base": "공격",
+      "base_text": "공격력 15%, 어둠 속성 피해 18%",
+      "main": [],
+      "growth": [
+        {
+          "effect": "crit_dmg",
+          "min_star": 1
+        },
+        {
+          "effect": "crit_rate",
+          "min_star": 4
+        },
+        {
+          "effect": "crit_dmg",
+          "min_star": 6
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "name": "광야의 태양",
+      "category": "무기",
+      "set": null,
+      "attr": "불",
+      "weapon_base": "공격",
+      "base_text": "공격력 15%, 불 속성 피해 18%",
+      "main": [],
+      "growth": [
+        {
+          "effect": "basic",
+          "min_star": 1
+        },
+        {
+          "effect": "crit_rate",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "name": "자연의 절단",
+      "category": "무기",
+      "set": null,
+      "attr": "땅",
+      "weapon_base": "공격",
+      "base_text": "공격력 15%, 땅 속성 피해 18%",
+      "main": [],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 1
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "name": "조수의 소리",
+      "category": "무기",
+      "set": null,
+      "attr": "물",
+      "weapon_base": "공격",
+      "base_text": "공격력 15%, 물 속성 피해 18%",
+      "main": [],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 1
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "name": "절단의 벼락",
+      "category": "무기",
+      "set": null,
+      "attr": "번개",
+      "weapon_base": "에너지",
+      "base_text": "에너지 회복 증폭 15%, 번개 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "name": "뇌극",
+      "category": "무기",
+      "set": null,
+      "attr": "번개",
+      "weapon_base": "초월",
+      "base_text": "초월 강도 160, 번개 속성 피해 18%",
+      "main": [
+        "ult_str"
+      ],
+      "growth": [
+        {
+          "effect": "skill",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "name": "풍운의 노래",
+      "category": "무기",
+      "set": null,
+      "attr": "바람",
+      "weapon_base": "공격",
+      "base_text": "공격력 15%, 바람 속성 피해 18%",
+      "main": [
+        "ult_str"
+      ],
+      "growth": [
+        {
+          "effect": "skill",
+          "min_star": 3
+        },
+        {
+          "effect": "basic",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "name": "불멸의 불꽃",
+      "category": "무기",
+      "set": null,
+      "attr": "불",
+      "weapon_base": "에너지",
+      "base_text": "에너지 회복 증폭 15%, 불 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "ult_str",
+          "min_star": 4
+        },
+        {
+          "effect": "skill",
+          "min_star": 6
+        },
+        {
+          "effect": "cd",
+          "min_star": 1
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "name": "영원한 서리",
+      "category": "무기",
+      "set": null,
+      "attr": "얼음",
+      "weapon_base": "초월",
+      "base_text": "초월 강도 160, 얼음 속성 피해 18%",
+      "main": [
+        "ult_str"
+      ],
+      "growth": [
+        {
+          "effect": "ult_crit",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "name": "무광의 속삭임",
+      "category": "무기",
+      "set": null,
+      "attr": "어둠",
+      "weapon_base": "초월",
+      "base_text": "초월 강도 160, 어둠 속성 피해 18%",
+      "main": [
+        "ult_str"
+      ],
+      "growth": [
+        {
+          "effect": "ult_crit",
+          "min_star": 2
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "name": "고목의 계시",
+      "category": "무기",
+      "set": null,
+      "attr": "나무",
+      "weapon_base": "에너지",
+      "base_text": "에너지 회복 증폭 15%, 나무 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "cd",
+          "min_star": 4
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "name": "광휘의 균열",
+      "category": "무기",
+      "set": null,
+      "attr": "빛",
+      "weapon_base": "에너지",
+      "base_text": "에너지 회복 증폭 15%, 빛 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "ult_crit",
+          "min_star": 5
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "name": "조수의 성서",
+      "category": "무기",
+      "set": null,
+      "attr": "물",
+      "weapon_base": "에너지",
+      "base_text": "에너지 회복 증폭 15%, 물 속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": []
+    },
+    {
+      "id": 95,
+      "name": "흠 없는 중검",
+      "category": "무기",
+      "set": null,
+      "attr": "무속성",
+      "weapon_base": "에너지",
+      "base_text": "에너지 회복 증폭 15%, 무속성 피해 18%",
+      "main": [
+        "energy"
+      ],
+      "growth": [
+        {
+          "effect": "ult_str",
+          "min_star": 4
+        },
+        {
+          "effect": "skill",
+          "min_star": 6
+        },
+        {
+          "effect": "cd",
+          "min_star": 1
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "name": "허공",
+      "category": "무기",
+      "set": null,
+      "attr": "얼음",
+      "weapon_base": "공격",
+      "base_text": "공격력 15%, 얼음 속성 피해 18%",
+      "main": [
+        "crit_rate"
+      ],
+      "growth": [
+        {
+          "effect": "crit_rate",
+          "min_star": 2
+        },
+        {
+          "effect": "crit_dmg",
+          "min_star": 1
+        },
+        {
+          "effect": "crit_dmg",
+          "min_star": 4
+        }
+      ]
+    }
+  ],
+  "item_options": {
+    "적염의 별": [
+      {
+        "option": "기세 누적",
+        "level": "기본",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "2성",
+        "description": "공격력 +100pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "4성",
+        "description": "공격력 +190pt"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "1성",
+        "description": "초월 치명타율 +1.7%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "3성",
+        "description": "초월 치명타율 +2.2%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "5성",
+        "description": "초월 치명타율 +4.3%"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "6성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +4.5%"
+      }
+    ],
+    "물새의 지저귐": [
+      {
+        "option": "기세 누적",
+        "level": "기본",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "1성",
+        "description": "초월 치명타율 +1.7%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "3성",
+        "description": "초월 치명타율 +2.2%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "5성",
+        "description": "초월 치명타율 +3%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "2성",
+        "description": "일반 공격 및 강공 피해 +3.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "6성",
+        "description": "일반 공격 및 강공 피해 +4.5%"
+      },
+      {
+        "option": "초월·강공의 칼날",
+        "level": "4성",
+        "description": "강공 시 자신의 초월 강도 +18pt (15초, 최대 4중첩), 최대 중첩 시 초월 치명타율 +3%"
+      }
+    ],
+    "번개 사냥꾼": [
+      {
+        "option": "악의 침식",
+        "level": "기본",
+        "description": "HP -1.5%, 방어 관통 +4.5%"
+      },
+      {
+        "option": "악의 침식",
+        "level": "5성",
+        "description": "HP -2.5%, 방어 관통 +8%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "1성",
+        "description": "초월 치명타율 +1.7%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "3성",
+        "description": "초월 치명타율 +2.2%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "4성",
+        "description": "초월 치명타율 +4.3%"
+      },
+      {
+        "option": "별의 움직임·초월",
+        "level": "2성",
+        "description": "교체 등장 시 초월 강도 +60pt, 초월 치명타율 +3% (15초)"
+      },
+      {
+        "option": "별의 움직임·초월",
+        "level": "6성",
+        "description": "교체 등장 시 초월 강도 +85pt, 초월 치명타율 +4% (15초)"
+      }
+    ],
+    "서리달 비녀": [
+      {
+        "option": "기세 누적",
+        "level": "기본",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "3성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "급변",
+        "level": "1성",
+        "description": "액티브 스킬 쿨타임 -1.5%"
+      },
+      {
+        "option": "급변",
+        "level": "6성",
+        "description": "액티브 스킬 쿨타임 -2%"
+      },
+      {
+        "option": "초월 강도",
+        "level": "2성",
+        "description": "초월 강도 +30pt"
+      },
+      {
+        "option": "초월 강도",
+        "level": "4성",
+        "description": "초월 강도 +50pt"
+      },
+      {
+        "option": "악의 침식",
+        "level": "5성",
+        "description": "HP -1%, 방어 관통 +3.5%"
+      }
+    ],
+    "숲의 속삭임": [
+      {
+        "option": "초월 치명타율",
+        "level": "기본",
+        "description": "초월 치명타율 +2.2%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "2성",
+        "description": "초월 치명타율 +3%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "4성",
+        "description": "초월 치명타율 +4.3%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "1성",
+        "description": "일반 공격 및 강공 피해 +3.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "3성",
+        "description": "일반 공격 및 강공 피해 +6%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "5성",
+        "description": "일반 공격 및 강공 피해 +8%"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "6성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +4.5%"
+      }
+    ],
+    "서광의 강림": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "1성",
+        "description": "치명타 피해 +4%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "3성",
+        "description": "치명타 피해 +5%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "5성",
+        "description": "치명타 피해 +10%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "6성",
+        "description": "치명타 피해 +20%"
+      },
+      {
+        "option": "예리한 수비",
+        "level": "2성",
+        "description": "방어력 +5pt, 치명타 피해 +5%"
+      },
+      {
+        "option": "예리한 수비",
+        "level": "4성",
+        "description": "방어력 +7pt, 치명타 피해 +7%"
+      }
+    ],
+    "피안의 그림자": [
+      {
+        "option": "강체",
+        "level": "기본",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "1성",
+        "description": "치명타 피해 +4%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "3성",
+        "description": "치명타 피해 +5%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "5성",
+        "description": "치명타 피해 +10%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "6성",
+        "description": "치명타 피해 +20%"
+      },
+      {
+        "option": "예리한 수비",
+        "level": "2성",
+        "description": "방어력 +5pt, 치명타 피해 +5%"
+      },
+      {
+        "option": "내력 관통·기세 누적",
+        "level": "4성",
+        "description": "일반 공격으로 치명타 발동 시 자신의 공격력 +1%, 치명타 피해 +1.5% (15초, 최대 5중첩)"
+      }
+    ],
+    "태양의 여정": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "1성",
+        "description": "치명타 피해 +4%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "3성",
+        "description": "치명타 피해 +5%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "5성",
+        "description": "치명타 피해 +10%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "6성",
+        "description": "치명타 피해 +20%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "2성",
+        "description": "일반 공격 및 강공 피해 +3.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "4성",
+        "description": "일반 공격 및 강공 피해 +4.5%"
+      }
+    ],
+    "돌의 심장": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "5성",
+        "description": "방어력 +12%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "1성",
+        "description": "치명타 피해 +4%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "3성",
+        "description": "치명타 피해 +5%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "4성",
+        "description": "치명타 피해 +10%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "6성",
+        "description": "치명타 피해 +15%"
+      },
+      {
+        "option": "사투",
+        "level": "2성",
+        "description": "방어력 -1%, 치명타율 +2.5%"
+      }
+    ],
+    "밤에 피어난 꽃": [
+      {
+        "option": "내력 관통",
+        "level": "기본",
+        "description": "치명타율 +2.5%"
+      },
+      {
+        "option": "예리한 수비",
+        "level": "1성",
+        "description": "방어력 +5pt, 치명타 피해 +5%"
+      },
+      {
+        "option": "예리한 수비",
+        "level": "3성",
+        "description": "방어력 +7pt, 치명타 피해 +7%"
+      },
+      {
+        "option": "예리한 수비",
+        "level": "5성",
+        "description": "방어력 +10pt, 치명타 피해 +9.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "2성",
+        "description": "일반 공격 및 강공 피해 +3.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "4성",
+        "description": "일반 공격 및 강공 피해 +4.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "6성",
+        "description": "일반 공격 및 강공 피해 +6%"
+      }
+    ],
+    "구천의 뇌성": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "1성",
+        "description": "치명타 피해 +4%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "3성",
+        "description": "치명타 피해 +5%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "4성",
+        "description": "치명타 피해 +10%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "6성",
+        "description": "치명타 피해 +15%"
+      },
+      {
+        "option": "사투",
+        "level": "2성",
+        "description": "방어력 -1%, 치명타율 +2.5%"
+      },
+      {
+        "option": "사투",
+        "level": "5성",
+        "description": "방어력 -1.5%, 치명타율 +3%"
+      }
+    ],
+    "격렬한 파도": [
+      {
+        "option": "생기",
+        "level": "기본",
+        "description": "HP +400pt"
+      },
+      {
+        "option": "생기",
+        "level": "3성",
+        "description": "HP +550pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "1성",
+        "description": "방어력 +30pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "4성",
+        "description": "방어력 +55pt"
+      },
+      {
+        "option": "강체",
+        "level": "2성",
+        "description": "HP +3.5%"
+      },
+      {
+        "option": "강체",
+        "level": "5성",
+        "description": "HP +6%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "6성",
+        "description": "방어력 +12%"
+      }
+    ],
+    "산악의 인장": [
+      {
+        "option": "기세 누적",
+        "level": "기본",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "2성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "맹공",
+        "level": "1성",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "6성",
+        "description": "공격력 +8%"
+      },
+      {
+        "option": "급변",
+        "level": "3성",
+        "description": "액티브 스킬 쿨타임 -1.5%"
+      },
+      {
+        "option": "급변",
+        "level": "5성",
+        "description": "액티브 스킬 쿨타임 -2.5%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "4성",
+        "description": "궁극 에너지 회복 속도 +4%"
+      }
+    ],
+    "균열": [
+      {
+        "option": "강체",
+        "level": "기본",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "강체",
+        "level": "3성",
+        "description": "HP +6%"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "1성",
+        "description": "방어력 +30pt"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "2성",
+        "description": "방어력 +7%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "5성",
+        "description": "방어력 +12%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "4성",
+        "description": "궁극 에너지 회복 속도 +3%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "6성",
+        "description": "궁극 에너지 회복 속도 +4%"
+      }
+    ],
+    "서리꽃": [
+      {
+        "option": "견고한 자태",
+        "level": "기본",
+        "description": "방어력 +40pt"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "1성",
+        "description": "방어력 +7%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "3성",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "6성",
+        "description": "방어력 +17%"
+      },
+      {
+        "option": "강체",
+        "level": "2성",
+        "description": "HP +3.5%"
+      },
+      {
+        "option": "강체",
+        "level": "5성",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "4성",
+        "description": "공격력 +4.5%"
+      }
+    ],
+    "창공의 화염": [
+      {
+        "option": "강체",
+        "level": "기본",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "강체",
+        "level": "3성",
+        "description": "HP +6%"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "1성",
+        "description": "방어력 +30pt"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "2성",
+        "description": "방어력 +7%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "5성",
+        "description": "방어력 +12%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "4성",
+        "description": "궁극 에너지 회복 속도 +3%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "6성",
+        "description": "궁극 에너지 회복 속도 +4%"
+      }
+    ],
+    "빛의 송가": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "3성",
+        "description": "방어력 +12%"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "1성",
+        "description": "방어력 +30pt"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "2성",
+        "description": "일반 공격 및 강공 피해 +3.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "5성",
+        "description": "일반 공격 및 강공 피해 +4.5%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "4성",
+        "description": "궁극 에너지 회복 속도 +3%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "6성",
+        "description": "궁극 에너지 회복 속도 +5%"
+      }
+    ],
+    "숲과 바람의 맹약": [
+      {
+        "option": "강체",
+        "level": "기본",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "강체",
+        "level": "5성",
+        "description": "HP +8.5%"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "1성",
+        "description": "방어력 +30pt"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "2성",
+        "description": "방어력 +7%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "3성",
+        "description": "방어력 +12%"
+      },
+      {
+        "option": "맹공",
+        "level": "4성",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "6성",
+        "description": "공격력 +8%"
+      }
+    ],
+    "날카로운 마음": [
+      {
+        "option": "견고한 자태",
+        "level": "기본",
+        "description": "방어력 +40pt"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "1성",
+        "description": "방어력 +7%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "3성",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "6성",
+        "description": "방어력 +17%"
+      },
+      {
+        "option": "강체",
+        "level": "2성",
+        "description": "HP +3.5%"
+      },
+      {
+        "option": "강체",
+        "level": "5성",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "4성",
+        "description": "공격력 +4.5%"
+      }
+    ],
+    "순풍의 순시": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "6성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "내력 관통",
+        "level": "2성",
+        "description": "치명타율 +2%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "4성",
+        "description": "치명타율 +2.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "3성",
+        "description": "일반 공격 및 강공 피해 +3.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "5성",
+        "description": "일반 공격 및 강공 피해 +4.5%"
+      }
+    ],
+    "명야의 쇄혼": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "4성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "내력 관통",
+        "level": "2성",
+        "description": "치명타율 +2%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "5성",
+        "description": "치명타율 +2.5%"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "3성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +3.5%"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "6성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +4.5%"
+      }
+    ],
+    "낙뢰의 심판": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "1성",
+        "description": "HP +2%, 공격력 +4.5%"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "3성",
+        "description": "HP +3%, 공격력 +6%"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "4성",
+        "description": "HP +5.5%, 공격력 +10.5%"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "6성",
+        "description": "HP +7%, 공격력 +13.5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "2성",
+        "description": "치명타율 +2%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "5성",
+        "description": "치명타율 +2.5%"
+      }
+    ],
+    "심연의 매장": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "3성",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "4성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "6성",
+        "description": "공격력 +100pt"
+      },
+      {
+        "option": "내력 관통",
+        "level": "2성",
+        "description": "치명타율 +2%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "5성",
+        "description": "치명타율 +2.5%"
+      }
+    ],
+    "깊은 달의 인장": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "강체",
+        "level": "1성",
+        "description": "HP +3.5%"
+      },
+      {
+        "option": "강체",
+        "level": "2성",
+        "description": "HP +6%"
+      },
+      {
+        "option": "강체",
+        "level": "4성",
+        "description": "HP +8.5%"
+      },
+      {
+        "option": "강체",
+        "level": "5성",
+        "description": "HP +12%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "3성",
+        "description": "치명타율 +2%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "6성",
+        "description": "치명타율 +2.5%"
+      }
+    ],
+    "그을린 험로": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "강체",
+        "level": "1성",
+        "description": "HP +3.5%"
+      },
+      {
+        "option": "강체",
+        "level": "3성",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "강체",
+        "level": "5성",
+        "description": "HP +6%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "2성",
+        "description": "치명타율 +2%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "4성",
+        "description": "치명타율 +2.5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "6성",
+        "description": "치명타율 +3.5%"
+      }
+    ],
+    "샘물의 선물": [
+      {
+        "option": "강체",
+        "level": "기본",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "강체",
+        "level": "2성",
+        "description": "HP +6%"
+      },
+      {
+        "option": "강체",
+        "level": "4성",
+        "description": "HP +12%"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "1성",
+        "description": "방어력 +30pt"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "3성",
+        "description": "궁극 에너지 회복 속도 +3%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "5성",
+        "description": "궁극 에너지 회복 속도 +5%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "6성",
+        "description": "방어력 +12%"
+      }
+    ],
+    "수해의 계약": [
+      {
+        "option": "견고한 자태",
+        "level": "기본",
+        "description": "방어력 +40pt"
+      },
+      {
+        "option": "강체",
+        "level": "1성",
+        "description": "HP +3.5%"
+      },
+      {
+        "option": "강체",
+        "level": "5성",
+        "description": "HP +6%"
+      },
+      {
+        "option": "기세 누적",
+        "level": "2성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "4성",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "급변",
+        "level": "3성",
+        "description": "액티브 스킬 쿨타임 -1.5%"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "6성",
+        "description": "HP +3%, 공격력 +6%"
+      }
+    ],
+    "광휘의 메아리": [
+      {
+        "option": "생기",
+        "level": "기본",
+        "description": "HP +400pt"
+      },
+      {
+        "option": "생기",
+        "level": "4성",
+        "description": "HP +750pt"
+      },
+      {
+        "option": "강체",
+        "level": "1성",
+        "description": "HP +3.5%"
+      },
+      {
+        "option": "강체",
+        "level": "3성",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "2성",
+        "description": "방어력 +30pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "5성",
+        "description": "방어력 +55pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "6성",
+        "description": "방어력 +105pt"
+      }
+    ],
+    "비취의 숨결": [
+      {
+        "option": "생기",
+        "level": "기본",
+        "description": "HP +400pt"
+      },
+      {
+        "option": "생기",
+        "level": "5성",
+        "description": "HP +750pt"
+      },
+      {
+        "option": "강체",
+        "level": "1성",
+        "description": "HP +3.5%"
+      },
+      {
+        "option": "강체",
+        "level": "2성",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "3성",
+        "description": "궁극 에너지 회복 속도 +3%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "6성",
+        "description": "궁극 에너지 회복 속도 +4%"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "4성",
+        "description": "방어력 +40pt"
+      }
+    ],
+    "일월의 윤회": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "3성",
+        "description": "공격력 +5.8%"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "급변",
+        "level": "2성",
+        "description": "액티브 스킬 쿨타임 -1.5%"
+      },
+      {
+        "option": "급변",
+        "level": "4성",
+        "description": "액티브 스킬 쿨타임 -2.5%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "5성",
+        "description": "궁극 에너지 회복 속도 +3%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "6성",
+        "description": "치명타율 +2.5%"
+      }
+    ],
+    "불꽃의 개화": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "생기",
+        "level": "1성",
+        "description": "HP +300pt"
+      },
+      {
+        "option": "생기",
+        "level": "2성",
+        "description": "HP +550pt"
+      },
+      {
+        "option": "절체절명",
+        "level": "3성",
+        "description": "완벽 회피 시 공격력 +2% (15초, 최대 3중첩)"
+      },
+      {
+        "option": "절체절명",
+        "level": "5성",
+        "description": "완벽 회피 시 공격력 +3% (15초, 최대 3중첩)"
+      },
+      {
+        "option": "절체절명",
+        "level": "6성",
+        "description": "완벽 회피 시 공격력 +5.5% (15초, 최대 3중첩)"
+      },
+      {
+        "option": "초월 강도",
+        "level": "4성",
+        "description": "초월 강도 +35pt"
+      }
+    ],
+    "유리구름": [
+      {
+        "option": "생기",
+        "level": "기본",
+        "description": "HP +400pt"
+      },
+      {
+        "option": "생기",
+        "level": "2성",
+        "description": "HP +550pt"
+      },
+      {
+        "option": "초월 강도",
+        "level": "1성",
+        "description": "초월 강도 +30pt"
+      },
+      {
+        "option": "초월 강도",
+        "level": "3성",
+        "description": "초월 강도 +35pt"
+      },
+      {
+        "option": "초월 강도",
+        "level": "5성",
+        "description": "초월 강도 +50pt"
+      },
+      {
+        "option": "초월·강공의 칼날",
+        "level": "4성",
+        "description": "강공 시 초월 강도 +18pt (15초, 최대 4중첩), 최대 중첩 시 초월 치명타율 +3%"
+      },
+      {
+        "option": "초월·강공의 칼날",
+        "level": "6성",
+        "description": "강공 시 초월 강도 +36pt (15초, 최대 4중첩), 최대 중첩 시 초월 치명타율 +6%"
+      }
+    ],
+    "번갯깃 질주": [
+      {
+        "option": "초월 강도",
+        "level": "기본",
+        "description": "초월 강도 +35pt"
+      },
+      {
+        "option": "초월 강도",
+        "level": "4성",
+        "description": "초월 강도 +70pt"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "1성",
+        "description": "초월 치명타율 +1.7%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "3성",
+        "description": "초월 치명타율 +2.2%"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "2성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +3.5%"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "5성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +4.5%"
+      },
+      {
+        "option": "별의 움직임·초월",
+        "level": "6성",
+        "description": "교체 등장 시 초월 강도 +85pt, 초월 치명타율 +4% (15초)"
+      }
+    ],
+    "빙하의 단절": [
+      {
+        "option": "초월 치명타율",
+        "level": "기본",
+        "description": "초월 치명타율 +2.2%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "2성",
+        "description": "초월 치명타율 +3%"
+      },
+      {
+        "option": "급변",
+        "level": "1성",
+        "description": "액티브 스킬 쿨타임 -1.5%"
+      },
+      {
+        "option": "급변",
+        "level": "3성",
+        "description": "액티브 스킬 쿨타임 -2%"
+      },
+      {
+        "option": "절체절명",
+        "level": "4성",
+        "description": "완벽 회피 시 공격력 +3% (15초, 최대 3중첩)"
+      },
+      {
+        "option": "절체절명",
+        "level": "6성",
+        "description": "완벽 회피 시 공격력 +5.5% (15초, 최대 3중첩)"
+      },
+      {
+        "option": "악의 침식",
+        "level": "5성",
+        "description": "HP -1.5%, 방어 관통 +4.5%"
+      }
+    ],
+    "녹지의 노래": [
+      {
+        "option": "초월 강도",
+        "level": "기본",
+        "description": "초월 강도 +35pt"
+      },
+      {
+        "option": "초월 강도",
+        "level": "4성",
+        "description": "초월 강도 +70pt"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "1성",
+        "description": "초월 치명타율 +1.7%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "3성",
+        "description": "초월 치명타율 +2.2%"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "2성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +3.5%"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "5성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +4.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "6성",
+        "description": "일반 공격 및 강공 피해 +4.5%"
+      }
+    ],
+    "샛별의 비상": [
+      {
+        "option": "강체",
+        "level": "기본",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "1성",
+        "description": "치명타율 +2%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "3성",
+        "description": "치명타율 +2.5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "4성",
+        "description": "치명타율 +5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "5성",
+        "description": "치명타율 +10%"
+      },
+      {
+        "option": "별의 움직임·내력 관통",
+        "level": "2성",
+        "description": "교체 등장 시 치명타율 +3.5%, 치명타 피해 +7% (15초)"
+      },
+      {
+        "option": "별의 움직임·내력 관통",
+        "level": "6성",
+        "description": "교체 등장 시 치명타율 +7%, 치명타 피해 +14% (15초)"
+      }
+    ],
+    "흩어진 달빛": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "1성",
+        "description": "치명타율 +2%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "3성",
+        "description": "치명타율 +2.5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "5성",
+        "description": "치명타율 +5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "6성",
+        "description": "치명타율 +10%"
+      },
+      {
+        "option": "맹공",
+        "level": "2성",
+        "description": "공격력 +3.5%"
+      },
+      {
+        "option": "내력 관통·기세 누적",
+        "level": "4성",
+        "description": "일반 공격으로 치명타 발동 시 자신의 공격력 +1%, 치명타 피해 +1.5% (15초, 최대 5중첩)"
+      }
+    ],
+    "작열의 길": [
+      {
+        "option": "강체",
+        "level": "기본",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "1성",
+        "description": "치명타율 +2.5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "3성",
+        "description": "치명타율 +3.5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "5성",
+        "description": "치명타율 +5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "6성",
+        "description": "치명타율 +10%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "2성",
+        "description": "일반 공격 및 강공 피해 +4.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "4성",
+        "description": "일반 공격 및 강공 피해 +8%"
+      }
+    ],
+    "산의 뼈": [
+      {
+        "option": "강체",
+        "level": "기본",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "강체",
+        "level": "3성",
+        "description": "HP +6%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "1성",
+        "description": "치명타 피해 +4%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "5성",
+        "description": "치명타 피해 +7%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "6성",
+        "description": "치명타 피해 +15%"
+      },
+      {
+        "option": "절체절명",
+        "level": "2성",
+        "description": "완벽 회피 시 공격력 +2% (15초, 최대 3중첩)"
+      },
+      {
+        "option": "절체절명",
+        "level": "4성",
+        "description": "완벽 회피 시 공격력 +4% (15초, 최대 3중첩)"
+      }
+    ],
+    "밤에 뜨는 달": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "1성",
+        "description": "치명타율 +2%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "3성",
+        "description": "치명타율 +2.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "2성",
+        "description": "일반 공격 및 강공 피해 +3.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "4성",
+        "description": "일반 공격 및 강공 피해 +4.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "6성",
+        "description": "일반 공격 및 강공 피해 +6%"
+      },
+      {
+        "option": "사투",
+        "level": "5성",
+        "description": "방어력 -1%, 치명타율 +2.5%"
+      }
+    ],
+    "태양을 울리는 벼락": [
+      {
+        "option": "생기",
+        "level": "기본",
+        "description": "HP +400pt"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "1성",
+        "description": "치명타 피해 +4%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "3성",
+        "description": "치명타 피해 +5%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "5성",
+        "description": "치명타 피해 +7%"
+      },
+      {
+        "option": "내력 관통 피해",
+        "level": "6성",
+        "description": "치명타 피해 +15%"
+      },
+      {
+        "option": "절체절명",
+        "level": "2성",
+        "description": "완벽 회피 시 공격력 +2% (15초, 최대 3중첩)"
+      },
+      {
+        "option": "절체절명",
+        "level": "4성",
+        "description": "완벽 회피 시 공격력 +4% (15초, 최대 3중첩)"
+      }
+    ],
+    "천격의 파도": [
+      {
+        "option": "생기",
+        "level": "기본",
+        "description": "HP +400pt"
+      },
+      {
+        "option": "생기",
+        "level": "1성",
+        "description": "HP +550pt"
+      },
+      {
+        "option": "생기",
+        "level": "3성",
+        "description": "HP +1050pt"
+      },
+      {
+        "option": "생기",
+        "level": "5성",
+        "description": "HP +1950pt"
+      },
+      {
+        "option": "강체",
+        "level": "2성",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "4성",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "6성",
+        "description": "공격력 +8%"
+      }
+    ],
+    "반석의 흔적": [
+      {
+        "option": "생기",
+        "level": "기본",
+        "description": "HP +400pt"
+      },
+      {
+        "option": "생기",
+        "level": "2성",
+        "description": "HP +550pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "1성",
+        "description": "방어력 +30pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "3성",
+        "description": "방어력 +55pt"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "4성",
+        "description": "궁극 에너지 회복 속도 +4%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "6성",
+        "description": "궁극 에너지 회복 속도 +7%"
+      },
+      {
+        "option": "강체",
+        "level": "5성",
+        "description": "HP +6%"
+      }
+    ],
+    "부서진 별": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "3성",
+        "description": "방어력 +12%"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "4성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "2성",
+        "description": "궁극 에너지 회복 속도 +3%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "5성",
+        "description": "궁극 에너지 회복 속도 +4%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "6성",
+        "description": "궁극 에너지 회복 속도 +7%"
+      }
+    ],
+    "잔설의 결정": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "맹공",
+        "level": "1성",
+        "description": "공격력 +3.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "3성",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "2성",
+        "description": "궁극 에너지 회복 속도 +3%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "6성",
+        "description": "궁극 에너지 회복 속도 +5%"
+      },
+      {
+        "option": "기세 누적",
+        "level": "4성",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "5성",
+        "description": "공격력 +100pt"
+      }
+    ],
+    "천궁의 작열": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "3성",
+        "description": "방어력 +12%"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "4성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "2성",
+        "description": "궁극 에너지 회복 속도 +3%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "5성",
+        "description": "궁극 에너지 회복 속도 +4%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "6성",
+        "description": "궁극 에너지 회복 속도 +7%"
+      }
+    ],
+    "빛의 기도": [
+      {
+        "option": "기세 누적",
+        "level": "기본",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "4성",
+        "description": "공격력 +100pt"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "1성",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "3성",
+        "description": "방어력 +12%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "2성",
+        "description": "일반 공격 및 강공 피해 +3.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "5성",
+        "description": "일반 공격 및 강공 피해 +4.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "6성",
+        "description": "일반 공격 및 강공 피해 +8%"
+      }
+    ],
+    "숲의 기원": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "3성",
+        "description": "방어력 +12%"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "4성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "2성",
+        "description": "궁극 에너지 회복 속도 +3%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "5성",
+        "description": "궁극 에너지 회복 속도 +4%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "6성",
+        "description": "궁극 에너지 회복 속도 +7%"
+      }
+    ],
+    "용맹한 수호": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "맹공",
+        "level": "1성",
+        "description": "공격력 +3.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "3성",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "2성",
+        "description": "궁극 에너지 회복 속도 +3%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "6성",
+        "description": "궁극 에너지 회복 속도 +5%"
+      },
+      {
+        "option": "기세 누적",
+        "level": "4성",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "5성",
+        "description": "공격력 +100pt"
+      }
+    ],
+    "순풍의 여행": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "1성",
+        "description": "공격력 +5.8%"
+      },
+      {
+        "option": "맹공",
+        "level": "3성",
+        "description": "공격력 +8%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "2성",
+        "description": "일반 공격 및 강공 피해 +3.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "4성",
+        "description": "일반 공격 및 강공 피해 +4.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "5성",
+        "description": "일반 공격 및 강공 피해 +6%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "6성",
+        "description": "일반 공격 및 강공 피해 +8%"
+      }
+    ],
+    "천둥의 심판": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "5성",
+        "description": "공격력 +8%"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "3성",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "2성",
+        "description": "HP +2%, 공격력 +4.5%"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "4성",
+        "description": "HP +4%, 공격력 +7.5%"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "6성",
+        "description": "HP +7%, 공격력 +13.5%"
+      }
+    ],
+    "명야의 상심": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "5성",
+        "description": "공격력 +8%"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "1성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +3.5%"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "3성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +4.5%"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "4성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +8%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "2성",
+        "description": "일반 공격 및 강공 피해 +3.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "6성",
+        "description": "일반 공격 및 강공 피해 +4.5%"
+      }
+    ],
+    "가라앉은 절벽": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "2성",
+        "description": "공격력 +5.8%"
+      },
+      {
+        "option": "맹공",
+        "level": "3성",
+        "description": "공격력 +8%"
+      },
+      {
+        "option": "강체",
+        "level": "1성",
+        "description": "HP +3.5%"
+      },
+      {
+        "option": "강체",
+        "level": "5성",
+        "description": "HP +6%"
+      },
+      {
+        "option": "별의 움직임·내력 관통",
+        "level": "4성",
+        "description": "교체 등장 시 치명타율 +3.5%, 치명타 피해 +7% (15초)"
+      },
+      {
+        "option": "별의 움직임·내력 관통",
+        "level": "6성",
+        "description": "교체 등장 시 치명타율 +7%, 치명타 피해 +14% (15초)"
+      }
+    ],
+    "차가운 일조": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "2성",
+        "description": "공격력 +5.8%"
+      },
+      {
+        "option": "맹공",
+        "level": "5성",
+        "description": "공격력 +8%"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "1성",
+        "description": "방어력 +30pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "3성",
+        "description": "방어력 +55pt"
+      },
+      {
+        "option": "별의 움직임·내력 관통",
+        "level": "4성",
+        "description": "교체 등장 시 치명타율 +3.5%, 치명타 피해 +7% (15초)"
+      },
+      {
+        "option": "별의 움직임·내력 관통",
+        "level": "6성",
+        "description": "교체 등장 시 치명타율 +7%, 치명타 피해 +14% (15초)"
+      }
+    ],
+    "붉은 잔재": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "2성",
+        "description": "공격력 +5.8%"
+      },
+      {
+        "option": "맹공",
+        "level": "5성",
+        "description": "공격력 +8%"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "1성",
+        "description": "방어력 +30pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "3성",
+        "description": "방어력 +55pt"
+      },
+      {
+        "option": "별의 움직임·내력 관통",
+        "level": "4성",
+        "description": "교체 등장 시 치명타율 +3.5%, 치명타 피해 +7% (15초)"
+      },
+      {
+        "option": "별의 움직임·내력 관통",
+        "level": "6성",
+        "description": "교체 등장 시 치명타율 +7%, 치명타 피해 +14% (15초)"
+      }
+    ],
+    "끝없는 물결": [
+      {
+        "option": "기세 누적",
+        "level": "기본",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "생기",
+        "level": "1성",
+        "description": "HP +300pt"
+      },
+      {
+        "option": "생기",
+        "level": "3성",
+        "description": "HP +400pt"
+      },
+      {
+        "option": "생기",
+        "level": "5성",
+        "description": "HP +550pt"
+      },
+      {
+        "option": "급변",
+        "level": "2성",
+        "description": "액티브 스킬 쿨타임 -1.5%"
+      },
+      {
+        "option": "급변",
+        "level": "4성",
+        "description": "액티브 스킬 쿨타임 -2.5%"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "6성",
+        "description": "HP +3%, 공격력 +6%"
+      }
+    ],
+    "푸른 덩굴의 예찬": [
+      {
+        "option": "생기",
+        "level": "기본",
+        "description": "HP +400pt"
+      },
+      {
+        "option": "생기",
+        "level": "5성",
+        "description": "HP +750pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "4성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "2성",
+        "description": "방어력 +30pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "3성",
+        "description": "방어력 +55pt"
+      },
+      {
+        "option": "급변",
+        "level": "6성",
+        "description": "액티브 스킬 쿨타임 -2%"
+      }
+    ],
+    "광휘의 은총": [
+      {
+        "option": "강체",
+        "level": "기본",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "강체",
+        "level": "2성",
+        "description": "HP +6%"
+      },
+      {
+        "option": "강체",
+        "level": "5성",
+        "description": "HP +12%"
+      },
+      {
+        "option": "생기",
+        "level": "1성",
+        "description": "HP +300pt"
+      },
+      {
+        "option": "생기",
+        "level": "3성",
+        "description": "HP +550pt"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "4성",
+        "description": "HP +3%, 공격력 +6%"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "6성",
+        "description": "HP +5.5%, 공격력 +10.5%"
+      }
+    ],
+    "푸른 생명력": [
+      {
+        "option": "강체",
+        "level": "기본",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "강체",
+        "level": "5성",
+        "description": "HP +8.5%"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "1성",
+        "description": "방어력 +30pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "3성",
+        "description": "방어력 +40pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "4성",
+        "description": "방어력 +75pt"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "2성",
+        "description": "궁극 에너지 회복 속도 +3%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "6성",
+        "description": "궁극 에너지 회복 속도 +4%"
+      }
+    ],
+    "은하의 물결": [
+      {
+        "option": "생기",
+        "level": "기본",
+        "description": "HP +400pt"
+      },
+      {
+        "option": "생기",
+        "level": "2성",
+        "description": "HP +550pt"
+      },
+      {
+        "option": "맹공",
+        "level": "1성",
+        "description": "공격력 +3.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "3성",
+        "description": "공격력 +5.8%"
+      },
+      {
+        "option": "맹공",
+        "level": "5성",
+        "description": "공격력 +8%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "4성",
+        "description": "치명타율 +2.5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "6성",
+        "description": "치명타율 +5%"
+      }
+    ],
+    "성운의 공명": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "2성",
+        "description": "방어력 +12%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "3성",
+        "description": "방어력 +17%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "5성",
+        "description": "방어력 +33%"
+      },
+      {
+        "option": "초월 강도",
+        "level": "1성",
+        "description": "초월 강도 +30pt"
+      },
+      {
+        "option": "초월 강도",
+        "level": "4성",
+        "description": "초월 강도 +50pt"
+      },
+      {
+        "option": "초월 강도",
+        "level": "6성",
+        "description": "초월 강도 +70pt"
+      }
+    ],
+    "별을 도는 바람": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "3성",
+        "description": "방어력 +12%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "5성",
+        "description": "방어력 +17%"
+      },
+      {
+        "option": "초월 강도",
+        "level": "1성",
+        "description": "초월 강도 +30pt"
+      },
+      {
+        "option": "초월 강도",
+        "level": "6성",
+        "description": "초월 강도 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "2성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "4성",
+        "description": "공격력 +70pt"
+      }
+    ],
+    "용사의 의지": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "맹공",
+        "level": "1성",
+        "description": "공격력 +3.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "3성",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "5성",
+        "description": "공격력 +5.8%"
+      },
+      {
+        "option": "예리한 수비",
+        "level": "2성",
+        "description": "방어력 +5pt, 치명타 피해 +5%"
+      },
+      {
+        "option": "예리한 수비",
+        "level": "4성",
+        "description": "방어력 +7pt, 치명타 피해 +7%"
+      },
+      {
+        "option": "예리한 수비",
+        "level": "6성",
+        "description": "방어력 +10pt, 치명타 피해 +9.5%"
+      }
+    ],
+    "전투 의지": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "2성",
+        "description": "방어력 +12%"
+      },
+      {
+        "option": "맹공",
+        "level": "1성",
+        "description": "공격력 +3.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "3성",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "5성",
+        "description": "공격력 +5.8%"
+      },
+      {
+        "option": "사투",
+        "level": "4성",
+        "description": "방어력 -1.5%, 치명타율 +3%"
+      },
+      {
+        "option": "사투",
+        "level": "6성",
+        "description": "방어력 -2%, 치명타율 +4%"
+      }
+    ],
+    "전장의 바람": [
+      {
+        "option": "강체",
+        "level": "기본",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "1성",
+        "description": "방어력 +30pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "3성",
+        "description": "방어력 +40pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "5성",
+        "description": "방어력 +55pt"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "2성",
+        "description": "HP +2%, 공격력 +4.5%"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "4성",
+        "description": "HP +3%, 공격력 +6%"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "6성",
+        "description": "HP +4%, 공격력 +7.5%"
+      }
+    ],
+    "규율의 시": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "1성",
+        "description": "방어력 +30pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "3성",
+        "description": "방어력 +40pt"
+      },
+      {
+        "option": "강체",
+        "level": "2성",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "강체",
+        "level": "5성",
+        "description": "HP +6%"
+      },
+      {
+        "option": "강체",
+        "level": "6성",
+        "description": "HP +12%"
+      },
+      {
+        "option": "기세 누적",
+        "level": "4성",
+        "description": "공격력 +50pt"
+      }
+    ],
+    "장벽을 가르는 찬가": [
+      {
+        "option": "생기",
+        "level": "기본",
+        "description": "HP +400pt"
+      },
+      {
+        "option": "생기",
+        "level": "3성",
+        "description": "HP +750pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "5성",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "6성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "내력 관통",
+        "level": "2성",
+        "description": "치명타율 +2%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "4성",
+        "description": "치명타율 +3.5%"
+      }
+    ],
+    "하늘의 결의": [
+      {
+        "option": "생기",
+        "level": "기본",
+        "description": "HP +400pt"
+      },
+      {
+        "option": "생기",
+        "level": "3성",
+        "description": "HP +550pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "5성",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "6성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "내력 관통",
+        "level": "2성",
+        "description": "치명타율 +2%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "4성",
+        "description": "치명타율 +3.5%"
+      }
+    ],
+    "수해의 그늘": [
+      {
+        "option": "생기",
+        "level": "기본",
+        "description": "HP +400pt"
+      },
+      {
+        "option": "생기",
+        "level": "2성",
+        "description": "HP +550pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "1성",
+        "description": "방어력 +30pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "3성",
+        "description": "방어력 +40pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "5성",
+        "description": "방어력 +55pt"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "4성",
+        "description": "HP +2%, 공격력 +4.5%"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "6성",
+        "description": "HP +3%, 공격력 +6%"
+      }
+    ],
+    "순환하는 별의 숨결": [
+      {
+        "option": "기세 누적",
+        "level": "기본",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "급변",
+        "level": "2성",
+        "description": "액티브 스킬 쿨타임 -1.5%"
+      },
+      {
+        "option": "급변",
+        "level": "4성",
+        "description": "액티브 스킬 쿨타임 -2.5%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "3성",
+        "description": "궁극 에너지 회복 속도 +3%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "6성",
+        "description": "궁극 에너지 회복 속도 +5%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "5성",
+        "description": "방어력 +12%"
+      }
+    ],
+    "마음의 메아리": [
+      {
+        "option": "생기",
+        "level": "기본",
+        "description": "HP +400pt"
+      },
+      {
+        "option": "생기",
+        "level": "3성",
+        "description": "HP +550pt"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "1성",
+        "description": "초월 치명타율 +1.7%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "2성",
+        "description": "초월 치명타율 +2.2%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "5성",
+        "description": "초월 치명타율 +3%"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "4성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +4.5%"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "6성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +8%"
+      }
+    ],
+    "조율의 신발": [
+      {
+        "option": "초월 치명타율",
+        "level": "기본",
+        "description": "초월 치명타율 +2.2%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "3성",
+        "description": "초월 치명타율 +3%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "5성",
+        "description": "초월 치명타율 +4.3%"
+      },
+      {
+        "option": "악의 침식",
+        "level": "1성",
+        "description": "HP -1%, 방어 관통 +3.5%"
+      },
+      {
+        "option": "악의 침식",
+        "level": "4성",
+        "description": "HP -2%, 방어 관통 +6%"
+      },
+      {
+        "option": "급변",
+        "level": "2성",
+        "description": "액티브 스킬 쿨타임 -1.5%"
+      },
+      {
+        "option": "급변",
+        "level": "6성",
+        "description": "액티브 스킬 쿨타임 -2%"
+      }
+    ],
+    "용사의 장": [
+      {
+        "option": "강체",
+        "level": "기본",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "1성",
+        "description": "공격력 +3.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "3성",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "5성",
+        "description": "공격력 +5.8%"
+      },
+      {
+        "option": "예리한 수비",
+        "level": "2성",
+        "description": "방어력 +5pt, 치명타 피해 +5%"
+      },
+      {
+        "option": "예리한 수비",
+        "level": "4성",
+        "description": "방어력 +7pt, 치명타 피해 +7%"
+      },
+      {
+        "option": "예리한 수비",
+        "level": "6성",
+        "description": "방어력 +10pt, 치명타 피해 +9.5%"
+      }
+    ],
+    "개선의 소리": [
+      {
+        "option": "강체",
+        "level": "기본",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "강체",
+        "level": "2성",
+        "description": "HP +6%"
+      },
+      {
+        "option": "맹공",
+        "level": "1성",
+        "description": "공격력 +3.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "3성",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "5성",
+        "description": "공격력 +5.8%"
+      },
+      {
+        "option": "사투",
+        "level": "4성",
+        "description": "방어력 -1.5%, 치명타율 +3%"
+      },
+      {
+        "option": "사투",
+        "level": "6성",
+        "description": "방어력 -2%, 치명타율 +4%"
+      }
+    ],
+    "전의의 흔적": [
+      {
+        "option": "기세 누적",
+        "level": "기본",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "5성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "강체",
+        "level": "1성",
+        "description": "HP +3.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "2성",
+        "description": "공격력 +3.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "3성",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "4성",
+        "description": "HP +2%, 공격력 +4.5%"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "6성",
+        "description": "HP +4%, 공격력 +7.5%"
+      }
+    ],
+    "규율의 음": [
+      {
+        "option": "굳건한 방어",
+        "level": "기본",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "맹공",
+        "level": "2성",
+        "description": "공격력 +3.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "4성",
+        "description": "공격력 +5.8%"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "3성",
+        "description": "방어력 +30pt"
+      },
+      {
+        "option": "견고한 자태",
+        "level": "6성",
+        "description": "방어력 +55pt"
+      },
+      {
+        "option": "강체",
+        "level": "5성",
+        "description": "HP +4.5%"
+      }
+    ],
+    "바람을 가르는 칼날": [
+      {
+        "option": "강체",
+        "level": "기본",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "강체",
+        "level": "5성",
+        "description": "HP +8.5%"
+      },
+      {
+        "option": "생기",
+        "level": "1성",
+        "description": "HP +300pt"
+      },
+      {
+        "option": "생기",
+        "level": "3성",
+        "description": "HP +400pt"
+      },
+      {
+        "option": "내력 관통",
+        "level": "2성",
+        "description": "치명타율 +2%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "4성",
+        "description": "치명타율 +2.5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "6성",
+        "description": "치명타율 +3.5%"
+      }
+    ],
+    "하늘의 합주": [
+      {
+        "option": "강체",
+        "level": "기본",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "강체",
+        "level": "3성",
+        "description": "HP +6%"
+      },
+      {
+        "option": "생기",
+        "level": "1성",
+        "description": "HP +300pt"
+      },
+      {
+        "option": "생기",
+        "level": "4성",
+        "description": "HP +550pt"
+      },
+      {
+        "option": "내력 관통",
+        "level": "2성",
+        "description": "치명타율 +2%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "5성",
+        "description": "치명타율 +2.5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "6성",
+        "description": "치명타율 +3.5%"
+      }
+    ],
+    "아침 이슬의 유희": [
+      {
+        "option": "견고한 자태",
+        "level": "기본",
+        "description": "방어력 +40pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "강체",
+        "level": "2성",
+        "description": "HP +3.5%"
+      },
+      {
+        "option": "강체",
+        "level": "4성",
+        "description": "HP +6%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "3성",
+        "description": "궁극 에너지 회복 속도 +3%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "5성",
+        "description": "궁극 에너지 회복 속도 +5%"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "6성",
+        "description": "HP +3%, 공격력 +6%"
+      }
+    ],
+    "빛나는 별의 숨결": [
+      {
+        "option": "기세 누적",
+        "level": "기본",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "생기",
+        "level": "2성",
+        "description": "HP +300pt"
+      },
+      {
+        "option": "생기",
+        "level": "4성",
+        "description": "HP +550pt"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "3성",
+        "description": "궁극 에너지 회복 속도 +3%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "6성",
+        "description": "궁극 에너지 회복 속도 +5%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "5성",
+        "description": "방어력 +12%"
+      }
+    ],
+    "새벽을 여는 빛": [
+      {
+        "option": "내력 관통",
+        "level": "기본",
+        "description": "치명타율 +2.5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "2성",
+        "description": "치명타율 +3.5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "5성",
+        "description": "치명타율 +5%"
+      },
+      {
+        "option": "별의 움직임·내력 관통",
+        "level": "1성",
+        "description": "교체 등장 시 치명타율 +3.5%, 치명타 피해 +7% (15초)"
+      },
+      {
+        "option": "별의 움직임·내력 관통",
+        "level": "3성",
+        "description": "교체 등장 시 치명타율 +5%, 치명타 피해 +10% (15초)"
+      },
+      {
+        "option": "별의 움직임·내력 관통",
+        "level": "6성",
+        "description": "교체 등장 시 치명타율 +7%, 치명타 피해 +14% (15초)"
+      },
+      {
+        "option": "예리한 수비",
+        "level": "4성",
+        "description": "방어력 +7pt, 치명타 피해 +7%"
+      }
+    ],
+    "흑야의 꽃": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "2성",
+        "description": "공격력 +5.8%"
+      },
+      {
+        "option": "예리한 수비",
+        "level": "1성",
+        "description": "방어력 +5pt, 치명타 피해 +5%"
+      },
+      {
+        "option": "예리한 수비",
+        "level": "3성",
+        "description": "방어력 +7pt, 치명타 피해 +7%"
+      },
+      {
+        "option": "예리한 수비",
+        "level": "5성",
+        "description": "방어력 +10pt, 치명타 피해 +9.5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "4성",
+        "description": "치명타율 +2.5%"
+      },
+      {
+        "option": "내력 관통·기세 누적",
+        "level": "6성",
+        "description": "일반 공격 치명타 발동 시 자신의 공격력 +1%, 치명타 피해 +1.5% (15초, 최대 5중첩)"
+      }
+    ],
+    "광야의 태양": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "2성",
+        "description": "공격력 +5.8%"
+      },
+      {
+        "option": "맹공",
+        "level": "5성",
+        "description": "공격력 +8%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "1성",
+        "description": "일반 공격 및 강공 피해 +3.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "3성",
+        "description": "일반 공격 및 강공 피해 +4.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "6성",
+        "description": "일반 공격 및 강공 피해 +8%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "4성",
+        "description": "치명타율 +2.5%"
+      }
+    ],
+    "자연의 절단": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "3성",
+        "description": "공격력 +5.8%"
+      },
+      {
+        "option": "맹공",
+        "level": "5성",
+        "description": "공격력 +8%"
+      },
+      {
+        "option": "사투",
+        "level": "1성",
+        "description": "방어력 -1%, 치명타율 +2.5%"
+      },
+      {
+        "option": "사투",
+        "level": "6성",
+        "description": "방어력 -2%, 치명타율 +4%"
+      },
+      {
+        "option": "절체절명",
+        "level": "2성",
+        "description": "완벽 회피 시 공격력 +2% (15초, 최대 3중첩)"
+      },
+      {
+        "option": "절체절명",
+        "level": "4성",
+        "description": "완벽 회피 시 공격력 +4% (15초, 최대 3중첩)"
+      }
+    ],
+    "조수의 소리": [
+      {
+        "option": "생기",
+        "level": "기본",
+        "description": "HP +400pt"
+      },
+      {
+        "option": "생기",
+        "level": "3성",
+        "description": "HP +550pt"
+      },
+      {
+        "option": "생기",
+        "level": "5성",
+        "description": "HP +750pt"
+      },
+      {
+        "option": "사투",
+        "level": "1성",
+        "description": "방어력 -1%, 치명타율 +2.5%"
+      },
+      {
+        "option": "사투",
+        "level": "6성",
+        "description": "방어력 -2%, 치명타율 +4%"
+      },
+      {
+        "option": "절체절명",
+        "level": "2성",
+        "description": "완벽 회피 시 공격력 +2% (15초, 최대 3중첩)"
+      },
+      {
+        "option": "절체절명",
+        "level": "4성",
+        "description": "완벽 회피 시 공격력 +4% (15초, 최대 3중첩)"
+      }
+    ],
+    "절단의 벼락": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "6성",
+        "description": "공격력 +8%"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "3성",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "5성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "내력 관통",
+        "level": "2성",
+        "description": "치명타율 +2%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "4성",
+        "description": "치명타율 +2.5%"
+      }
+    ],
+    "뇌극": [
+      {
+        "option": "초월 강도",
+        "level": "기본",
+        "description": "초월 강도 +35pt"
+      },
+      {
+        "option": "초월 강도",
+        "level": "2성",
+        "description": "초월 강도 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "3성",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "5성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "4성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +4.5%"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "6성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +8%"
+      }
+    ],
+    "풍운의 노래": [
+      {
+        "option": "초월 강도",
+        "level": "기본",
+        "description": "초월 강도 +35pt"
+      },
+      {
+        "option": "초월 강도",
+        "level": "2성",
+        "description": "초월 강도 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "3성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +3.5%"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "5성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +4.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "4성",
+        "description": "일반 공격 및 강공 피해 +4.5%"
+      },
+      {
+        "option": "관통·피해 증가",
+        "level": "6성",
+        "description": "일반 공격 및 강공 피해 +8%"
+      }
+    ],
+    "불멸의 불꽃": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "2성",
+        "description": "공격력 +5.8%"
+      },
+      {
+        "option": "맹공",
+        "level": "5성",
+        "description": "공격력 +15%"
+      },
+      {
+        "option": "급변",
+        "level": "1성",
+        "description": "액티브 스킬 쿨타임 -1.5%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "3성",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "초월 강도",
+        "level": "4성",
+        "description": "초월 강도 +50pt"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "6성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +3.5%"
+      }
+    ],
+    "영원한 서리": [
+      {
+        "option": "초월 강도",
+        "level": "기본",
+        "description": "초월 강도 +35pt"
+      },
+      {
+        "option": "초월 강도",
+        "level": "1성",
+        "description": "초월 강도 +50pt"
+      },
+      {
+        "option": "초월 강도",
+        "level": "3성",
+        "description": "초월 강도 +70pt"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "2성",
+        "description": "초월 치명타율 +1.7%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "6성",
+        "description": "초월 치명타율 +3%"
+      },
+      {
+        "option": "절체절명",
+        "level": "4성",
+        "description": "완벽 회피 시 공격력 +2% (15초, 최대 3중첩)"
+      },
+      {
+        "option": "절체절명",
+        "level": "5성",
+        "description": "완벽 회피 시 공격력 +3% (15초, 최대 3중첩)"
+      }
+    ],
+    "무광의 속삭임": [
+      {
+        "option": "초월 강도",
+        "level": "기본",
+        "description": "초월 강도 +35pt"
+      },
+      {
+        "option": "초월 강도",
+        "level": "1성",
+        "description": "초월 강도 +50pt"
+      },
+      {
+        "option": "초월 강도",
+        "level": "3성",
+        "description": "초월 강도 +70pt"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "2성",
+        "description": "초월 치명타율 +1.7%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "6성",
+        "description": "초월 치명타율 +3%"
+      },
+      {
+        "option": "기세 누적",
+        "level": "4성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "5성",
+        "description": "공격력 +70pt"
+      }
+    ],
+    "고목의 계시": [
+      {
+        "option": "강체",
+        "level": "기본",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "강체",
+        "level": "1성",
+        "description": "HP +6%"
+      },
+      {
+        "option": "강체",
+        "level": "3성",
+        "description": "HP +8.5%"
+      },
+      {
+        "option": "생기",
+        "level": "2성",
+        "description": "HP +300pt"
+      },
+      {
+        "option": "생기",
+        "level": "5성",
+        "description": "HP +550pt"
+      },
+      {
+        "option": "급변",
+        "level": "4성",
+        "description": "액티브 스킬 쿨타임 -1.5%"
+      },
+      {
+        "option": "급변",
+        "level": "6성",
+        "description": "액티브 스킬 쿨타임 -2.5%"
+      }
+    ],
+    "광휘의 균열": [
+      {
+        "option": "기세 누적",
+        "level": "기본",
+        "description": "공격력 +50pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "2성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "맹공",
+        "level": "1성",
+        "description": "공격력 +3.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "4성",
+        "description": "공격력 +5.8%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "3성",
+        "description": "궁극 에너지 회복 속도 +3%"
+      },
+      {
+        "option": "에너지 응집",
+        "level": "6성",
+        "description": "궁극 에너지 회복 속도 +5%"
+      },
+      {
+        "option": "초월 치명타율",
+        "level": "5성",
+        "description": "초월 치명타율 +2.2%"
+      }
+    ],
+    "조수의 성서": [
+      {
+        "option": "강체",
+        "level": "기본",
+        "description": "HP +4.5%"
+      },
+      {
+        "option": "기세 누적",
+        "level": "1성",
+        "description": "공격력 +40pt"
+      },
+      {
+        "option": "기세 누적",
+        "level": "5성",
+        "description": "공격력 +70pt"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "2성",
+        "description": "방어력 +7%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "3성",
+        "description": "방어력 +12%"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "4성",
+        "description": "HP +3%, 공격력 +6%"
+      },
+      {
+        "option": "패기 폭발",
+        "level": "6성",
+        "description": "HP +5.5%, 공격력 +10.5%"
+      }
+    ],
+    "흠 없는 중검": [
+      {
+        "option": "맹공",
+        "level": "기본",
+        "description": "공격력 +4.5%"
+      },
+      {
+        "option": "맹공",
+        "level": "2성",
+        "description": "공격력 +5.8%"
+      },
+      {
+        "option": "맹공",
+        "level": "5성",
+        "description": "공격력 +15%"
+      },
+      {
+        "option": "급변",
+        "level": "1성",
+        "description": "액티브 스킬 쿨타임 -1.5%"
+      },
+      {
+        "option": "굳건한 방어",
+        "level": "3성",
+        "description": "방어력 +9%"
+      },
+      {
+        "option": "초월 강도",
+        "level": "4성",
+        "description": "초월 강도 +50pt"
+      },
+      {
+        "option": "스트라이크·피해 증가",
+        "level": "6성",
+        "description": "액티브 스킬 및 궁극 스킬 피해 +3.5%"
+      }
+    ],
+    "허공": [
+      {
+        "option": "내력 관통",
+        "level": "기본",
+        "description": "치명타율 +2.5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "2성",
+        "description": "치명타율 +3.5%"
+      },
+      {
+        "option": "내력 관통",
+        "level": "5성",
+        "description": "치명타율 +5%"
+      },
+      {
+        "option": "별의 움직임·내력 관통",
+        "level": "1성",
+        "description": "교체 등장 시 치명타율 +3.5%, 치명타 피해 +7% (15초)"
+      },
+      {
+        "option": "별의 움직임·내력 관통",
+        "level": "3성",
+        "description": "교체 등장 시 치명타율 +5%, 치명타 피해 +10% (15초)"
+      },
+      {
+        "option": "별의 움직임·내력 관통",
+        "level": "6성",
+        "description": "교체 등장 시 치명타율 +7%, 치명타 피해 +14% (15초)"
+      },
+      {
+        "option": "예리한 수비",
+        "level": "4성",
+        "description": "방어력 +7pt, 치명타 피해 +7%"
+      }
+    ]
+  },
+  "dungeons": [
+    {
+      "name": "구릉의 변방",
+      "drops": [
+        {
+          "set": "방랑의 칼날",
+          "category": "반지",
+          "attrs": [
+            "물",
+            "땅"
+          ]
+        },
+        {
+          "set": "돌격의 패기",
+          "category": "귀걸이",
+          "attrs": [
+            "얼음",
+            "불",
+            "빛",
+            "바람"
+          ]
+        },
+        {
+          "set": "돌격의 패기",
+          "category": "반지",
+          "attrs": [
+            "번개",
+            "무속성"
+          ]
+        },
+        {
+          "set": "방랑의 칼날",
+          "category": "상의",
+          "attrs": null
+        },
+        {
+          "set": "돌격의 패기",
+          "category": "하의",
+          "attrs": null
+        }
+      ]
+    },
+    {
+      "name": "불길의 방어",
+      "drops": [
+        {
+          "set": "방랑의 칼날",
+          "category": "귀걸이",
+          "attrs": [
+            "물",
+            "땅"
+          ]
+        },
+        {
+          "set": "돌격의 패기",
+          "category": "귀걸이",
+          "attrs": [
+            "번개",
+            "무속성"
+          ]
+        },
+        {
+          "set": "돌격의 패기",
+          "category": "반지",
+          "attrs": [
+            "얼음",
+            "불",
+            "빛",
+            "바람"
+          ]
+        },
+        {
+          "set": "돌격의 패기",
+          "category": "상의",
+          "attrs": null
+        },
+        {
+          "set": "방랑의 칼날",
+          "category": "하의",
+          "attrs": null
+        }
+      ]
+    },
+    {
+      "name": "급류의 방어",
+      "drops": [
+        {
+          "set": "재연주의 장",
+          "category": "귀걸이",
+          "attrs": [
+            "빛",
+            "나무"
+          ]
+        },
+        {
+          "set": "별과 달의 소리",
+          "category": "반지",
+          "attrs": [
+            "바람",
+            "얼음",
+            "번개"
+          ]
+        },
+        {
+          "set": "별과 달의 소리",
+          "category": "상의",
+          "attrs": null
+        },
+        {
+          "set": "재연주의 장",
+          "category": "하의",
+          "attrs": null
+        }
+      ]
+    },
+    {
+      "name": "혹한의 장막",
+      "drops": [
+        {
+          "set": "재연주의 장",
+          "category": "반지",
+          "attrs": [
+            "빛",
+            "나무"
+          ]
+        },
+        {
+          "set": "별과 달의 소리",
+          "category": "귀걸이",
+          "attrs": [
+            "바람",
+            "얼음",
+            "번개"
+          ]
+        },
+        {
+          "set": "재연주의 장",
+          "category": "상의",
+          "attrs": null
+        },
+        {
+          "set": "별과 달의 소리",
+          "category": "하의",
+          "attrs": null
+        }
+      ]
+    },
+    {
+      "name": "거암의 방패",
+      "drops": [
+        {
+          "set": "자비로운 치유",
+          "category": "귀걸이",
+          "attrs": [
+            "빛",
+            "나무",
+            "물"
+          ]
+        },
+        {
+          "set": "창공의 협주",
+          "category": "반지",
+          "attrs": [
+            "바람",
+            "불"
+          ]
+        },
+        {
+          "set": "창공의 협주",
+          "category": "상의",
+          "attrs": null
+        },
+        {
+          "set": "자비로운 치유",
+          "category": "하의",
+          "attrs": null
+        }
+      ]
+    },
+    {
+      "name": "열염의 가호",
+      "drops": [
+        {
+          "set": "자비로운 치유",
+          "category": "반지",
+          "attrs": [
+            "빛",
+            "나무",
+            "물"
+          ]
+        },
+        {
+          "set": "창공의 협주",
+          "category": "귀걸이",
+          "attrs": [
+            "바람",
+            "불"
+          ]
+        },
+        {
+          "set": "자비로운 치유",
+          "category": "상의",
+          "attrs": null
+        },
+        {
+          "set": "창공의 협주",
+          "category": "하의",
+          "attrs": null
+        }
+      ]
+    },
+    {
+      "name": "벽력의 호위",
+      "drops": [
+        {
+          "set": "파쇄의 칼날",
+          "category": "귀걸이",
+          "attrs": [
+            "바람",
+            "번개",
+            "어둠"
+          ]
+        },
+        {
+          "set": "숨겨진 칼날",
+          "category": "반지",
+          "attrs": [
+            "빛",
+            "어둠",
+            "불"
+          ]
+        },
+        {
+          "set": "숨겨진 칼날",
+          "category": "상의",
+          "attrs": null
+        },
+        {
+          "set": "파쇄의 칼날",
+          "category": "하의",
+          "attrs": null
+        }
+      ]
+    },
+    {
+      "name": "상록의 비호",
+      "drops": [
+        {
+          "set": "파쇄의 칼날",
+          "category": "반지",
+          "attrs": [
+            "바람",
+            "번개",
+            "어둠"
+          ]
+        },
+        {
+          "set": "숨겨진 칼날",
+          "category": "귀걸이",
+          "attrs": [
+            "빛",
+            "어둠",
+            "불"
+          ]
+        },
+        {
+          "set": "파쇄의 칼날",
+          "category": "상의",
+          "attrs": null
+        },
+        {
+          "set": "숨겨진 칼날",
+          "category": "하의",
+          "attrs": null
+        }
+      ]
+    },
+    {
+      "name": "일월의 수호",
+      "drops": [
+        {
+          "set": "고양된 순례",
+          "category": "귀걸이",
+          "attrs": [
+            "번개",
+            "어둠",
+            "땅"
+          ]
+        },
+        {
+          "set": "틈새의 그림자",
+          "category": "반지",
+          "attrs": [
+            "땅",
+            "물",
+            "불"
+          ]
+        },
+        {
+          "set": "틈새의 그림자",
+          "category": "상의",
+          "attrs": null
+        },
+        {
+          "set": "고양된 순례",
+          "category": "하의",
+          "attrs": null
+        }
+      ]
+    },
+    {
+      "name": "강풍의 수호",
+      "drops": [
+        {
+          "set": "고양된 순례",
+          "category": "반지",
+          "attrs": [
+            "번개",
+            "어둠",
+            "땅"
+          ]
+        },
+        {
+          "set": "틈새의 그림자",
+          "category": "귀걸이",
+          "attrs": [
+            "땅",
+            "물",
+            "불"
+          ]
+        },
+        {
+          "set": "고양된 순례",
+          "category": "상의",
+          "attrs": null
+        },
+        {
+          "set": "틈새의 그림자",
+          "category": "하의",
+          "attrs": null
+        }
+      ]
+    }
+  ],
+  "weapon_links": [
+    {
+      "attr": "바람",
+      "weapon_base": "공격",
+      "dungeons": [
+        "강풍의 수호"
+      ]
+    },
+    {
+      "attr": "무속성",
+      "weapon_base": "에너지",
+      "dungeons": [
+        "거암의 방패"
+      ]
+    },
+    {
+      "attr": "빛",
+      "weapon_base": "공격",
+      "dungeons": [
+        "불길의 방어"
+      ]
+    },
+    {
+      "attr": "어둠",
+      "weapon_base": "공격",
+      "dungeons": [
+        "불길의 방어"
+      ]
+    },
+    {
+      "attr": "불",
+      "weapon_base": "공격",
+      "dungeons": [
+        "벽력의 호위",
+        "급류의 방어"
+      ]
+    },
+    {
+      "attr": "불",
+      "weapon_base": "에너지",
+      "dungeons": [
+        "혹한의 장막"
+      ]
+    },
+    {
+      "attr": "얼음",
+      "weapon_base": "초월",
+      "dungeons": [
+        "혹한의 장막"
+      ]
+    },
+    {
+      "attr": "나무",
+      "weapon_base": "에너지",
+      "dungeons": [
+        "상록의 비호",
+        "구릉의 변방"
+      ]
+    },
+    {
+      "attr": "빛",
+      "weapon_base": "에너지",
+      "dungeons": [
+        "강풍의 수호",
+        "열염의 가호"
+      ]
+    },
+    {
+      "attr": "물",
+      "weapon_base": "에너지",
+      "dungeons": [
+        "일월의 수호",
+        "열염의 가호"
+      ]
+    },
+    {
+      "attr": "물",
+      "weapon_base": "공격",
+      "dungeons": [
+        "구릉의 변방"
+      ]
+    },
+    {
+      "attr": "번개",
+      "weapon_base": "에너지",
+      "dungeons": [
+        "거암의 방패"
+      ]
+    },
+    {
+      "attr": "땅",
+      "weapon_base": "공격",
+      "dungeons": [
+        "급류의 방어"
+      ]
+    },
+    {
+      "attr": "번개",
+      "weapon_base": "초월",
+      "dungeons": [
+        "벽력의 호위"
+      ]
+    },
+    {
+      "attr": "어둠",
+      "weapon_base": "초월",
+      "dungeons": [
+        "일월의 수호"
+      ]
+    },
+    {
+      "attr": "얼음",
+      "weapon_base": "공격",
+      "dungeons": [
+        "상록의 비호"
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "name": "외곽 소탕",
+      "pieces": [
+        {
+          "set": "파쇄의 칼날",
+          "category": "귀걸이",
+          "attrs": null
+        },
+        {
+          "set": "숨겨진 칼날",
+          "category": "반지",
+          "attrs": null
+        }
+      ],
+      "stats": [
+        {
+          "attr": "번개",
+          "weapon_base": "초월"
+        },
+        {
+          "attr": "불",
+          "weapon_base": "공격"
+        }
+      ]
+    },
+    {
+      "name": "허브 채집",
+      "pieces": [
+        {
+          "set": "숨겨진 칼날",
+          "category": "귀걸이",
+          "attrs": null
+        },
+        {
+          "set": "파쇄의 칼날",
+          "category": "반지",
+          "attrs": null
+        }
+      ],
+      "stats": [
+        {
+          "attr": "나무",
+          "weapon_base": "에너지"
+        },
+        {
+          "attr": "얼음",
+          "weapon_base": "공격"
+        }
+      ]
+    },
+    {
+      "name": "나비로 몸풀기",
+      "pieces": [
+        {
+          "set": "틈새의 그림자",
+          "category": "귀걸이",
+          "attrs": null
+        },
+        {
+          "set": "고양된 순례",
+          "category": "반지",
+          "attrs": null
+        }
+      ],
+      "stats": [
+        {
+          "attr": "바람",
+          "weapon_base": "공격"
+        },
+        {
+          "attr": "빛",
+          "weapon_base": "에너지"
+        }
+      ]
+    },
+    {
+      "name": "뜨겁지만 먹고 싶어",
+      "pieces": [
+        {
+          "set": "고양된 순례",
+          "category": "귀걸이",
+          "attrs": null
+        },
+        {
+          "set": "틈새의 그림자",
+          "category": "반지",
+          "attrs": null
+        }
+      ],
+      "stats": [
+        {
+          "attr": "물",
+          "weapon_base": "에너지"
+        },
+        {
+          "attr": "어둠",
+          "weapon_base": "초월"
+        }
+      ]
+    },
+    {
+      "name": "해초 좀 뜯으려고 했더니...",
+      "pieces": [
+        {
+          "set": "자비로운 치유",
+          "category": "귀걸이",
+          "attrs": null
+        },
+        {
+          "set": "창공의 협주",
+          "category": "반지",
+          "attrs": null
+        }
+      ],
+      "stats": [
+        {
+          "attr": "무속성",
+          "weapon_base": "에너지"
+        },
+        {
+          "attr": "번개",
+          "weapon_base": "에너지"
+        }
+      ]
+    },
+    {
+      "name": "막으려고 했어",
+      "pieces": [
+        {
+          "set": "창공의 협주",
+          "category": "귀걸이",
+          "attrs": null
+        },
+        {
+          "set": "자비로운 치유",
+          "category": "반지",
+          "attrs": null
+        }
+      ],
+      "stats": [
+        {
+          "attr": "물",
+          "weapon_base": "에너지"
+        },
+        {
+          "attr": "빛",
+          "weapon_base": "에너지"
+        }
+      ]
+    },
+    {
+      "name": "섀도우 블레이즈",
+      "pieces": [
+        {
+          "set": "재연주의 장",
+          "category": "귀걸이",
+          "attrs": null
+        },
+        {
+          "set": "별과 달의 소리",
+          "category": "반지",
+          "attrs": null
+        }
+      ],
+      "stats": [
+        {
+          "attr": "불",
+          "weapon_base": "공격"
+        },
+        {
+          "attr": "땅",
+          "weapon_base": "공격"
+        }
+      ]
+    },
+    {
+      "name": "햇살 낭비",
+      "pieces": [
+        {
+          "set": "별과 달의 소리",
+          "category": "귀걸이",
+          "attrs": null
+        },
+        {
+          "set": "재연주의 장",
+          "category": "반지",
+          "attrs": null
+        }
+      ],
+      "stats": [
+        {
+          "attr": "얼음",
+          "weapon_base": "초월"
+        },
+        {
+          "attr": "불",
+          "weapon_base": "에너지"
+        }
+      ]
+    },
+    {
+      "name": "다시 돌아온 녀석",
+      "pieces": [
+        {
+          "set": "방랑의 칼날",
+          "category": "귀걸이",
+          "attrs": null
+        },
+        {
+          "set": "돌격의 패기",
+          "category": "귀걸이",
+          "attrs": [
+            "번개",
+            "무속성"
+          ]
+        },
+        {
+          "set": "돌격의 패기",
+          "category": "반지",
+          "attrs": [
+            "얼음",
+            "불",
+            "빛",
+            "바람"
+          ]
+        }
+      ],
+      "stats": [
+        {
+          "attr": "어둠",
+          "weapon_base": "공격"
+        },
+        {
+          "attr": "빛",
+          "weapon_base": "공격"
+        }
+      ]
+    },
+    {
+      "name": "소란은 금물이다",
+      "pieces": [
+        {
+          "set": "돌격의 패기",
+          "category": "귀걸이",
+          "attrs": [
+            "얼음",
+            "불",
+            "빛",
+            "바람"
+          ]
+        },
+        {
+          "set": "돌격의 패기",
+          "category": "반지",
+          "attrs": [
+            "번개",
+            "무속성"
+          ]
+        },
+        {
+          "set": "방랑의 칼날",
+          "category": "반지",
+          "attrs": null
+        }
+      ],
+      "stats": [
+        {
+          "attr": "나무",
+          "weapon_base": "에너지"
+        },
+        {
+          "attr": "물",
+          "weapon_base": "공격"
+        }
+      ]
+    }
+  ]
+}
