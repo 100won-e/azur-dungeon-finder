@@ -122,5 +122,25 @@ Excel의 표기를 그대로 두면 검색과 검증이 어려워서, 변환할 
 2. `python scripts/build_database.py`를 실행합니다.
 3. 건수가 바뀌었다면 의도한 변경인지 확인하고 `EXPECTED`를 고칩니다.
 4. 실패 항목이 나오면 Excel을 고쳐서 다시 실행합니다. 스키마나 스크립트를 고치는 것은 Excel 구조 자체가 바뀐 경우에만 합니다.
+5. 웹 데이터를 다시 만든다: `python scripts/export_web_data.py`, 이어서 `node scripts/verify_web_rules.js`로 규칙을 확인한다.
 
 `database/app.db`는 직접 수정하지 않습니다. 필요하면 언제든 다시 만들 수 있습니다.
+
+## 웹용 데이터 (docs/data.json)
+
+`scripts/export_web_data.py`가 `database/app.db`를 읽어 만든다. 같은 로더(`load_catalog`)를 써서 데스크톱 앱과 로딩 규칙이 같다.
+
+건수 검사는 데스크톱 기대 건수와 같다(items 96, dungeons 10, rewards 10, sets 10, effects 12, attributes 10, item_options 672). 하나라도 다르면 파일을 쓰지 않고 종료 코드 1로 끝난다.
+
+| 키 | 내용 |
+|---|---|
+| attributes | 속성 이름 배열 (표시 순서) |
+| effects | code, label, is_filter |
+| sets | name, bonus_2, bonus_4, set_effects |
+| items | id, name, category, set, attr, weapon_base, base_text, main, growth (effect, min_star) |
+| item_options | 장비 이름 → [{option, level, description}] |
+| dungeons | name, drops (set, category, attrs) |
+| weapon_links | attr, weapon_base, dungeons |
+| rewards | name, pieces (set, category, attrs), stats (attr, weapon_base) |
+
+`attrs`가 `null`이면 속성 제한이 없다는 뜻이다.
